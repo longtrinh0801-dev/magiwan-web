@@ -294,12 +294,12 @@ def page(path, title, body, active='', desc='', depth=None, og=None):
 <title>{esc(title)}</title><meta name="description" content="{desc}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{desc}"><meta property="og:site_name" content="Magiwan">
 {f'<meta property="og:image" content="{r}{og}">' if og else ''}
-<meta name="theme-color" content="#121315">
+<meta name="theme-color" content="#EB7F2F">
 <link rel="icon" href="{r}assets/img/favicon.png"><link rel="apple-touch-icon" href="{r}assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap&subset=vietnamese" rel="stylesheet">
 <link rel="stylesheet" href="{r}assets/css/magiwan.css">
-<script>try{{if(localStorage.getItem('mgw-mode')==='dark')document.documentElement.setAttribute('data-mode','dark')}}catch(e){{}}</script>
+<script>try{{if(localStorage.getItem('mgw-mode')==='warm')document.documentElement.setAttribute('data-mode','warm')}}catch(e){{}}</script>
 </head><body>
 {header(r, active)}
 <main id="main">{body}</main>
