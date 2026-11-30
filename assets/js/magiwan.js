@@ -39,18 +39,16 @@
   function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   var cta=document.querySelector('.hdr-cta');if(!cta)return;
-  var sun='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
-  var moon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
   var tb=document.createElement('button');tb.className='icon-btn tg';tb.type='button';
   var lb=document.createElement('button');lb.className='icon-btn tg';lb.type='button';
   var first=cta.querySelector('.btn')||cta.firstChild;cta.insertBefore(lb,first);cta.insertBefore(tb,lb);
   var lang='vi';
   function T(vi,en){return lang==='en'?en:vi}
-  function paintTheme(){var dk=d.getAttribute('data-mode')==='dark';document.querySelectorAll('img[src*="assets/img/logo-"]').forEach(function(i){i.src=i.getAttribute('src').replace(/logo-(dark|light)\.png/,dk?'logo-dark.png':'logo-light.png')});tb.innerHTML=dk?sun:moon;
-    var l=dk?T('Chuyển sang nền sáng','Switch to light mode'):T('Chuyển sang nền tối','Switch to dark mode');tb.setAttribute('aria-label',l);tb.title=l}
+  function paintTheme(){var w=d.getAttribute('data-mode')==='warm';var fl=document.querySelector('.ftr img.lg');if(fl)fl.src=fl.getAttribute('src').replace(/logo-(dark|light)\.png/,w?'logo-dark.png':'logo-light.png');tb.innerHTML='<span class="sw '+(w?'white':'warm')+'"></span>';
+    var l=w?T('Chuyển sang nền trắng','Switch to white background'):T('Chuyển sang nền cam ấm','Switch to warm orange background');tb.setAttribute('aria-label',l);tb.title=l}
   function setTheme(m){d.setAttribute('data-mode',m);set('mgw-mode',m);paintTheme()}
-  tb.addEventListener('click',function(){setTheme(d.getAttribute('data-mode')==='dark'?'light':'dark')});
-  d.setAttribute('data-mode',get('mgw-mode')==='dark'?'dark':'light');
+  tb.addEventListener('click',function(){setTheme(d.getAttribute('data-mode')==='warm'?'light':'warm')});
+  d.setAttribute('data-mode',get('mgw-mode')==='warm'?'warm':'light');
 
   /* Language */
   var orig=[],origAttr=[],origTitle=document.title,dict=null,note=null;
