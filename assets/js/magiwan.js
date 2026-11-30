@@ -46,7 +46,7 @@
   var first=cta.querySelector('.btn')||cta.firstChild;cta.insertBefore(lb,first);cta.insertBefore(tb,lb);
   var lang='vi';
   function T(vi,en){return lang==='en'?en:vi}
-  function paintTheme(){var dk=d.getAttribute('data-mode')==='dark';tb.innerHTML=dk?sun:moon;
+  function paintTheme(){var dk=d.getAttribute('data-mode')==='dark';document.querySelectorAll('img[src*="assets/img/logo-"]').forEach(function(i){i.src=i.getAttribute('src').replace(/logo-(dark|light)\.png/,dk?'logo-dark.png':'logo-light.png')});tb.innerHTML=dk?sun:moon;
     var l=dk?T('Chuyển sang nền sáng','Switch to light mode'):T('Chuyển sang nền tối','Switch to dark mode');tb.setAttribute('aria-label',l);tb.title=l}
   function setTheme(m){d.setAttribute('data-mode',m);set('mgw-mode',m);paintTheme()}
   tb.addEventListener('click',function(){setTheme(d.getAttribute('data-mode')==='dark'?'light':'dark')});
