@@ -256,7 +256,7 @@ def footer(r):
 </div></section>
 <footer class="ftr" style="margin-top:96px"><div class="wrap">
 <div class="ftr-top">
- <div><img class="lg" src="{r}assets/img/logo-light.png" alt="Magiwan – Wireless World" width="228" height="44" loading="lazy">
+ <div><img class="lg" src="{r}assets/img/logo-white.png" alt="Magiwan – Wireless World" width="228" height="44" loading="lazy">
   <p class="tagline">Phát triển cộng đồng bằng giải pháp không dây.</p>
   <p>Công ty TNHH A.D.A (Asian Dragon Company Limited) – thành lập từ năm 2003.</p>
   <div class="soc"><a href="https://www.facebook.com/magiwan.ada" target="_blank" rel="noopener" aria-label="Facebook">{s("fb")}</a><a href="https://www.youtube.com/channel/UCOA2X14a-Iw7K52CSxy3Msw" target="_blank" rel="noopener" aria-label="YouTube">{s("yt")}</a><a href="http://oa.zalo.me/2968827776650351981" target="_blank" rel="noopener" aria-label="Zalo">{s("zl")}</a></div>
@@ -269,11 +269,11 @@ def footer(r):
   <li><a href="{r}gioi-thieu/">Giới thiệu</a></li><li><a href="{r}{cat_url(110)}">Văn hóa</a></li><li><a href="{r}{cat_url(109)}">Sự kiện</a></li>
   <li><a href="{r}tin-tuc/">Tin tức</a></li><li><a href="{r}{cat_url(91)}">Tuyển dụng</a></li></ul>
   <h5 style="margin-top:26px">Hệ sinh thái</h5><ul>
-  <li><a href="http://ptrack.vn/" target="_blank" rel="noopener">Ptrack.vn</a></li><li><a href="http://v3.adagps.com/" target="_blank" rel="noopener">adagps.com</a></li><li><a href="http://golocarcare.com.vn/" target="_blank" rel="noopener">GOLO Car Care</a></li><li><a href="http://www.lazada.vn/ada" target="_blank" rel="noopener">Gian hàng Lazada</a></li></ul></div>
+  <li><a href="https://www.adstechnology.vn/" target="_blank" rel="noopener">www.adstechnology.vn</a></li><li><a href="https://v4.adagps.com/" target="_blank" rel="noopener">v4.adagps.com</a></li></ul></div>
  <div><h5>Liên hệ</h5><ul>
-  <li><b style="color:#fff">Trụ sở:</b> 106-108 Thống Nhất, Tân Phú, TP.HCM</li>
-  <li><b style="color:#fff">Hà Nội:</b> 12-210/28 Hoàng Quốc Việt, Bắc Từ Liêm</li>
-  <li><b style="color:#fff">Đà Nẵng:</b> 39 Nguyễn Khoái, Hải Châu</li>
+  <li><b style="color:#fff">Trụ sở:</b> 106-108 Thống Nhất, P. Phú Thọ Hoà, TP.HCM</li>
+  <li><b style="color:#fff">Hà Nội:</b> 12-210/28 Hoàng Quốc Việt, P. Nghĩa Đô, TP. Hà Nội</li>
+  <li><b style="color:#fff">Đà Nẵng:</b> 39 Nguyễn Khoái, P. Hoà Cường, TP. Đà Nẵng</li>
   <li><a href="tel:{HOT_RAW}" style="color:var(--orange-l);font-weight:700">Hotline {HOT}</a></li>
   <li><a href="mailto:contact@magiwan.com">contact@magiwan.com</a></li></ul></div>
 </div>
@@ -469,14 +469,14 @@ for sl, dst in PAGE_MAP.items():
 body = f'''<section class="dark lines phero"><div class="wrap">{crumbs([('Liên hệ', None)])}<span class="eyebrow" style="margin-top:18px">Liên hệ</span>
 <h1>Kết nối với Magiwan</h1><p class="muted" style="max-width:680px;margin:0">Nếu quý khách có gặp khó khăn vui lòng liên hệ với chúng tôi qua số Hotline 1900 6061 - 0909431419 để được sự chăm sóc tốt nhất.</p></div></section>
 <section class="sec-sm"><div class="wrap"><div class="offices">
-<div class="office main rv" id="tru-so"><span class="tag">Trụ sở chính</span><h3>Công ty TNHH A.D.A</h3><dl><dt>Địa chỉ</dt><dd>106-108 Thống Nhất, Tân Phú, TP.HCM</dd><dt>Điện thoại</dt><dd><a href="tel:{HOT_RAW}">19006061</a> – Ext: 1</dd><dt>Email</dt><dd><a href="mailto:contact@magiwan.com">contact@magiwan.com</a></dd></dl></div>
-<div class="office rv" id="ha-noi"><span class="tag">Chi nhánh</span><h3>Hà Nội</h3><dl><dt>Địa chỉ</dt><dd>12-210/28 Hoàng Quốc Việt, Bắc Từ Liêm, Hà Nội</dd><dt>Điện thoại</dt><dd><a href="tel:{HOT_RAW}">19006061</a> – Ext: 2</dd><dt>Fax</dt><dd>04.3791 6404</dd><dt>Email</dt><dd><a href="mailto:saleshn@magiwan.com">saleshn@magiwan.com</a></dd></dl></div>
-<div class="office rv" id="da-nang"><span class="tag">Chi nhánh</span><h3>Đà Nẵng</h3><dl><dt>Địa chỉ</dt><dd>39 Nguyễn Khoái, Hải Châu, Đà Nẵng</dd><dt>Điện thoại</dt><dd><a href="tel:{HOT_RAW}">19006061</a> – Ext: 3</dd><dt>Fax</dt><dd>0511.3991 484</dd><dt>Email</dt><dd><a href="mailto:salesdn@magiwan.com">salesdn@magiwan.com</a></dd></dl></div>
+<div class="office main rv" id="tru-so"><span class="tag">Trụ sở chính</span><h3>Công ty TNHH A.D.A</h3><dl><dt>Địa chỉ</dt><dd>106-108 Thống Nhất, P. Phú Thọ Hoà, TP.HCM</dd><dt>Điện thoại</dt><dd><a href="tel:{HOT_RAW}">19006061</a> – Ext: 1</dd><dt>Email</dt><dd><a href="mailto:contact@magiwan.com">contact@magiwan.com</a></dd></dl></div>
+<div class="office rv" id="ha-noi"><span class="tag">Chi nhánh</span><h3>Hà Nội</h3><dl><dt>Địa chỉ</dt><dd>12-210/28 Hoàng Quốc Việt, P. Nghĩa Đô, TP. Hà Nội</dd><dt>Điện thoại</dt><dd><a href="tel:{HOT_RAW}">19006061</a> – Ext: 2</dd><dt>Fax</dt><dd>04.3791 6404</dd></dl></div>
+<div class="office rv" id="da-nang"><span class="tag">Chi nhánh</span><h3>Đà Nẵng</h3><dl><dt>Địa chỉ</dt><dd>39 Nguyễn Khoái, P. Hoà Cường, TP. Đà Nẵng</dd><dt>Điện thoại</dt><dd><a href="tel:{HOT_RAW}">19006061</a> – Ext: 3</dd><dt>Fax</dt><dd>0511.3991 484</dd></dl></div>
 </div>
 <div style="margin-top:28px;border-radius:22px;overflow:hidden;border:1px solid var(--gray-200)"><iframe title="Bản đồ trụ sở Magiwan" src="https://www.google.com/maps?q=106-108%20Th%E1%BB%91ng%20Nh%E1%BA%A5t%2C%20T%C3%A2n%20Ph%C3%BA%2C%20TP.HCM&output=embed" style="width:100%;height:380px;border:0;display:block" loading="lazy"></iframe></div>
-<div class="links-grid" style="margin-top:28px"><a class="lk" href="http://oa.zalo.me/2968827776650351981" target="_blank" rel="noopener">Zalo Official Account<small>Nhắn tin trực tiếp với bộ phận chăm sóc khách hàng</small></a><a class="lk" href="https://www.facebook.com/magiwan.ada" target="_blank" rel="noopener">Facebook Magiwan<small>Cập nhật hoạt động và sản phẩm mới</small></a><a class="lk" href="https://www.youtube.com/channel/UCOA2X14a-Iw7K52CSxy3Msw" target="_blank" rel="noopener">Kênh YouTube<small>Video hướng dẫn và giới thiệu giải pháp</small></a><a class="lk" href="http://www.lazada.vn/ada" target="_blank" rel="noopener">Gian hàng Lazada<small>Mua thiết bị trực tuyến</small></a></div>
+<div class="links-grid" style="margin-top:28px"><a class="lk" href="http://oa.zalo.me/2968827776650351981" target="_blank" rel="noopener">Zalo Official Account<small>Nhắn tin trực tiếp với bộ phận chăm sóc khách hàng</small></a><a class="lk" href="https://www.facebook.com/magiwan.ada" target="_blank" rel="noopener">Facebook Magiwan<small>Cập nhật hoạt động và sản phẩm mới</small></a><a class="lk" href="https://www.youtube.com/channel/UCOA2X14a-Iw7K52CSxy3Msw" target="_blank" rel="noopener">Kênh YouTube<small>Video hướng dẫn và giới thiệu giải pháp</small></a></div>
 </div></section>'''
-page('lien-he/', 'Liên hệ – Magiwan | Công ty TNHH A.D.A', body, 'Liên hệ', 'Trụ sở 106-108 Thống Nhất, Tân Phú, TP.HCM; chi nhánh Hà Nội, Đà Nẵng. Hotline 1900 6061.')
+page('lien-he/', 'Liên hệ – Magiwan | Công ty TNHH A.D.A', body, 'Liên hệ', 'Trụ sở 106-108 Thống Nhất, P. Phú Thọ Hoà, TP.HCM; chi nhánh Hà Nội, Đà Nẵng. Hotline 1900 6061.')
 
 # ---------------- Dịch vụ hub ----------------
 def gcard(icon, title, desc, href, num='', feat=False):
@@ -554,7 +554,7 @@ body = f'''<section class="dark lines hero"><div class="wrap hg">
 
 <section class="sec-sm dark"><div class="wrap">
 <div class="sec-head" style="margin-bottom:28px"><div><span class="eyebrow">Thương hiệu & kênh liên kết</span><h2 style="color:#fff;font-size:30px">Sản phẩm của Magiwan</h2></div></div>
-<div class="eco"><a href="http://ptrack.vn/" target="_blank" rel="noopener"><b>Ptrack</b><span>Nền tảng định vị & giám sát</span><small>ptrack.vn ↗</small></a><a href="http://v3.adagps.com/" target="_blank" rel="noopener"><b>adagps</b><span>Hệ thống giám sát hành trình trực tuyến</span><small>v3.adagps.com ↗</small></a><a href="http://moto.adagps.com/" target="_blank" rel="noopener"><b>Moto adagps</b><span>Định vị, chống trộm xe máy</span><small>moto.adagps.com ↗</small></a><a href="http://golocarcare.com.vn/" target="_blank" rel="noopener"><b>GOLO Car Care</b><span>Chăm sóc xe</span><small>golocarcare.com.vn ↗</small></a></div>
+<div class="eco"><a href="https://www.adstechnology.vn/" target="_blank" rel="noopener"><b>ADS Technology</b><span>Website chính thức</span><small>www.adstechnology.vn ↗</small></a><a href="https://v4.adagps.com/" target="_blank" rel="noopener"><b>adagps</b><span>Hệ thống giám sát hành trình trực tuyến</span><small>v4.adagps.com ↗</small></a><a href="http://moto.adagps.com/" target="_blank" rel="noopener"><b>Moto adagps</b><span>Định vị, chống trộm xe máy</span><small>moto.adagps.com ↗</small></a></div>
 </div></section>'''
 page('index.html', 'Magiwan – Wireless World | Giải pháp giám sát & quản lý phương tiện – Công ty TNHH A.D.A', body, '', depth=0)
 
