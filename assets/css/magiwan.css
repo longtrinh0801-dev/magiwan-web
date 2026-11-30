@@ -174,7 +174,7 @@ h1,h2,h3,h4,h5{font-family:var(--f-head);line-height:1.2;margin:0 0 .5em;color:i
 .cards.compact{grid-template-columns:repeat(4,1fr)}
 
 /* Ecosystem */
-.eco{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-d);border:1px solid var(--line-d);border-radius:var(--r-lg);overflow:hidden}
+.eco{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-d);border:1px solid var(--line-d);border-radius:var(--r-lg);overflow:hidden}
 .eco a{background:var(--ink-2);padding:28px;color:var(--txt-d);display:block;transition:.2s}
 .eco a:hover{background:var(--ink-3);text-decoration:none}
 .eco b{display:block;font:700 18px/1.2 var(--f-head);color:#fff;margin-bottom:6px}
