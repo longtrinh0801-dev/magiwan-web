@@ -234,7 +234,7 @@ def header(r, active):
  <div class="contact"><a class="mail" href="mailto:contact@magiwan.com">contact@magiwan.com</a><a class="hot" href="tel:{HOT_RAW}">Hotline {HOT}</a></div>
 </div></div>
 <header class="hdr"><div class="wrap">
- <a class="brand" href="{r}index.html" aria-label="Magiwan – Trang chủ"><img src="{r}assets/img/logo-dark.png" alt="Magiwan – Wireless World" width="207" height="40"></a>
+ <a class="brand" href="{r}index.html" aria-label="Magiwan – Trang chủ"><img src="{r}assets/img/logo-light.png" alt="Magiwan – Wireless World" width="207" height="40"></a>
  <ul class="nav" id="nav">{"".join(lis)}</ul>
  <div class="hdr-cta">
   <button class="icon-btn" data-search aria-label="Tìm kiếm (Ctrl+K)">{ic("search")}</button>
@@ -256,7 +256,7 @@ def footer(r):
 </div></section>
 <footer class="ftr" style="margin-top:96px"><div class="wrap">
 <div class="ftr-top">
- <div><img class="lg" src="{r}assets/img/logo-dark.png" alt="Magiwan – Wireless World" width="228" height="44" loading="lazy">
+ <div><img class="lg" src="{r}assets/img/logo-light.png" alt="Magiwan – Wireless World" width="228" height="44" loading="lazy">
   <p class="tagline">Phát triển cộng đồng bằng giải pháp không dây.</p>
   <p>Công ty TNHH A.D.A (Asian Dragon Company Limited) – thành lập từ năm 2003.</p>
   <div class="soc"><a href="https://www.facebook.com/magiwan.ada" target="_blank" rel="noopener" aria-label="Facebook">{s("fb")}</a><a href="https://www.youtube.com/channel/UCOA2X14a-Iw7K52CSxy3Msw" target="_blank" rel="noopener" aria-label="YouTube">{s("yt")}</a><a href="http://oa.zalo.me/2968827776650351981" target="_blank" rel="noopener" aria-label="Zalo">{s("zl")}</a></div>
