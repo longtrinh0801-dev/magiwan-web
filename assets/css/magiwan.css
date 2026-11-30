@@ -388,3 +388,138 @@ html[data-mode=dark] .aud-tabs button[aria-selected=true]{background:var(--grad)
 html[data-mode=dark] .pager .cur{background:var(--orange);border-color:var(--orange);color:#121315}
 html[data-mode=dark] .btn-p,html[data-mode=dark] .totop{color:#383B3E}
 html[data-mode=dark] .tile:hover,html[data-mode=dark] .card:hover{box-shadow:0 18px 40px -22px rgba(0,0,0,.9)}
+
+/* =========================================================
+   LIGHT WARM THEME (mặc định) – nền trắng/kem, điểm nhấn cam
+   Chế độ tối giữ giao diện than chì gốc (html[data-mode=dark])
+   ========================================================= */
+html:not([data-mode=dark]){
+  --cream:#FFF7F1; --peach:#FDEBDD; --peach-2:#FFE1CC; --ink-l:#1F2124;
+  --grad:linear-gradient(135deg,#F7953C,#E2661F);
+  --glow:0 10px 28px -10px rgba(226,102,31,.55);
+  --line-l:#F3DCCB;
+}
+html:not([data-mode=dark]) body{background:#fff;color:var(--ink-l)}
+/* Topbar + header */
+html:not([data-mode=dark]) .topbar{background:var(--grad);color:#fff}
+html:not([data-mode=dark]) .topbar a,html:not([data-mode=dark]) .topbar .hot{color:#fff}
+html:not([data-mode=dark]) .topbar .hot{font-weight:700}
+html:not([data-mode=dark]) .aud a:hover{background:rgba(255,255,255,.18)}
+html:not([data-mode=dark]) .hdr{background:rgba(255,255,255,.92);border-bottom:1px solid var(--line-l);box-shadow:0 6px 24px -18px rgba(226,102,31,.5)}
+html:not([data-mode=dark]) .nav>li>a{color:var(--ink-l)}
+html:not([data-mode=dark]) .nav>li>a:hover,html:not([data-mode=dark]) .nav>li.on>a{color:#C4561A;background:var(--cream)}
+html:not([data-mode=dark]) .nav .sub{background:#fff;border-color:var(--line-l);box-shadow:0 24px 50px -20px rgba(120,60,20,.35)}
+html:not([data-mode=dark]) .nav .sub a{color:#3C3F43}
+html:not([data-mode=dark]) .nav .sub a:hover{background:var(--cream);color:#C4561A}
+html:not([data-mode=dark]) .nav .sub .grp{color:#C4561A}
+html:not([data-mode=dark]) .icon-btn{border-color:var(--line-l);color:var(--ink-l);background:#fff}
+html:not([data-mode=dark]) .icon-btn:hover{border-color:var(--orange);color:#C4561A}
+html:not([data-mode=dark]) .icon-btn.tg .on{color:#C4561A}
+/* Buttons */
+html:not([data-mode=dark]) .btn-p{color:#fff}
+html:not([data-mode=dark]) .btn-p:hover{color:#fff;box-shadow:0 14px 34px -10px rgba(226,102,31,.7)}
+html:not([data-mode=dark]) .btn-g{border-color:#E8C9B2;color:var(--ink-l);background:#fff}
+html:not([data-mode=dark]) .btn-g:hover{border-color:var(--orange);color:#C4561A}
+html:not([data-mode=dark]) .totop{color:#fff}
+/* "Dark" sections → nền kem ấm */
+html:not([data-mode=dark]) .dark{background:linear-gradient(180deg,var(--cream),#fff 70%);color:var(--ink-l)}
+html:not([data-mode=dark]) .dark a:not(.btn){color:#C4561A}
+html:not([data-mode=dark]) .dark .muted,html:not([data-mode=dark]) .dark .sec-head p{color:#5E6267}
+html:not([data-mode=dark]) .dark .eyebrow{color:#C4561A}
+html:not([data-mode=dark]) .lines::before{background:repeating-linear-gradient(-72deg,transparent 0 46px,rgba(235,127,47,.06) 46px 47px)}
+html:not([data-mode=dark]) .pill{color:#B04A12;background:#fff;border-color:#F6C8A6;box-shadow:0 6px 18px -12px rgba(226,102,31,.6)}
+/* Hero */
+html:not([data-mode=dark]) .hero{background:radial-gradient(60% 70% at 100% 0%,var(--peach-2),transparent 60%),radial-gradient(50% 60% at 0% 100%,var(--peach),transparent 60%),linear-gradient(180deg,#FFF8F3,#fff)}
+html:not([data-mode=dark]) .hero::after{background:radial-gradient(closest-side,rgba(246,145,50,.28),rgba(229,113,45,.08) 55%,transparent)}
+html:not([data-mode=dark]) .hero h1{color:var(--ink-l)}
+html:not([data-mode=dark]) .hero p.lead{color:#4A4E53}
+html:not([data-mode=dark]) .hero-art::before{content:"";position:absolute;inset:8%;border-radius:50%;background:var(--grad);opacity:.95;box-shadow:0 40px 80px -30px rgba(226,102,31,.7)}
+html:not([data-mode=dark]) .hero-art .ring{border-color:rgba(226,102,31,.3)}
+html:not([data-mode=dark]) .hero-art .core{background:radial-gradient(circle,rgba(255,255,255,.45),transparent 65%)}
+html:not([data-mode=dark]) .hero-art img{filter:drop-shadow(0 10px 20px rgba(120,40,0,.35)) brightness(0) invert(1)}
+html:not([data-mode=dark]) .hero-art .sig{border-color:rgba(226,102,31,.5)}
+html:not([data-mode=dark]) .trust{border-top-color:var(--line-l);background:#fff;border-radius:20px;box-shadow:0 20px 50px -30px rgba(226,102,31,.45)}
+html:not([data-mode=dark]) .trust div{border-right-color:var(--line-l)}
+html:not([data-mode=dark]) .trust b{color:var(--ink-l)}
+html:not([data-mode=dark]) .trust b i{color:#E2661F}
+html:not([data-mode=dark]) .trust span{color:#5E6267}
+/* Sections & cards */
+html:not([data-mode=dark]) .bg-soft{background:var(--cream)}
+html:not([data-mode=dark]) .aud-tabs{background:#fff;border-color:var(--line-l)}
+html:not([data-mode=dark]) .aud-tabs button[aria-selected=true]{background:var(--grad);color:#fff}
+html:not([data-mode=dark]) .lk,html:not([data-mode=dark]) .tile,html:not([data-mode=dark]) .card{border-color:var(--line-l)}
+html:not([data-mode=dark]) .gcard{background:#fff;border-color:var(--line-l);color:var(--ink-l);box-shadow:0 18px 40px -28px rgba(226,102,31,.5)}
+html:not([data-mode=dark]) .gcard::before{opacity:.25}
+html:not([data-mode=dark]) .gcard:hover{border-color:var(--orange)}
+html:not([data-mode=dark]) .gcard h3{color:var(--ink-l)}
+html:not([data-mode=dark]) .gcard p{color:#5E6267}
+html:not([data-mode=dark]) .gcard .ic{background:var(--grad);border:0;color:#fff;box-shadow:var(--glow)}
+html:not([data-mode=dark]) .gcard .more{color:#C4561A}
+html:not([data-mode=dark]) .gcard .num{color:rgba(196,86,26,.35)}
+html:not([data-mode=dark]) .gcard.feat{background:var(--grad);border:0;color:#fff}
+html:not([data-mode=dark]) .gcard.feat h3,html:not([data-mode=dark]) .gcard.feat .more{color:#fff}
+html:not([data-mode=dark]) .gcard.feat p{color:rgba(255,255,255,.9)}
+html:not([data-mode=dark]) .gcard.feat .ic{background:rgba(255,255,255,.2);box-shadow:none}
+html:not([data-mode=dark]) .gcard.feat .num{color:rgba(255,255,255,.55)}
+html:not([data-mode=dark]) .card .th.ph{background:linear-gradient(135deg,var(--peach),#FFC59C)}
+html:not([data-mode=dark]) .card .th.ph img{filter:none}
+html:not([data-mode=dark]) .eco{background:var(--line-l);border-color:var(--line-l)}
+html:not([data-mode=dark]) .eco a{background:#fff;color:var(--ink-l)}
+html:not([data-mode=dark]) .eco a:hover{background:var(--cream)}
+html:not([data-mode=dark]) .eco b{color:var(--ink-l)}
+html:not([data-mode=dark]) .eco span{color:#5E6267}
+html:not([data-mode=dark]) .eco small{color:#C4561A}
+/* CTA band → khối cam nổi bật */
+html:not([data-mode=dark]) .cta-band{background:var(--grad);border:0;box-shadow:0 30px 60px -30px rgba(226,102,31,.8)}
+html:not([data-mode=dark]) .cta-band::before{background:radial-gradient(closest-side,rgba(255,255,255,.28),transparent)}
+html:not([data-mode=dark]) .cta-band p{color:rgba(255,255,255,.92)}
+html:not([data-mode=dark]) .cta-band .eyebrow{color:#fff}
+html:not([data-mode=dark]) .cta-band .eyebrow::before{background:#fff}
+html:not([data-mode=dark]) .cta-band .tel:hover{color:#FFF1E6}
+html:not([data-mode=dark]) .cta-band .btn-p{background:#fff;color:#C4561A;box-shadow:0 10px 24px -10px rgba(0,0,0,.3)}
+html:not([data-mode=dark]) .cta-band .btn-g{background:transparent;border-color:rgba(255,255,255,.7);color:#fff}
+/* Inner page hero */
+html:not([data-mode=dark]) .phero{background:radial-gradient(50% 120% at 100% 0%,var(--peach-2),transparent 60%),linear-gradient(180deg,#FFF6EF,#FFFDFB)}
+html:not([data-mode=dark]) .phero::after{background:radial-gradient(closest-side,rgba(246,145,50,.18),transparent)}
+html:not([data-mode=dark]) .phero h1{color:var(--ink-l)}
+html:not([data-mode=dark]) .phero .meta,html:not([data-mode=dark]) .crumbs,html:not([data-mode=dark]) .crumbs a{color:#6B7075!important}
+html:not([data-mode=dark]) .crumbs a:hover{color:#C4561A!important}
+html:not([data-mode=dark]) .chips a{border-color:#EBCDB7;color:var(--ink-l)!important;background:#fff}
+html:not([data-mode=dark]) .chips a:hover,html:not([data-mode=dark]) .chips a.on{background:var(--grad);border-color:transparent;color:#fff!important}
+/* Sidebar & contact */
+html:not([data-mode=dark]) .side .quote{background:var(--grad);border:0;color:#fff}
+html:not([data-mode=dark]) .side .quote::before{background:radial-gradient(closest-side,rgba(255,255,255,.3),transparent)}
+html:not([data-mode=dark]) .side .quote h4{color:#fff}
+html:not([data-mode=dark]) .side .quote p{color:rgba(255,255,255,.92)}
+html:not([data-mode=dark]) .side .quote .btn-p{background:#fff;color:#C4561A}
+html:not([data-mode=dark]) .office.main{background:var(--grad);border:0;color:#fff}
+html:not([data-mode=dark]) .office.main .tag,html:not([data-mode=dark]) .office.main dt{color:rgba(255,255,255,.85)}
+html:not([data-mode=dark]) .office.main a{color:#fff;text-decoration:underline}
+html:not([data-mode=dark]) .pager .cur{background:var(--grad);border-color:transparent}
+/* Search */
+html:not([data-mode=dark]) .search-ov{background:rgba(255,240,230,.75)}
+html:not([data-mode=dark]) .search-box{background:#fff}
+html:not([data-mode=dark]) .search-box input{color:var(--ink-l);border-bottom-color:var(--line-l)}
+html:not([data-mode=dark]) .search-res a{color:var(--ink-l)}
+html:not([data-mode=dark]) .search-res a small,html:not([data-mode=dark]) .search-res .empty{color:#6B7075}
+/* Footer → kem ấm + dải cam */
+html:not([data-mode=dark]) .ftr{background:linear-gradient(180deg,#FFF3EA,#FFE7D6);color:#4A4E53;border-top:4px solid #EB7F2F}
+html:not([data-mode=dark]) .ftr::before{background:radial-gradient(closest-side,rgba(246,145,50,.18),transparent)}
+html:not([data-mode=dark]) .ftr h5{color:var(--ink-l)}
+html:not([data-mode=dark]) .ftr a{color:#4A4E53}
+html:not([data-mode=dark]) .ftr a:hover{color:#C4561A}
+html:not([data-mode=dark]) .ftr .tagline{color:var(--ink-l)}
+html:not([data-mode=dark]) .soc a{border-color:#EBCDB7;background:#fff;color:#C4561A}
+html:not([data-mode=dark]) .ftr-bot{border-top-color:#F0D3BE}
+@media (max-width:1080px){
+  html:not([data-mode=dark]) .nav{background:#fff}
+  html:not([data-mode=dark]) .nav>li>a{border-bottom-color:var(--line-l)}
+}
+/* inline color:#fff (tiêu đề trong khối tối, nhãn chân trang) → chữ đậm trên nền sáng */
+html:not([data-mode=dark]) [style*="color:#fff"]{color:var(--ink-l)!important}
+html:not([data-mode=dark]) [style*="color:var(--orange-l)"]{color:#C4561A!important}
+html:not([data-mode=dark]) .cta-band [style*="color:#fff"],html:not([data-mode=dark]) .side .quote [style*="color:#fff"],html:not([data-mode=dark]) .office.main [style*="color:#fff"],html:not([data-mode=dark]) .gcard.feat [style*="color:#fff"]{color:#fff!important}
+/* menu không xuống dòng khi có thêm 2 nút */
+.nav>li>a{white-space:nowrap}
+@media (min-width:1081px) and (max-width:1280px){.hdr .wrap{gap:16px}.nav>li>a{padding:10px 10px;font-size:13.5px}.brand img{height:34px}}
+html:not([data-mode=dark]) .cta-band{background:linear-gradient(135deg,#EF7C2C,#C9541A)}
