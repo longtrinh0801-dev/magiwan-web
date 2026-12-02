@@ -1,4 +1,6 @@
 """Sinh website tĩnh Magiwan từ dữ liệu WordPress đã tải (data/*.json)."""
+import time as _t
+ASSET_V = _t.strftime('%Y%m%d%H%M')
 import json, os, re, html, math, shutil, datetime, urllib.parse
 from bs4 import BeautifulSoup, Comment, NavigableString
 
@@ -234,9 +236,9 @@ def header(r, active):
  <a class="brand" href="{r}index.html" aria-label="Magiwan – Trang chủ"><img src="{r}assets/img/logo-light.png" alt="Magiwan – Wireless World" width="207" height="40"></a>
  <ul class="nav" id="nav">{"".join(lis)}</ul>
  <div class="hdr-cta">
-  <a class="hdr-hot" href="tel:{HOT_RAW}" aria-label="Gọi hotline {HOT}"><span class="hi">{ic("phone")}</span><span class="ht"><small>Hotline</small><b>{HOT}</b></span></a>
   <div class="tools"><button class="icon-btn" data-search aria-label="Tìm kiếm (Ctrl+K)">{ic("search")}</button></div>
   <a class="btn btn-p btn-sm" href="{r}lien-he/">Nhận tư vấn</a>
+  <a class="hdr-hot" href="tel:{HOT_RAW}" aria-label="Gọi hotline {HOT}"><small>Hotline</small><b>{HOT}</b></a>
   <button class="icon-btn menu-btn" aria-controls="nav" aria-expanded="false" aria-label="Mở menu">{ic("menu")}</button>
  </div>
 </div></header>'''
@@ -279,7 +281,7 @@ def footer(r, cta=True):
 </div></footer>
 <button class="totop" aria-label="Lên đầu trang">↑</button>
 <div class="search-ov" role="dialog" aria-label="Tìm kiếm"><div class="search-box"><input type="search" placeholder="Tìm sản phẩm, giải pháp, bài viết…" aria-label="Từ khóa"><div class="search-res"></div></div></div>
-<script src="{r}assets/js/magiwan.js" defer></script>'''
+<script src="{r}assets/js/magiwan.js?v={ASSET_V}" defer></script>'''
 
 def page(path, title, body, active='', desc='', depth=None, og=None, cta=True):
     depth = path.count('/') if depth is None else depth
@@ -296,7 +298,7 @@ def page(path, title, body, active='', desc='', depth=None, og=None, cta=True):
 <link rel="icon" href="{r}assets/img/favicon.png"><link rel="apple-touch-icon" href="{r}assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap&subset=vietnamese" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/css/magiwan.css">
+<link rel="stylesheet" href="{r}assets/css/magiwan.css?v={ASSET_V}">
 <script>try{{if(localStorage.getItem('mgw-mode')==='warm')document.documentElement.setAttribute('data-mode','warm')}}catch(e){{}}</script>
 </head><body>
 {header(r, active)}
