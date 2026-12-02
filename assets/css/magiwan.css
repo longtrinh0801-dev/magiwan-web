@@ -553,3 +553,29 @@ html[data-mode=warm] .soc a{background:rgba(255,255,255,.15);border-color:rgba(2
 .icon-btn.tg .sw.warm{background:linear-gradient(135deg,#FFB27A,#E0601C)}
 .icon-btn.tg .sw.white{background:#fff;box-shadow:0 0 0 1px #C9CCD1}
 @supports (-webkit-touch-callout:none){html[data-mode=warm] body{background-attachment:scroll}}
+
+/* ---------- Trang Liên hệ (gọn) ---------- */
+.phero.sm{padding:36px 0 30px}
+.phero.sm h1{margin:8px 0 10px}
+.contact-sec{padding:36px 0 0}
+.contact-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:stretch}
+.quick .qc{flex:1}
+.contact-grid .offices{grid-template-columns:1fr 1fr;gap:16px}
+.contact-grid .office{padding:22px 24px}
+.contact-grid .office.main{grid-column:1/-1}
+.contact-grid .office dl{margin-top:12px;gap:6px 14px}
+.quick{border:1px solid var(--gray-200);border-radius:var(--r-lg);padding:20px;background:#fff;display:flex;flex-direction:column;gap:10px}
+.quick h3{font-size:17px;margin:0 0 2px}
+.qc{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--gray-200);border-radius:14px;color:var(--charcoal);transition:.2s}
+.qc:hover{border-color:var(--orange);text-decoration:none;transform:translateY(-1px)}
+.qc .qi{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--orange-tint);color:var(--orange-text);flex:none}
+.qc .qi svg{width:19px;height:19px}
+.qc b{display:block;font:700 15px/1.25 var(--f-head);color:var(--charcoal)}
+.qc small{display:block;font-size:12.5px;line-height:1.35;color:var(--gray-600);margin-top:2px}
+.map{margin-top:18px;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--gray-200)}
+.map iframe{width:100%;height:300px;border:0;display:block}
+html .quick,html .qc,html .map{border-color:var(--line-l)}
+html[data-mode=warm] .quick{background:rgba(255,255,255,.88);box-shadow:0 14px 34px -22px rgba(200,90,30,.55)}
+html[data-mode=warm] .qc{background:#fff}
+@media (max-width:1080px){.contact-grid{grid-template-columns:1fr}}
+@media (max-width:640px){.contact-grid .offices{grid-template-columns:1fr}.quick{order:-1}.map iframe{height:240px}}
