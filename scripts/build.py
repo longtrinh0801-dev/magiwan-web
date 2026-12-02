@@ -273,7 +273,7 @@ def footer(r, cta=True):
   <li><a href="https://v4.adagps.com/" target="_blank" rel="noopener">v4.adagps.com</a></li><li><a href="https://www.adstechnology.vn/" target="_blank" rel="noopener">adstechnology.vn</a></li></ul></div>
  <div><h5>Liên hệ</h5><ul>
   <li><b style="color:#fff">Trụ sở:</b> 106-108 Thống Nhất, P. Phú Thọ Hoà, TP.HCM</li>
-  <li><b style="color:#fff">Hà Nội:</b> 12-210/28 Hoàng Quốc Việt, P. Nghĩa Đô, TP. Hà Nội</li>
+  <li><b style="color:#fff">Hà Nội:</b> 28 Ngõ 210 Hoàng Quốc Việt, P. Nghĩa Đô, TP. Hà Nội</li>
   <li><b style="color:#fff">Đà Nẵng:</b> 39 Nguyễn Khoái, P. Hoà Cường, TP. Đà Nẵng</li>
   <li><a href="tel:{HOT_RAW}" style="color:var(--orange-l);font-weight:700">Hotline {HOT}</a></li>
   <li><a href="mailto:contact@magiwan.com">contact@magiwan.com</a></li></ul></div>
@@ -468,7 +468,7 @@ for sl, dst in PAGE_MAP.items():
 
 # ---------------- Liên hệ ----------------
 MAIL_I = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
-MAPQ = {k: 'https://www.google.com/maps?q=' + urllib.parse.quote(v) + '&output=embed' for k, v in {'tru-so': '106-108 Thống Nhất, Phú Thọ Hòa, Tân Phú, TP. Hồ Chí Minh', 'ha-noi': '12-210/28 Hoàng Quốc Việt, Nghĩa Đô, Hà Nội', 'da-nang': '39 Nguyễn Khoái, Hòa Cường, Đà Nẵng'}.items()}
+MAPQ = {k: 'https://www.google.com/maps?q=' + urllib.parse.quote(v) + '&output=embed' for k, v in {'tru-so': '106-108 Thống Nhất, Phú Thọ Hòa, Tân Phú, TP. Hồ Chí Minh', 'ha-noi': '28 Ngõ 210 Hoàng Quốc Việt, Nghĩa Đô, Hà Nội', 'da-nang': '39 Nguyễn Khoái, Hòa Cường, Đà Nẵng'}.items()}
 MAP_JS = '''<script>(function(){var m=document.getElementById('office-map'),l=document.getElementById('map-label'),o=document.getElementById('map-open'),cs=document.querySelectorAll('.office[data-map]');if(!m)return;function pick(c,go){cs.forEach(function(x){x.classList.toggle('on',x===c);x.setAttribute('aria-pressed',x===c?'true':'false')});if(m.getAttribute('src')!==c.dataset.map)m.setAttribute('src',c.dataset.map);l.textContent=c.dataset.label;o.href=c.dataset.map.replace('&output=embed','');if(go){var r=m.getBoundingClientRect();if(r.top>innerHeight-160||r.bottom<0)m.scrollIntoView({behavior:'smooth',block:'center'})}}cs.forEach(function(c){c.addEventListener('click',function(e){if(e.target.closest('a'))return;pick(c,true)});c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(c,true)}})});var h=location.hash.slice(1),t=h&&document.getElementById(h);if(t&&t.dataset.map)pick(t,false);window.addEventListener('hashchange',function(){var x=document.getElementById(location.hash.slice(1));if(x&&x.dataset.map)pick(x,true)})})();</script>'''
 SOCI = lambda k: f'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{SOC[k]}</svg>'
 body = f'''<section class="dark lines phero sm"><div class="wrap">{crumbs([('Liên hệ', None)])}
@@ -477,7 +477,7 @@ body = f'''<section class="dark lines phero sm"><div class="wrap">{crumbs([('Li�
 <div class="contact-grid">
 <div class="offices">
 <div class="office main rv on" id="tru-so" data-map="{MAPQ['tru-so']}" data-label="Trụ sở chính – TP.HCM" tabindex="0" role="button" aria-pressed="true"><span class="mapbtn">Xem bản đồ</span><span class="tag">Trụ sở chính</span><h3>Công ty TNHH A.D.A</h3><dl><dt>Địa chỉ</dt><dd>106-108 Thống Nhất, P. Phú Thọ Hoà, TP.HCM</dd><dt>Điện thoại</dt><dd><a href="tel:{HOT_RAW}">19006061</a> – Ext: 1</dd><dt>Email</dt><dd><a href="mailto:contact@magiwan.com">contact@magiwan.com</a></dd></dl></div>
-<div class="office rv" id="ha-noi" data-map="{MAPQ['ha-noi']}" data-label="Chi nhánh Hà Nội" tabindex="0" role="button" aria-pressed="false"><span class="mapbtn">Xem bản đồ</span><span class="tag">Chi nhánh</span><h3>Hà Nội</h3><dl><dt>Địa chỉ</dt><dd>12-210/28 Hoàng Quốc Việt, P. Nghĩa Đô, TP. Hà Nội</dd><dt>Điện thoại</dt><dd><a href="tel:{HOT_RAW}">19006061</a> – Ext: 2</dd></dl></div>
+<div class="office rv" id="ha-noi" data-map="{MAPQ['ha-noi']}" data-label="Chi nhánh Hà Nội" tabindex="0" role="button" aria-pressed="false"><span class="mapbtn">Xem bản đồ</span><span class="tag">Chi nhánh</span><h3>Hà Nội</h3><dl><dt>Địa chỉ</dt><dd>28 Ngõ 210 Hoàng Quốc Việt, P. Nghĩa Đô, TP. Hà Nội</dd><dt>Điện thoại</dt><dd><a href="tel:{HOT_RAW}">19006061</a> – Ext: 2</dd></dl></div>
 <div class="office rv" id="da-nang" data-map="{MAPQ['da-nang']}" data-label="Chi nhánh Đà Nẵng" tabindex="0" role="button" aria-pressed="false"><span class="mapbtn">Xem bản đồ</span><span class="tag">Chi nhánh</span><h3>Đà Nẵng</h3><dl><dt>Địa chỉ</dt><dd>39 Nguyễn Khoái, P. Hoà Cường, TP. Đà Nẵng</dd><dt>Điện thoại</dt><dd><a href="tel:{HOT_RAW}">19006061</a> – Ext: 3</dd></dl></div>
 </div>
 <aside class="quick rv"><h3>Liên hệ nhanh</h3>
