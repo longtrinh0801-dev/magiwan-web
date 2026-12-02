@@ -11,6 +11,7 @@ cats = {c['id']: c for c in json.load(open(f'{D}/categories.json'))}
 media = {m['id']: m for m in json.load(open(f'{D}/media.json'))}
 YEAR = datetime.date.today().year
 HOT = '1900 6061'; HOT_RAW = '19006061'
+ZALO_URL = 'https://zalo.me/0906997565'; ZALO = '0906 997 565'
 
 def esc(s): return html.escape(s or '', quote=True)
 def txt(h): return html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h or ''))).strip()
@@ -248,18 +249,18 @@ SOC = {
  'yt': '<path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.2.4-2.5.4-3.8s-.1-2.6-.4-3.8zM10 15.1V8.9l5.2 3.1z"/>',
  'zl': '<path d="M12 2C6.5 2 2 5.9 2 10.7c0 2.7 1.4 5.1 3.7 6.7L5 21.5l4.2-2.2c.9.2 1.8.3 2.8.3 5.5 0 10-3.9 10-8.8S17.5 2 12 2zm-3.8 11.4H5.6v-.6l2-2.7H5.7v-.9h2.6v.6l-2 2.7h1.9zm2.7 0h-.8V9.2h.8zm3.4 0h-.7v-.3a1.3 1.3 0 1 1 0-2.3v-.3h.7zm3.6-1.5a1.4 1.4 0 1 1-1.4-1.4 1.4 1.4 0 0 1 1.4 1.4z"/>',
 }
-def footer(r):
+def footer(r, cta=True):
     s = lambda k: f'<svg viewBox="0 0 24 24">{SOC[k]}</svg>'
-    return f'''<section class="sec-sm" style="padding-bottom:0"><div class="wrap">
+    cta_h = f'''<section class="sec-sm" style="padding-bottom:0"><div class="wrap">
 <div class="cta-band rv"><div><span class="eyebrow">Tư vấn giải pháp</span><h2>Cần giải pháp giám sát cho đội xe, kho lạnh hay dự án IoT?</h2><p>Đội ngũ kỹ thuật Magiwan tư vấn, khảo sát và đề xuất cấu hình phù hợp với quy định và ngân sách của doanh nghiệp.</p></div>
 <div class="act"><a class="tel" href="tel:{HOT_RAW}">{HOT}</a><a class="btn btn-p arrow" href="{r}lien-he/">Gửi yêu cầu tư vấn</a></div></div>
-</div></section>
-<footer class="ftr" style="margin-top:96px"><div class="wrap">
+</div></section>''' if cta else ''
+    return cta_h + f'''<footer class="ftr" style="margin-top:{96 if cta else 64}px"><div class="wrap">
 <div class="ftr-top">
  <div><img class="lg" src="{r}assets/img/logo-white.png" alt="Magiwan – Wireless World" width="228" height="44" loading="lazy">
   <p class="tagline">Phát triển cộng đồng bằng giải pháp không dây.</p>
   <p>Công ty TNHH A.D.A (Asian Dragon Company Limited) – thành lập từ năm 2003.</p>
-  <div class="soc"><a href="https://www.facebook.com/magiwan.ada" target="_blank" rel="noopener" aria-label="Facebook">{s("fb")}</a><a href="https://www.youtube.com/channel/UCOA2X14a-Iw7K52CSxy3Msw" target="_blank" rel="noopener" aria-label="YouTube">{s("yt")}</a><a href="http://oa.zalo.me/2968827776650351981" target="_blank" rel="noopener" aria-label="Zalo">{s("zl")}</a></div>
+  <div class="soc"><a href="https://www.facebook.com/magiwan.ada" target="_blank" rel="noopener" aria-label="Facebook">{s("fb")}</a><a href="{ZALO_URL}" target="_blank" rel="noopener" aria-label="Zalo 0906 997 565">{s("zl")}</a></div>
  </div>
  <div><h5>Giải pháp & Sản phẩm</h5><ul>
   <li><a href="{r}{cat_url(99)}">Theo loại phương tiện</a></li><li><a href="{r}{cat_url(98)}">Theo chức năng</a></li>
@@ -269,7 +270,7 @@ def footer(r):
   <li><a href="{r}gioi-thieu/">Giới thiệu</a></li><li><a href="{r}{cat_url(110)}">Văn hóa</a></li><li><a href="{r}{cat_url(109)}">Sự kiện</a></li>
   <li><a href="{r}tin-tuc/">Tin tức</a></li><li><a href="{r}{cat_url(91)}">Tuyển dụng</a></li></ul>
   <h5 style="margin-top:26px">Hệ sinh thái</h5><ul>
-  <li><a href="https://www.adstechnology.vn/" target="_blank" rel="noopener">www.adstechnology.vn</a></li><li><a href="https://v4.adagps.com/" target="_blank" rel="noopener">v4.adagps.com</a></li></ul></div>
+  <li><a href="https://v4.adagps.com/" target="_blank" rel="noopener">v4.adagps.com</a></li><li><a href="https://www.adstechnology.vn/" target="_blank" rel="noopener">adstechnology.vn</a></li></ul></div>
  <div><h5>Liên hệ</h5><ul>
   <li><b style="color:#fff">Trụ sở:</b> 106-108 Thống Nhất, P. Phú Thọ Hoà, TP.HCM</li>
   <li><b style="color:#fff">Hà Nội:</b> 12-210/28 Hoàng Quốc Việt, P. Nghĩa Đô, TP. Hà Nội</li>
@@ -283,7 +284,7 @@ def footer(r):
 <div class="search-ov" role="dialog" aria-label="Tìm kiếm"><div class="search-box"><input type="search" placeholder="Tìm sản phẩm, giải pháp, bài viết…" aria-label="Từ khóa"><div class="search-res"></div></div></div>
 <script src="{r}assets/js/magiwan.js" defer></script>'''
 
-def page(path, title, body, active='', desc='', depth=None, og=None):
+def page(path, title, body, active='', desc='', depth=None, og=None, cta=True):
     depth = path.count('/') if depth is None else depth
     r = rel(depth)
     body = body.replace('{{R}}', r)
@@ -303,7 +304,7 @@ def page(path, title, body, active='', desc='', depth=None, og=None):
 </head><body>
 {header(r, active)}
 <main id="main">{body}</main>
-{footer(r)}
+{footer(r, cta)}
 </body></html>'''
     fp = os.path.join(OUT, path if path.endswith('.html') else path + 'index.html')
     os.makedirs(os.path.dirname(fp) or OUT, exist_ok=True)
@@ -466,17 +467,27 @@ for sl, dst in PAGE_MAP.items():
         alias(sl + '/', dst, sl)
 
 # ---------------- Liên hệ ----------------
-body = f'''<section class="dark lines phero"><div class="wrap">{crumbs([('Liên hệ', None)])}<span class="eyebrow" style="margin-top:18px">Liên hệ</span>
+MAIL_I = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
+SOCI = lambda k: f'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{SOC[k]}</svg>'
+body = f'''<section class="dark lines phero sm"><div class="wrap">{crumbs([('Liên hệ', None)])}
 <h1>Kết nối với Magiwan</h1><p class="muted" style="max-width:680px;margin:0">Nếu quý khách có gặp khó khăn vui lòng liên hệ với chúng tôi qua số Hotline 1900 6061 để được sự chăm sóc tốt nhất.</p></div></section>
-<section class="sec-sm"><div class="wrap"><div class="offices">
+<section class="contact-sec"><div class="wrap">
+<div class="contact-grid">
+<div class="offices">
 <div class="office main rv" id="tru-so"><span class="tag">Trụ sở chính</span><h3>Công ty TNHH A.D.A</h3><dl><dt>Địa chỉ</dt><dd>106-108 Thống Nhất, P. Phú Thọ Hoà, TP.HCM</dd><dt>Điện thoại</dt><dd><a href="tel:{HOT_RAW}">19006061</a> – Ext: 1</dd><dt>Email</dt><dd><a href="mailto:contact@magiwan.com">contact@magiwan.com</a></dd></dl></div>
 <div class="office rv" id="ha-noi"><span class="tag">Chi nhánh</span><h3>Hà Nội</h3><dl><dt>Địa chỉ</dt><dd>12-210/28 Hoàng Quốc Việt, P. Nghĩa Đô, TP. Hà Nội</dd><dt>Điện thoại</dt><dd><a href="tel:{HOT_RAW}">19006061</a> – Ext: 2</dd></dl></div>
 <div class="office rv" id="da-nang"><span class="tag">Chi nhánh</span><h3>Đà Nẵng</h3><dl><dt>Địa chỉ</dt><dd>39 Nguyễn Khoái, P. Hoà Cường, TP. Đà Nẵng</dd><dt>Điện thoại</dt><dd><a href="tel:{HOT_RAW}">19006061</a> – Ext: 3</dd></dl></div>
 </div>
-<div style="margin-top:28px;border-radius:22px;overflow:hidden;border:1px solid var(--gray-200)"><iframe title="Bản đồ trụ sở Magiwan" src="https://www.google.com/maps?q=106-108%20Th%E1%BB%91ng%20Nh%E1%BA%A5t%2C%20T%C3%A2n%20Ph%C3%BA%2C%20TP.HCM&output=embed" style="width:100%;height:380px;border:0;display:block" loading="lazy"></iframe></div>
-<div class="links-grid" style="margin-top:28px"><a class="lk" href="http://oa.zalo.me/2968827776650351981" target="_blank" rel="noopener">Zalo Official Account<small>Nhắn tin trực tiếp với bộ phận chăm sóc khách hàng</small></a><a class="lk" href="https://www.facebook.com/magiwan.ada" target="_blank" rel="noopener">Facebook Magiwan<small>Cập nhật hoạt động và sản phẩm mới</small></a><a class="lk" href="https://www.youtube.com/channel/UCOA2X14a-Iw7K52CSxy3Msw" target="_blank" rel="noopener">Kênh YouTube<small>Video hướng dẫn và giới thiệu giải pháp</small></a></div>
+<aside class="quick rv"><h3>Liên hệ nhanh</h3>
+<a class="qc" href="tel:{HOT_RAW}"><span class="qi">{ic("phone")}</span><span><b>{HOT}</b><small>Hotline tư vấn & hỗ trợ kỹ thuật</small></span></a>
+<a class="qc" href="{ZALO_URL}" target="_blank" rel="noopener"><span class="qi">{SOCI("zl")}</span><span><b>Zalo {ZALO}</b><small>Nhắn tin trực tiếp với bộ phận chăm sóc khách hàng</small></span></a>
+<a class="qc" href="mailto:contact@magiwan.com"><span class="qi">{MAIL_I}</span><span><b>contact@magiwan.com</b><small>Gửi yêu cầu báo giá, tư vấn</small></span></a>
+<a class="qc" href="https://www.facebook.com/magiwan.ada" target="_blank" rel="noopener"><span class="qi">{SOCI("fb")}</span><span><b>Facebook Magiwan</b><small>Cập nhật hoạt động và sản phẩm mới</small></span></a>
+</aside>
+</div>
+<div class="map"><iframe title="Bản đồ trụ sở Magiwan" src="https://www.google.com/maps?q=106-108%20Th%E1%BB%91ng%20Nh%E1%BA%A5t%2C%20Ph%C3%BA%20Th%E1%BB%8D%20H%C3%B2a%2C%20T%C3%A2n%20Ph%C3%BA%2C%20TP.HCM&output=embed" loading="lazy"></iframe></div>
 </div></section>'''
-page('lien-he/', 'Liên hệ – Magiwan | Công ty TNHH A.D.A', body, 'Liên hệ', 'Trụ sở 106-108 Thống Nhất, P. Phú Thọ Hoà, TP.HCM; chi nhánh Hà Nội, Đà Nẵng. Hotline 1900 6061.')
+page('lien-he/', 'Liên hệ – Magiwan | Công ty TNHH A.D.A', body, 'Liên hệ', 'Trụ sở 106-108 Thống Nhất, P. Phú Thọ Hoà, TP.HCM; chi nhánh Hà Nội, Đà Nẵng. Hotline 1900 6061.', cta=False)
 
 # ---------------- Dịch vụ hub ----------------
 def gcard(icon, title, desc, href, num='', feat=False):
@@ -550,12 +561,7 @@ body = f'''<section class="dark lines hero"><div class="wrap hg">
 
 <section class="sec"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Tin tức & Bản tin</span><h2>Cập nhật từ Magiwan</h2></div><a class="btn btn-o arrow" href="{{{{R}}}}tin-tuc/">Tất cả {len(news)} bài viết</a></div>
-<div class="cards">{''.join(card(p) for p in latest)}</div></div></section>
-
-<section class="sec-sm dark"><div class="wrap">
-<div class="sec-head" style="margin-bottom:28px"><div><span class="eyebrow">Thương hiệu & kênh liên kết</span><h2 style="color:#fff;font-size:30px">Sản phẩm của Magiwan</h2></div></div>
-<div class="eco"><a href="https://www.adstechnology.vn/" target="_blank" rel="noopener"><b>ADS Technology</b><span>Website chính thức</span><small>www.adstechnology.vn ↗</small></a><a href="https://v4.adagps.com/" target="_blank" rel="noopener"><b>adagps</b><span>Hệ thống giám sát hành trình trực tuyến</span><small>v4.adagps.com ↗</small></a><a href="http://moto.adagps.com/" target="_blank" rel="noopener"><b>Moto adagps</b><span>Định vị, chống trộm xe máy</span><small>moto.adagps.com ↗</small></a></div>
-</div></section>'''
+<div class="cards">{''.join(card(p) for p in latest)}</div></div></section>'''
 page('index.html', 'Magiwan – Wireless World | Giải pháp giám sát & quản lý phương tiện – Công ty TNHH A.D.A', body, '', depth=0)
 
 # ---------------- 404 + search index + sitemap ----------------
