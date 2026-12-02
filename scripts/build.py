@@ -210,7 +210,7 @@ NAV = [
  ('Giới thiệu', 'gioi-thieu/', [None, ('Về Magiwan', 'gioi-thieu/'), ('Tổng quan công ty', cat_url(107)), ('Văn hóa', cat_url(110)), ('Sự kiện', cat_url(109)), ('Tuyển dụng', cat_url(91))]),
  ('Giải pháp', cat_url(93), [None, ('Giải pháp theo chức năng', cat_url(98)), ('Giải pháp theo loại phương tiện', cat_url(99))]),
  ('Sản phẩm', cat_url(94), [None] + [(cn(c), cat_url(c)) for c in (336, 345, 344, 100, 101, 102, 103) if c in cats]),
- ('Phần mềm & Dịch vụ', 'dich-vu/', ['Phần mềm'] + [(t, U(s)) for t, s in (('Dragonfly – Quản lý đội xe', 'dragonfly'), ('Quản lý truy cập mạng WiFi', 'v4-wifi'), ('Gia công phần mềm', 'giacongphanmem')) if U(s)]
+ ('Dịch vụ', 'dich-vu/', ['Phần mềm'] + [(t, U(s)) for t, s in (('Dragonfly – Quản lý đội xe', 'dragonfly'), ('Quản lý truy cập mạng WiFi', 'v4-wifi'), ('Gia công phần mềm', 'giacongphanmem')) if U(s)]
    + [('Tất cả phần mềm', cat_url(95)), 'Dịch vụ khác'] + ([('Xuất nhập khẩu', U('xuat-nhap-khau'))] if U('xuat-nhap-khau') else [])),
  ('Tin tức', 'tin-tuc/', [None] + [(cn(c), cat_url(c)) for c in (60, 69, 332, 92, 1) if c in cats]),
  ('Liên hệ', 'lien-he/', [None, ('Trụ sở TP.HCM', 'lien-he/#tru-so'), ('Chi nhánh Hà Nội', 'lien-he/#ha-noi'), ('Chi nhánh Đà Nẵng', 'lien-he/#da-nang')]),
@@ -327,7 +327,7 @@ def top_section(cid):
     ch = cat_chain(cid)
     top = ch[0]['id'] if ch else cid
     return {8: 'Tin tức', 1: 'Tin tức', 106: 'Giới thiệu', 91: 'Giới thiệu'}.get(top) or (
-        'Sản phẩm' if 94 in [c['id'] for c in ch] else 'Giải pháp' if 93 in [c['id'] for c in ch] else 'Phần mềm & Dịch vụ' if top == 42 else '')
+        'Sản phẩm' if 94 in [c['id'] for c in ch] else 'Giải pháp' if 93 in [c['id'] for c in ch] else 'Dịch vụ' if top == 42 else '')
 
 # ---------------- Article pages ----------------
 def related(p, n=5):
@@ -505,10 +505,10 @@ SERV = [
  ('ship', 'Xuất nhập khẩu', first_exc('xuat-nhap-khau', 'Dịch vụ xuất nhập khẩu thiết bị.'), U('xuat-nhap-khau') or cat_url(42), False),
 ]
 cards_h = ''.join(gcard(a, b, c, d, f'0{i+1}', e) for i, (a, b, c, d, e) in enumerate(SERV))
-body = f'''<section class="dark lines phero" style="padding-bottom:96px"><div class="wrap">{crumbs([('Phần mềm & Dịch vụ', None)])}<span class="eyebrow" style="margin-top:18px">Dịch vụ</span>
+body = f'''<section class="dark lines phero" style="padding-bottom:96px"><div class="wrap">{crumbs([('Dịch vụ', None)])}<span class="eyebrow" style="margin-top:18px">Dịch vụ</span>
 <h1>Từ thiết bị đến phần mềm, từ camera đến dữ liệu</h1><p class="muted" style="max-width:680px;margin:0 0 40px">Magiwan cung cấp hệ sinh thái đầy đủ cho quản lý phương tiện và IoT: phần cứng, nền tảng phần mềm và dịch vụ tích hợp.</p>
 <div class="gcards">{cards_h}</div></div></section>'''
-page('dich-vu/', 'Phần mềm & Dịch vụ – Magiwan', body, 'Phần mềm & Dịch vụ')
+page('dich-vu/', 'Dịch vụ – Magiwan', body, 'Dịch vụ')
 
 # ---------------- Trang chủ ----------------
 def tile(cid):
@@ -574,7 +574,7 @@ open(f4, 'w').write(h4)
 open(os.path.join(OUT, '.nojekyll'), 'w').write('')
 idx = [{'t': p['title_t'], 'u': p['url'], 'c': cn(p['pcat']), 'd': vdate(p['date']), 'x': txt(p['clean'])[:400]} for p in posts]
 idx += [{'t': cn(c), 'u': cat_url(c), 'c': 'Chuyên mục', 'd': '', 'x': ''} for c in cats if any(set(q['categories']) & descendants(c) for q in posts)]
-idx += [{'t': t, 'u': u, 'c': 'Trang', 'd': '', 'x': ''} for t, u in (('Giới thiệu', 'gioi-thieu/'), ('Liên hệ', 'lien-he/'), ('Phần mềm & Dịch vụ', 'dich-vu/'), ('Tin tức', 'tin-tuc/'))]
+idx += [{'t': t, 'u': u, 'c': 'Trang', 'd': '', 'x': ''} for t, u in (('Giới thiệu', 'gioi-thieu/'), ('Liên hệ', 'lien-he/'), ('Dịch vụ', 'dich-vu/'), ('Tin tức', 'tin-tuc/'))]
 open(f'{OUT}/assets/js/search-index.js', 'w').write('window.MGW_IDX=' + json.dumps(idx, ensure_ascii=False, separators=(',', ':')) + ';')
 urls = [''] + [p['url'] for p in posts] + [cat_url(c) for c in cats] + ['gioi-thieu/', 'lien-he/', 'dich-vu/', 'tin-tuc/']
 open(f'{OUT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>https://www.magiwan.vn/{u}</loc></url>' for u in urls) + '</urlset>')
