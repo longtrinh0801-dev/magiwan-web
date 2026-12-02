@@ -468,15 +468,17 @@ for sl, dst in PAGE_MAP.items():
 
 # ---------------- Liên hệ ----------------
 MAIL_I = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
+MAPQ = {k: 'https://www.google.com/maps?q=' + urllib.parse.quote(v) + '&output=embed' for k, v in {'tru-so': '106-108 Thống Nhất, Phú Thọ Hòa, Tân Phú, TP. Hồ Chí Minh', 'ha-noi': '12-210/28 Hoàng Quốc Việt, Nghĩa Đô, Hà Nội', 'da-nang': '39 Nguyễn Khoái, Hòa Cường, Đà Nẵng'}.items()}
+MAP_JS = '''<script>(function(){var m=document.getElementById('office-map'),l=document.getElementById('map-label'),o=document.getElementById('map-open'),cs=document.querySelectorAll('.office[data-map]');if(!m)return;function pick(c,go){cs.forEach(function(x){x.classList.toggle('on',x===c);x.setAttribute('aria-pressed',x===c?'true':'false')});if(m.getAttribute('src')!==c.dataset.map)m.setAttribute('src',c.dataset.map);l.textContent=c.dataset.label;o.href=c.dataset.map.replace('&output=embed','');if(go){var r=m.getBoundingClientRect();if(r.top>innerHeight-160||r.bottom<0)m.scrollIntoView({behavior:'smooth',block:'center'})}}cs.forEach(function(c){c.addEventListener('click',function(e){if(e.target.closest('a'))return;pick(c,true)});c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(c,true)}})});var h=location.hash.slice(1),t=h&&document.getElementById(h);if(t&&t.dataset.map)pick(t,false);window.addEventListener('hashchange',function(){var x=document.getElementById(location.hash.slice(1));if(x&&x.dataset.map)pick(x,true)})})();</script>'''
 SOCI = lambda k: f'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{SOC[k]}</svg>'
 body = f'''<section class="dark lines phero sm"><div class="wrap">{crumbs([('Liên hệ', None)])}
 <h1>Kết nối với Magiwan</h1><p class="muted" style="max-width:680px;margin:0">Nếu quý khách có gặp khó khăn vui lòng liên hệ với chúng tôi qua số Hotline 1900 6061 để được sự chăm sóc tốt nhất.</p></div></section>
 <section class="contact-sec"><div class="wrap">
 <div class="contact-grid">
 <div class="offices">
-<div class="office main rv" id="tru-so"><span class="tag">Trụ sở chính</span><h3>Công ty TNHH A.D.A</h3><dl><dt>Địa chỉ</dt><dd>106-108 Thống Nhất, P. Phú Thọ Hoà, TP.HCM</dd><dt>Điện thoại</dt><dd><a href="tel:{HOT_RAW}">19006061</a> – Ext: 1</dd><dt>Email</dt><dd><a href="mailto:contact@magiwan.com">contact@magiwan.com</a></dd></dl></div>
-<div class="office rv" id="ha-noi"><span class="tag">Chi nhánh</span><h3>Hà Nội</h3><dl><dt>Địa chỉ</dt><dd>12-210/28 Hoàng Quốc Việt, P. Nghĩa Đô, TP. Hà Nội</dd><dt>Điện thoại</dt><dd><a href="tel:{HOT_RAW}">19006061</a> – Ext: 2</dd></dl></div>
-<div class="office rv" id="da-nang"><span class="tag">Chi nhánh</span><h3>Đà Nẵng</h3><dl><dt>Địa chỉ</dt><dd>39 Nguyễn Khoái, P. Hoà Cường, TP. Đà Nẵng</dd><dt>Điện thoại</dt><dd><a href="tel:{HOT_RAW}">19006061</a> – Ext: 3</dd></dl></div>
+<div class="office main rv on" id="tru-so" data-map="{MAPQ['tru-so']}" data-label="Trụ sở chính – TP.HCM" tabindex="0" role="button" aria-pressed="true"><span class="mapbtn">Xem bản đồ</span><span class="tag">Trụ sở chính</span><h3>Công ty TNHH A.D.A</h3><dl><dt>Địa chỉ</dt><dd>106-108 Thống Nhất, P. Phú Thọ Hoà, TP.HCM</dd><dt>Điện thoại</dt><dd><a href="tel:{HOT_RAW}">19006061</a> – Ext: 1</dd><dt>Email</dt><dd><a href="mailto:contact@magiwan.com">contact@magiwan.com</a></dd></dl></div>
+<div class="office rv" id="ha-noi" data-map="{MAPQ['ha-noi']}" data-label="Chi nhánh Hà Nội" tabindex="0" role="button" aria-pressed="false"><span class="mapbtn">Xem bản đồ</span><span class="tag">Chi nhánh</span><h3>Hà Nội</h3><dl><dt>Địa chỉ</dt><dd>12-210/28 Hoàng Quốc Việt, P. Nghĩa Đô, TP. Hà Nội</dd><dt>Điện thoại</dt><dd><a href="tel:{HOT_RAW}">19006061</a> – Ext: 2</dd></dl></div>
+<div class="office rv" id="da-nang" data-map="{MAPQ['da-nang']}" data-label="Chi nhánh Đà Nẵng" tabindex="0" role="button" aria-pressed="false"><span class="mapbtn">Xem bản đồ</span><span class="tag">Chi nhánh</span><h3>Đà Nẵng</h3><dl><dt>Địa chỉ</dt><dd>39 Nguyễn Khoái, P. Hoà Cường, TP. Đà Nẵng</dd><dt>Điện thoại</dt><dd><a href="tel:{HOT_RAW}">19006061</a> – Ext: 3</dd></dl></div>
 </div>
 <aside class="quick rv"><h3>Liên hệ nhanh</h3>
 <a class="qc" href="tel:{HOT_RAW}"><span class="qi">{ic("phone")}</span><span><b>{HOT}</b><small>Hotline tư vấn & hỗ trợ kỹ thuật</small></span></a>
@@ -485,7 +487,7 @@ body = f'''<section class="dark lines phero sm"><div class="wrap">{crumbs([('Li�
 <a class="qc" href="https://www.facebook.com/magiwan.ada" target="_blank" rel="noopener"><span class="qi">{SOCI("fb")}</span><span><b>Facebook Magiwan</b><small>Cập nhật hoạt động và sản phẩm mới</small></span></a>
 </aside>
 </div>
-<div class="map"><iframe title="Bản đồ trụ sở Magiwan" src="https://www.google.com/maps?q=106-108%20Th%E1%BB%91ng%20Nh%E1%BA%A5t%2C%20Ph%C3%BA%20Th%E1%BB%8D%20H%C3%B2a%2C%20T%C3%A2n%20Ph%C3%BA%2C%20TP.HCM&output=embed" loading="lazy"></iframe></div>
+<div class="map"><div class="map-cap"><b id="map-label">Trụ sở chính – TP.HCM</b><a id="map-open" href="{MAPQ['tru-so'].replace('&output=embed', '')}" target="_blank" rel="noopener">Mở Google Maps ↗</a></div><iframe id="office-map" title="Bản đồ văn phòng Magiwan" src="{MAPQ['tru-so']}" loading="lazy"></iframe></div>{MAP_JS}
 </div></section>'''
 page('lien-he/', 'Liên hệ – Magiwan | Công ty TNHH A.D.A', body, 'Liên hệ', 'Trụ sở 106-108 Thống Nhất, P. Phú Thọ Hoà, TP.HCM; chi nhánh Hà Nội, Đà Nẵng. Hotline 1900 6061.', cta=False)
 
