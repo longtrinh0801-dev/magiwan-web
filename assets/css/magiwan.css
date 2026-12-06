@@ -55,6 +55,7 @@ h1,h2,h3,h4,h5{font-family:var(--f-head);line-height:1.2;margin:0 0 .5em;color:i
 .nav .sub a{display:block;padding:9px 12px;color:var(--txt-d2);font-size:14px;border-radius:8px}
 .nav .sub a:hover{background:rgba(235,127,47,.12);color:#fff;text-decoration:none}
 .nav .sub .grp{padding:10px 12px 4px;font:700 11px/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--orange-l)}
+.nav .sub li.ind a{padding:6px 12px 6px 28px;font-size:13.5px;position:relative}.nav .sub li.ind a::before{content:"";position:absolute;left:15px;top:50%;width:5px;height:5px;border-radius:50%;background:var(--orange);transform:translateY(-50%)}
 .hdr-cta{display:flex;gap:10px;align-items:center}
 .icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line-d);background:transparent;color:var(--txt-d);display:grid;place-items:center;cursor:pointer}
 .icon-btn:hover{border-color:var(--orange);color:#fff}

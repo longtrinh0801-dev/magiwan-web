@@ -230,9 +230,18 @@ def cn(cid): return NICE.get(cid, cname(cid))
 
 # ---------------- Navigation ----------------
 def U(slug): return by_slug[slug]['url'] if slug in by_slug else None
+ND319 = 'giai-phap-quan-ly-phuong-tien-nghi-dinh-319-2026'; HUB = 'giai-phap-theo-loai-phuong-tien'
+ND319_GROUPS = [('Giải pháp đáp ứng Nghị định 319/2026', ND319),
+ ('Xe nội bộ, cứu thương, cứu hộ', 'giai-phap-xe-noi-bo-cuu-thuong-cuu-ho-nghi-dinh-319'),
+ ('Xe tải hàng hoá', 'giai-phap-quan-ly-nhien-lieu-xe-tai'),
+ ('Taxi, xe công nghệ dưới 8 chỗ', 'giai-phap-xe-duoi-8-cho-taxi-nghi-dinh-319'),
+ ('Xe khách 8–29 chỗ, limousine', 'giai-phap-xe-khach-8-den-29-cho-nghi-dinh-319'),
+ ('Xe khách trên 29 chỗ, xe giường nằm', 'camera-hanh-trinh-cho-xe-khach-nghi-dinh-10-2020-nd-cp'),
+ ('Xe đầu kéo, container', 'camera-hanh-trinh-xe-container-dau-keo-nghi-dinh-10-2020-nd-cp')]
 NAV = [
  ('Giới thiệu', 'gioi-thieu/', [None, ('Về Magiwan', 'gioi-thieu/'), ('Tổng quan công ty', cat_url(107)), ('Văn hóa', cat_url(110)), ('Sự kiện', cat_url(109)), ('Tuyển dụng', cat_url(91))]),
- ('Giải pháp', cat_url(93), [None, ('Giải pháp theo chức năng', cat_url(98)), ('Giải pháp theo loại phương tiện', cat_url(99))] + EXTRA_MENU),
+ ('Giải pháp', cat_url(93), [None, ('Giải pháp đáp ứng NĐ 319/2026', ND319 + '/'), ('Giải pháp theo loại phương tiện', HUB + '/')]
+   + [(t, U(sl), 'ind') for t, sl in ND319_GROUPS if U(sl)] + [('Giải pháp theo chức năng', cat_url(98))]),
  ('Sản phẩm', cat_url(94), [None] + [(cn(c), cat_url(c)) for c in (336, 345, 344, 100, 101, 102, 103) if c in cats]),
  ('Dịch vụ', 'dich-vu/', ['Phần mềm'] + [(t, U(s)) for t, s in (('Dragonfly – Quản lý đội xe', 'dragonfly'), ('Quản lý truy cập mạng WiFi', 'v4-wifi'), ('Gia công phần mềm', 'giacongphanmem')) if U(s)]
    + [('Tất cả phần mềm', cat_url(95)), 'Dịch vụ khác'] + ([('Xuất nhập khẩu', U('xuat-nhap-khau'))] if U('xuat-nhap-khau') else [])),
@@ -249,7 +258,7 @@ def header(r, active):
             for it in sub:
                 if it is None: continue
                 if isinstance(it, str): items.append(f'<li class="grp">{esc(it)}</li>'); continue
-                items.append(f'<li><a href="{r}{it[1]}">{esc(it[0])}</a></li>')
+                items.append(f'<li{" class=" + chr(34) + it[2] + chr(34) if len(it) > 2 else ""}><a href="{r}{it[1]}">{esc(it[0])}</a></li>')
             subh = f'<ul class="sub">{"".join(items)}</ul>'
         on = ' on' if active == label else ''
         lis.append(f'<li class="has{on}"><a href="{r}{href}">{esc(label)}</a>{subh}</li>')
@@ -284,7 +293,7 @@ def footer(r, cta=True):
   <div class="soc"><a href="https://www.facebook.com/magiwan.ada" target="_blank" rel="noopener" aria-label="Facebook">{s("fb")}</a><a href="{ZALO_URL}" target="_blank" rel="noopener" aria-label="Zalo 0906 997 565">{s("zl")}</a></div>
  </div>
  <div><h5>Giải pháp & Sản phẩm</h5><ul>
-  <li><a href="{r}{cat_url(99)}">Theo loại phương tiện</a></li><li><a href="{r}{cat_url(98)}">Theo chức năng</a></li>
+  <li><a href="{r}{HUB}/">Theo loại phương tiện</a></li><li><a href="{r}{cat_url(98)}">Theo chức năng</a></li>
   <li><a href="{r}{cat_url(336)}">Camera hành trình 4G/GPS</a></li><li><a href="{r}{cat_url(344)}">Giám sát nhiệt độ, độ ẩm</a></li>
   <li><a href="{r}{cat_url(100)}">Thiết bị GSHT – GPS Tracker</a></li><li><a href="{r}{cat_url(95)}">Phần mềm</a></li></ul></div>
  <div><h5>Công ty</h5><ul>
@@ -390,10 +399,21 @@ for i, p in enumerate(posts):
     catlinks = ' · '.join(f'<a href="{{{{R}}}}{cat_url(c)}">{esc(cn(c))}</a>' for c in p['categories'] if c in cats)
     body = f'''<section class="dark lines phero"><div class="wrap">{crumbs(cr)}
 <h1>{esc(p["title_t"])}</h1><div class="meta"><span>{vdate(p["date"])}</span><span>{catlinks}</span></div></div></section>
-<div class="wrap layout{' full' if p.get('full') else ''}"><article class="prose">{lead}{body_html if body_html else '<p><em>Nội dung bài viết đang được cập nhật.</em></p>'}
+<div class="wrap layout full"><article class="prose">{lead}{body_html if body_html else '<p><em>Nội dung bài viết đang được cập nhật.</em></p>'}
 <div class="share"><span>Chia sẻ:</span><a href="https://www.facebook.com/sharer/sharer.php?u=https://www.magiwan.vn/{p["slug"]}/" target="_blank" rel="noopener">Facebook</a><a href="https://zalo.me/share?u=https://www.magiwan.vn/{p["slug"]}/" target="_blank" rel="noopener">Zalo</a><a href="mailto:?subject={urllib.parse.quote(p["title_t"])}&body=https://www.magiwan.vn/{p["slug"]}/">Email</a></div>
-{pn}</article>{'' if p.get('full') else sidebar(p)}</div>'''
+{pn}</article></div>'''
     page(p['url'], f'{p["title_t"]} – Magiwan', body, top_section(p['pcat']), p['exc'], og=fm_url(p, 'large'))
+
+# ---------------- Trang riêng trong repo (content/pages/<slug>/) ----------------
+PDIR = os.path.join(ROOT, 'content', 'pages')
+for _slug in sorted(os.listdir(PDIR)) if os.path.isdir(PDIR) else []:
+    _d = os.path.join(PDIR, _slug); _meta = os.path.join(_d, 'page.json')
+    if not os.path.isfile(_meta): continue
+    _m = json.load(open(_meta))
+    if os.path.isdir(os.path.join(_d, 'img')):
+        shutil.copytree(os.path.join(_d, 'img'), os.path.join(OUT, _m['slug'], 'img'), dirs_exist_ok=True)
+    page(_m['slug'] + '/', _m['title'] + ' – Magiwan', open(os.path.join(_d, 'body.html')).read(), _m.get('active', ''), _m.get('desc', ''),
+         og=(_m['slug'] + '/' + _m['og']) if _m.get('og') else None)
 
 # ---------------- Category listings ----------------
 PER = 12

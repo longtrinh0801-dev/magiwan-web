@@ -1,0 +1,196 @@
+<style>.nd319{--orange:#EB7F2F;--orange-l:#F69132;--orange-d:#E5712D;--ot:#B8480A;--tint:#FDEBDD;--warm:#FFF7F1;--ch:#383B3E;--ink:#1F2124;
+--g600:#6B7075;--g200:#D9DCDF;--g100:#ECEDEF;--blue:#1E7FA6;--good:#1E8449;--grad:linear-gradient(135deg,#F69132,#E5712D);
+--fh:'Montserrat',Arial,sans-serif;--fb:'Open Sans',Arial,sans-serif;--r:14px;--rl:22px}
+.nd319 *{box-sizing:border-box}
+.nd319{scroll-behavior:smooth}
+.nd319{margin:0;font:400 17px/1.7 var(--fb);color:var(--ink);background:#FBF1E8;-webkit-font-smoothing:antialiased}
+.nd319 .page{max-width:1280px;margin:0 auto;background:repeating-linear-gradient(115deg,rgba(235,127,47,.035) 0 1px,transparent 1px 90px),linear-gradient(165deg,#FFF1E5 0%,#FFF7F1 38%,#FFFCFA 75%,#fff 100%);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.nd319 img{max-width:100%;height:auto;display:block}
+.nd319 a{color:var(--ot);text-underline-offset:3px}
+.nd319 :focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+.nd319 h1,.nd319 h2,.nd319 h3{font-family:var(--fh);color:var(--ink);margin:0}
+.nd319 .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.nd319 header.brand{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:10px 28px;background:#fff;border-bottom:1px solid var(--g200);box-shadow:0 2px 10px rgba(31,33,36,.05)}
+.nd319 header.brand:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad)}
+.nd319 header.brand img{height:34px;width:auto}
+.nd319 header.brand nav{flex:1;font:600 14px var(--fh);color:var(--g600)}
+.nd319 .btn{display:inline-flex;align-items:center;gap:8px;font:700 15px/1 var(--fh);color:#fff;text-decoration:none;background:var(--grad);padding:11px 18px;border-radius:99px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),3px 4px 0 rgba(184,72,10,.35),7px 9px 14px -3px rgba(229,113,45,.45)}
+.nd319 .btn svg{width:16px;height:16px}
+.nd319 .btn.ghost{background:#fff;color:var(--ot);border:1.5px solid var(--orange);box-shadow:3px 4px 0 rgba(229,113,45,.25)}
+.nd319 .ico{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:12px;color:#fff;position:relative}
+.nd319 .ico:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.15);pointer-events:none}
+.nd319 .ico svg{display:block}
+.nd319 .chip{display:inline-block;font:600 13px var(--fh);color:var(--ot);background:var(--tint);border:1px solid #F6C9A6;padding:5px 12px;border-radius:99px}
+.nd319 .hero{padding:40px 0 8px}
+.nd319 .hero .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:center}
+.nd319 .hero h1{font-size:clamp(30px,3.6vw,44px);line-height:1.15;letter-spacing:-.015em;font-weight:800;margin:16px 0 0}
+.nd319 .hero h1 em{font-style:normal;color:var(--ot)}
+.nd319 .hero .lede{font-size:18px;color:var(--ch);margin:18px 0 0;max-width:50ch}
+.nd319 .hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.nd319 .photo{position:relative;border-radius:var(--rl);overflow:hidden;background:#eee;box-shadow:6px 8px 0 rgba(229,113,45,.22),14px 18px 30px -10px rgba(150,60,10,.35)}
+.nd319 .photo img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.nd319 .credit{font-size:12px;color:var(--g600);margin:10px 2px 0;line-height:1.5}
+.nd319 .credit a{color:var(--g600)}
+.nd319 .hot{position:absolute;transform:translate(-9px,-50%);display:flex;align-items:center;gap:8px;font:700 13px/1.2 var(--fh);color:var(--ink);white-space:nowrap}
+.nd319 .hot i{width:18px;height:18px;border-radius:50%;background:var(--orange);border:3px solid #fff;box-shadow:0 0 0 0 rgba(235,127,47,.7);animation:ping 2.2s infinite;flex:none}
+.nd319 .hot span{background:#fff;padding:5px 10px;border-radius:8px;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.nd319 .hot.l{flex-direction:row-reverse;transform:translate(calc(-100% + 9px),-50%)}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(235,127,47,.7)}70%{box-shadow:0 0 0 14px rgba(235,127,47,0)}100%{box-shadow:0 0 0 0 rgba(235,127,47,0)}}
+.nd319 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:38px 0 0}
+.nd319 .kt{--h:#EB7F2F;--t:#FFF4EA;background:linear-gradient(180deg,#fff 0%,var(--t) 60%,color-mix(in srgb,var(--t) 80%,var(--h) 20%) 100%);border:1px solid color-mix(in srgb,var(--h) 30%,#fff);border-top:4px solid var(--h);border-radius:14px;padding:12px 16px 14px;box-shadow:inset 0 1px 0 #fff,5px 6px 0 color-mix(in srgb,var(--h) 30%,transparent),10px 12px 18px -4px color-mix(in srgb,var(--h) 45%,transparent);transform:translate(-2px,-2px)}
+.nd319 .kt.c2{--h:#22A06B;--t:#EAF8F1}
+.nd319 .kt.c3{--h:#1E7FA6;--t:#E9F5FB}
+.nd319 .kt.c4{--h:#7E4FCF;--t:#F3EEFC}
+.nd319 .kt.c5{--h:#D9404A;--t:#FDEEEF}
+.nd319 .kt .kh{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--g600);line-height:1.35}
+.nd319 .kt .v{font:800 26px/1.1 var(--fh);margin-top:8px;color:var(--ink);font-variant-numeric:tabular-nums}
+.nd319 .kt .d{font-size:13px;color:var(--g600);margin-top:4px}
+.nd319 section{padding:56px 0 8px}
+.nd319 h2{display:flex;align-items:center;gap:14px;font-size:clamp(24px,2.6vw,32px);line-height:1.2;font-weight:800}
+.nd319 .sub{color:var(--g600);font-size:17px;margin:12px 0 0 58px;max-width:68ch}
+.nd319 .card{background:#fff;border:1px solid #F3DCC8;border-radius:var(--rl);padding:24px 26px;box-shadow:5px 6px 0 rgba(229,113,45,.14),10px 12px 22px -8px rgba(229,113,45,.3)}
+.nd319 .band{margin-top:26px}
+.nd319 .tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:28px;position:relative}
+.nd319 .tl:before{content:"";position:absolute;left:4%;right:4%;top:22px;height:4px;border-radius:2px;background:linear-gradient(90deg,#F69132,#F9C9A0)}
+.nd319 .tl li{list-style:none;position:relative;padding-top:52px}
+.nd319 .tl li:before{content:"";position:absolute;left:50%;top:12px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#fff;border:4px solid #F9C9A0}
+.nd319 .tl li.on:before{border-color:var(--ch)}
+.nd319 .tl li.key:before{background:var(--orange);border-color:#fff;box-shadow:0 0 0 4px var(--orange),0 0 0 9px rgba(235,127,47,.25)}
+.nd319 .tl .c{background:#fff;border:1px solid var(--g100);border-radius:14px;padding:14px 14px 16px;height:100%;text-align:center}
+.nd319 .tl .key .c{background:var(--tint);border-color:#F6C9A6;box-shadow:4px 5px 0 rgba(229,113,45,.25)}
+.nd319 .tl time{display:block;font:800 18px var(--fh);color:var(--ink)}
+.nd319 .tl .key time{color:var(--ot)}
+.nd319 .tl small{display:block;font:700 12px var(--fh);color:var(--g600);margin:4px 0 6px}
+.nd319 .tl .key small{color:var(--ot)}
+.nd319 .tl p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ch)}
+.nd319 .tl li.off p,.nd319 .tl li.off time{color:#9AA0A6}
+.nd319 .note{display:flex;gap:14px;align-items:flex-start;margin-top:22px;padding:16px 18px;border-radius:14px;background:var(--warm);border:1px solid #F6D7BF;border-left:5px solid var(--orange);font-size:16px}
+.nd319 table{border-collapse:separate;border-spacing:0;width:100%;font-size:15.5px;border:1px solid var(--g200);border-radius:var(--r);overflow:hidden;box-shadow:5px 6px 0 rgba(229,113,45,.2),10px 12px 18px -6px rgba(229,113,45,.36);background:#fff;margin-top:24px}
+.nd319 th{background:linear-gradient(180deg,#F9A866 0%,#F08A3A 45%,#E06A26 100%);color:#fff;padding:12px 14px;text-align:left;font:700 14px var(--fh);text-shadow:0 1px 1px rgba(120,45,0,.35)}
+.nd319 td{padding:12px 14px;border-bottom:1px solid #ECEDEF;vertical-align:top}
+.nd319 tr:last-child td{border-bottom:0}
+.nd319 tr:nth-child(even) td{background:#FFFBF7}
+.nd319 td b{font-family:var(--fh)}
+.nd319 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:26px}
+.nd319 .dev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.nd319 .dev>div{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--g100);border-radius:14px;padding:14px 16px}
+.nd319 .dev b{display:block;font:700 16px/1.3 var(--fh);margin-bottom:3px}
+.nd319 .dev p{margin:0;font-size:15px;line-height:1.55;color:var(--ch)}
+.nd319 .aiwrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px;margin-top:26px;align-items:start}
+.nd319 .zone{position:absolute;border:3px solid #22A06B;border-radius:10px;background:rgba(34,160,107,.12);animation:zone 9s infinite}
+.nd319 .zone b{position:absolute;left:-3px;top:-30px;font:700 12.5px var(--fh);color:#fff;background:#22A06B;padding:5px 9px;border-radius:6px;white-space:nowrap;animation:zoneb 9s infinite}
+.nd319 .z2{animation-delay:-3s}
+.nd319 .z2 b{animation-delay:-3s}
+@keyframes zone{0%,55%{border-color:#22A06B;background:rgba(34,160,107,.12)}62%,92%{border-color:#EB7F2F;background:rgba(235,127,47,.18)}100%{border-color:#22A06B}}
+@keyframes zoneb{0%,55%{background:#22A06B}62%,92%{background:#EB7F2F}100%{background:#22A06B}}
+.nd319 .osd{position:absolute;left:0;right:0;top:0;padding:8px 14px;font:600 12.5px var(--fh);color:#fff;background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,0))}
+.nd319 .status{display:grid;gap:10px}
+.nd319 .st{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--g100);border-radius:12px;padding:12px 14px;font-size:15px}
+.nd319 .st b{display:block;font:700 15px var(--fh)}
+.nd319 .st small{color:var(--g600);font-size:13.5px}
+.nd319 .st .ok{margin-left:auto;font:700 12px var(--fh);color:#13704A;background:#D5F5E3;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.nd319 .say{display:flex;gap:12px;align-items:flex-start;background:var(--grad);color:#1F2124;border-radius:14px;padding:14px 16px;box-shadow:4px 5px 0 rgba(184,72,10,.3)}
+.nd319 .say q{font:700 16.5px/1.35 var(--fh);quotes:"“" "”"}
+.nd319 .say small{display:block;font-size:13px;margin-top:4px}
+.nd319 .fig img{width:100%;border-radius:var(--rl);border:1px solid #F3DCC8}
+.nd319 .fig figcaption{font-size:14px;color:var(--g600);margin-top:10px}
+.nd319 figure{margin:0}
+.nd319 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:26px;padding:0;counter-reset:s}
+.nd319 .steps li{list-style:none;counter-increment:s;background:#fff;border:1px solid #F3DCC8;border-radius:16px;padding:16px 18px;font-size:15.5px;line-height:1.55;box-shadow:4px 5px 0 rgba(34,160,107,.18)}
+.nd319 .steps li:before{content:counter(s);display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#34C185,#1F9A66);color:#fff;font:800 14px var(--fh);margin-bottom:10px;box-shadow:2px 3px 0 #1F9A6655}
+.nd319 .drv{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:26px}
+.nd319 .drv>div{display:flex;gap:14px;background:#fff;border:1px solid var(--g100);border-radius:16px;padding:16px 18px}
+.nd319 .drv b{display:block;font:700 16px/1.35 var(--fh);margin-bottom:4px}
+.nd319 .drv p{margin:0;font-size:15px;line-height:1.55;color:var(--ch)}
+.nd319 .faq{margin-top:22px;max-width:880px}
+.nd319 .faq details{background:#fff;border:1px solid var(--g100);border-radius:14px;margin-bottom:10px;padding:2px 18px}
+.nd319 .faq summary{cursor:pointer;list-style:none;font:700 16.5px/1.4 var(--fh);padding:14px 30px 14px 0;position:relative}
+.nd319 .faq summary::-webkit-details-marker{display:none}
+.nd319 .faq summary:after{content:"+";position:absolute;right:0;top:10px;font:700 22px var(--fh);color:var(--orange)}
+.nd319 .faq details[open] summary:after{content:"–"}
+.nd319 .faq p{margin:0 0 16px;font-size:16px}
+.nd319 .sib{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.nd319 .sib a{font:600 14.5px var(--fb);color:var(--ink);text-decoration:none;background:#fff;border:1.5px solid #F3DCC8;padding:10px 14px;border-radius:99px}
+.nd319 .sib a:hover{border-color:var(--orange)}
+.nd319 footer.brand{margin-top:56px;background:linear-gradient(135deg,#F69132 0%,#EB7F2F 45%,#D9651F 100%);color:#fff;padding:36px 0}
+.nd319 footer.brand .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+.nd319 footer.brand h2{color:#fff;font-size:26px}
+.nd319 footer.brand p{margin:8px 0 0;max-width:56ch;color:rgba(255,255,255,.92)}
+.nd319 footer.brand .btn{background:#fff;color:var(--ot);box-shadow:3px 4px 0 rgba(120,45,0,.3)}
+.nd319 .src{font-size:13px;color:var(--g600);padding:22px 0 30px;line-height:1.6}
+.nd319 .src p{margin:0 0 6px;max-width:100ch}
+@media (max-width:980px){.nd319 .hero .grid,.nd319 .aiwrap,.nd319 .two{grid-template-columns:1fr}
+.nd319 .tiles{grid-template-columns:repeat(2,1fr)}
+.nd319 .tl{grid-template-columns:1fr;gap:10px}
+.nd319 .tl:before{display:none}
+.nd319 .tl li{padding:0 0 0 0}
+.nd319 .tl li:before{display:none}
+.nd319 .tl .c{text-align:left}
+.nd319 .sub{margin-left:0}}
+@media (max-width:620px){.nd319{font-size:16px}
+.nd319 .wrap{padding:0 18px}
+.nd319 header.brand{padding:10px 16px}
+.nd319 header.brand nav{display:none}
+.nd319 .dev{grid-template-columns:1fr}
+.nd319 .tiles{grid-template-columns:1fr 1fr;gap:12px}
+.nd319 .kt .v{font-size:21px}
+.nd319 h2{font-size:22px;gap:10px}
+.nd319 h2 .ico{width:36px!important;height:36px!important}
+.nd319 .hot span{font-size:11px;padding:3px 7px}
+.nd319 table{font-size:14px;display:block;overflow-x:auto}}
+@media (prefers-reduced-motion:reduce){.nd319 *{animation:none!important;scroll-behavior:auto!important}}
+.nd319 .grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:30px}
+.nd319 .vc{background:#fff;border:1px solid #F3DCC8;border-radius:var(--rl);overflow:hidden;box-shadow:5px 6px 0 rgba(229,113,45,.18),10px 12px 22px -8px rgba(229,113,45,.32);transition:transform .15s,box-shadow .15s}
+.nd319 .vc:hover{transform:translate(-2px,-2px);box-shadow:7px 9px 0 rgba(229,113,45,.22),14px 16px 26px -8px rgba(229,113,45,.38)}
+.nd319 .vc .ph{position:relative;display:block}
+.nd319 .vc .ph img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.nd319 .vc .noimg{display:none}
+.nd319 .vc .nf .noimg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;aspect-ratio:3/2;background:linear-gradient(160deg,#FFF1E5,#FDEBDD);color:var(--g600);font-size:13px}
+.nd319 .vc .dl{position:absolute;left:12px;bottom:12px;background:#fff;border-radius:10px;padding:6px 10px;font:600 12px var(--fh);color:var(--g600);box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.nd319 .vc .in{position:absolute;right:10px;top:10px;width:46%;background:#fff;border-radius:12px;padding:4px 4px 0;box-shadow:3px 4px 0 rgba(229,113,45,.35),0 6px 14px rgba(0,0,0,.18)}
+.nd319 .vc .ph .in img{aspect-ratio:3/2;border-radius:9px}
+.nd319 .vc .in span,.nd319 .vc .tg{display:block;font:700 11.5px var(--fh);color:var(--ch);padding:3px 6px 5px}
+.nd319 .vc .tg{position:absolute;left:10px;top:10px;background:#fff;border-radius:8px;padding:4px 8px;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.nd319 .vc .dl b{display:block;font:800 17px var(--fh);color:var(--ot)}
+.nd319 .vc .bd{padding:16px 18px 14px}
+.nd319 .vc .tt{display:flex;gap:12px;align-items:flex-start}
+.nd319 .vc h3{font-size:18px;line-height:1.3}
+.nd319 .vc h3 a{color:var(--ink);text-decoration:none}
+.nd319 .vc h3 a:hover{color:var(--ot)}
+.nd319 .vc .tt p{margin:4px 0 0;font-size:14.5px;color:var(--g600);line-height:1.45}
+.nd319 .vc .cr{font-size:11.5px;color:#9AA0A6;margin:12px 0 0;line-height:1.4}
+.nd319 .vc .cr a{color:#9AA0A6}
+.nd319 .intro{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:30px;align-items:end;padding-top:40px}
+.nd319 .intro h1{font-size:clamp(30px,3.4vw,42px);line-height:1.15;font-weight:800;margin-top:14px}
+.nd319 .intro p{font-size:17.5px;color:var(--ch);margin:14px 0 0;max-width:60ch}
+@media (max-width:980px){.nd319 .grid6{grid-template-columns:1fr 1fr}
+.nd319 .intro{grid-template-columns:1fr}}
+@media (max-width:620px){.nd319 .grid6{grid-template-columns:1fr}}
+.nd319{background:transparent;padding:8px 0 80px}.nd319 .intro{padding-top:48px}</style><div class="nd319"><div class="wrap">
+<div class="intro"><div><span class="chip">Nghị định 319/2026/NĐ-CP</span>
+<h1>Xe của bạn phải lắp gì, và trước ngày nào?</h1>
+<p>Nghị định 319 áp dụng cho xe kinh doanh vận tải, xe đầu kéo, xe cứu thương, xe cứu hộ và xe vận tải nội bộ, nhưng mỗi nhóm xe có mốc riêng. Chọn đúng loại xe để xem hạn chót, thiết bị cần lắp và những gì tài xế cần biết.</p></div>
+<div class="tiles" style="grid-template-columns:1fr 1fr;margin:0">
+<div class="kt"><div class="kh"><span class="ico" style="width:28px;height:28px;background:linear-gradient(135deg,#F69132,#E5712D);box-shadow:3px 4px 0 #E5712D55,6px 8px 12px #E5712D55"><svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="15"><rect height="15" rx="2.5" width="17" x="3.5" y="5"></rect><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3"></path></svg></span>Nghị định có hiệu lực</div><div class="v">01/07/2027</div></div>
+<div class="kt c5"><div class="kh"><span class="ico" style="width:28px;height:28px;background:linear-gradient(135deg,#F26B6F,#D9404A);box-shadow:3px 4px 0 #D9404A55,6px 8px 12px #D9404A55"><svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="15"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></span>Hết hạn thiết bị cũ</div><div class="v">31/12/2029</div></div></div></div>
+<div class="grid6"><article class="vc"><a class="ph" href="{{R}}camera-hanh-trinh-cho-xe-khach-nghi-dinh-10-2020-nd-cp/"><img alt="Xe khách trên 29 chỗ, xe giường nằm" loading="lazy" src="{{R}}giai-phap-theo-loai-phuong-tien/img/magiwan_k29_render.jpg"/><span class="noimg"><span class="ico" style="width:84px;height:84px;background:linear-gradient(135deg,#F69132,#E5712D);box-shadow:3px 4px 0 #E5712D55,6px 8px 12px #E5712D55"><svg aria-hidden="true" fill="none" height="42" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="42"><rect height="14" rx="2.5" width="16" x="4" y="3.5"></rect><path d="M4 11h16M7.5 20.5v-3M16.5 20.5v-3"></path><circle cx="8" cy="14.3" r=".8"></circle><circle cx="16" cy="14.3" r=".8"></circle></svg></span><small>Ảnh xe thật đang bổ sung</small></span>
+<span class="dl">Hạn lắp camera khoang khách<b>01/01/2029</b></span></a>
+<div class="bd"><div class="tt"><span class="ico" style="width:38px;height:38px;background:linear-gradient(135deg,#F69132,#E5712D);box-shadow:3px 4px 0 #E5712D55,6px 8px 12px #E5712D55"><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="19"><rect height="14" rx="2.5" width="16" x="4" y="3.5"></rect><path d="M4 11h16M7.5 20.5v-3M16.5 20.5v-3"></path><circle cx="8" cy="14.3" r=".8"></circle><circle cx="16" cy="14.3" r=".8"></circle></svg></span><div><h3><a href="{{R}}camera-hanh-trinh-cho-xe-khach-nghi-dinh-10-2020-nd-cp/">Xe khách trên 29 chỗ, xe giường nằm</a></h3><p>Xe giường nằm, xe khách tuyến, xe buýt lớn</p></div></div>
+<p class="cr">Ảnh: Magiwan</p></div></article><article class="vc"><a class="ph" href="{{R}}giai-phap-xe-khach-8-den-29-cho-nghi-dinh-319/"><img alt="Xe khách 8–29 chỗ, limousine" loading="lazy" src="{{R}}giai-phap-theo-loai-phuong-tien/img/magiwan_k829_duo.jpg"/><span class="noimg"><span class="ico" style="width:84px;height:84px;background:linear-gradient(135deg,#3A9BC4,#1E7FA6);box-shadow:3px 4px 0 #1E7FA655,6px 8px 12px #1E7FA655"><svg aria-hidden="true" fill="none" height="42" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="42"><rect height="14" rx="2.5" width="16" x="4" y="3.5"></rect><path d="M4 11h16M7.5 20.5v-3M16.5 20.5v-3"></path><circle cx="8" cy="14.3" r=".8"></circle><circle cx="16" cy="14.3" r=".8"></circle></svg></span><small>Ảnh xe thật đang bổ sung</small></span>
+<span class="dl">Hạn lắp camera khoang khách<b>01/01/2030</b></span></a>
+<div class="bd"><div class="tt"><span class="ico" style="width:38px;height:38px;background:linear-gradient(135deg,#3A9BC4,#1E7FA6);box-shadow:3px 4px 0 #1E7FA655,6px 8px 12px #1E7FA655"><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="19"><rect height="14" rx="2.5" width="16" x="4" y="3.5"></rect><path d="M4 11h16M7.5 20.5v-3M16.5 20.5v-3"></path><circle cx="8" cy="14.3" r=".8"></circle><circle cx="16" cy="14.3" r=".8"></circle></svg></span><div><h3><a href="{{R}}giai-phap-xe-khach-8-den-29-cho-nghi-dinh-319/">Xe khách 8–29 chỗ, limousine</a></h3><p>Limousine, xe hợp đồng, xe du lịch</p></div></div>
+<p class="cr">Ảnh ghép. Xe 16 chỗ: EurovisionNim, <a href="https://commons.wikimedia.org/wiki/File:2006-2012_Ford_Transit_(VM)_LX_van_(2015-12-23)_01.jpg" rel="noopener" target="_blank">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a> (đã chỉnh sửa: cắt khung, thêm logo Magiwan). Xe 27 chỗ: tư liệu Magiwan (đã thêm logo)</p></div></article><article class="vc"><a class="ph" href="{{R}}giai-phap-xe-duoi-8-cho-taxi-nghi-dinh-319/"><img alt="Taxi, xe công nghệ dưới 8 chỗ" loading="lazy" src="{{R}}giai-phap-theo-loai-phuong-tien/img/magiwan_k8_duo.jpg"/><span class="noimg"><span class="ico" style="width:84px;height:84px;background:linear-gradient(135deg,#A47AE6,#7E4FCF);box-shadow:3px 4px 0 #7E4FCF55,6px 8px 12px #7E4FCF55"><svg aria-hidden="true" fill="none" height="42" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="42"><rect height="13" rx="2.5" width="17" x="3.5" y="5.5"></rect><circle cx="9" cy="11.2" r="2.1"></circle><path d="M5.8 16c.5-1.6 1.7-2.4 3.2-2.4s2.7.8 3.2 2.4M14.5 10h3.5M14.5 13.5h3.5"></path></svg></span><small>Ảnh xe thật đang bổ sung</small></span>
+<span class="dl">Hạn lắp camera người lái<b>01/01/2028</b></span></a>
+<div class="bd"><div class="tt"><span class="ico" style="width:38px;height:38px;background:linear-gradient(135deg,#A47AE6,#7E4FCF);box-shadow:3px 4px 0 #7E4FCF55,6px 8px 12px #7E4FCF55"><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="19"><rect height="13" rx="2.5" width="17" x="3.5" y="5.5"></rect><circle cx="9" cy="11.2" r="2.1"></circle><path d="M5.8 16c.5-1.6 1.7-2.4 3.2-2.4s2.7.8 3.2 2.4M14.5 10h3.5M14.5 13.5h3.5"></path></svg></span><div><h3><a href="{{R}}giai-phap-xe-duoi-8-cho-taxi-nghi-dinh-319/">Taxi, xe công nghệ dưới 8 chỗ</a></h3><p>Taxi, xe hợp đồng dưới 8 chỗ</p></div></div>
+<p class="cr">Ảnh ghép. Ảnh GrabCar Hyundai Ioniq điện, sử dụng với sự đồng ý của Grab (đã thêm logo Magiwan). Taxi: tư liệu Magiwan (đã thêm logo)</p></div></article><article class="vc"><a class="ph" href="{{R}}giai-phap-quan-ly-nhien-lieu-xe-tai/"><img alt="Xe tải hàng hoá" loading="lazy" src="{{R}}giai-phap-theo-loai-phuong-tien/img/magiwan_tai_thaco.jpg"/><span class="noimg"><span class="ico" style="width:84px;height:84px;background:linear-gradient(135deg,#34C185,#1F9A66);box-shadow:3px 4px 0 #1F9A6655,6px 8px 12px #1F9A6655"><svg aria-hidden="true" fill="none" height="42" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="42"><rect height="11" rx="2" width="11" x="6.5" y="6.5"></rect><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"></path></svg></span><small>Ảnh xe thật đang bổ sung</small></span>
+<span class="dl">Hạn lắp camera người lái<b>01/01/2028</b></span></a>
+<div class="bd"><div class="tt"><span class="ico" style="width:38px;height:38px;background:linear-gradient(135deg,#34C185,#1F9A66);box-shadow:3px 4px 0 #1F9A6655,6px 8px 12px #1F9A6655"><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="19"><rect height="11" rx="2" width="11" x="6.5" y="6.5"></rect><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"></path></svg></span><div><h3><a href="{{R}}giai-phap-quan-ly-nhien-lieu-xe-tai/">Xe tải hàng hoá</a></h3><p>Xe tải thùng, xe tải lạnh, xe giao hàng</p></div></div>
+<p class="cr">Ảnh: Ilya Plekhanov, <a href="https://commons.wikimedia.org/wiki/File:Thaco_Ollin_250_in_Vietnam.jpg" rel="noopener" target="_blank">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a> (đã chỉnh sửa: cắt khung, thêm logo Magiwan)</p></div></article><article class="vc"><a class="ph" href="{{R}}camera-hanh-trinh-xe-container-dau-keo-nghi-dinh-10-2020-nd-cp/"><img alt="Xe đầu kéo, container" loading="lazy" src="{{R}}giai-phap-theo-loai-phuong-tien/img/magiwan_dauko_r.jpg"/><span class="noimg"><span class="ico" style="width:84px;height:84px;background:linear-gradient(135deg,#F26B6F,#D9404A);box-shadow:3px 4px 0 #D9404A55,6px 8px 12px #D9404A55"><svg aria-hidden="true" fill="none" height="42" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="42"><path d="M12 3.5 19 6v5.5c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6z"></path><path d="m9 12 2.2 2.2L15.5 10"></path></svg></span><small>Ảnh xe thật đang bổ sung</small></span>
+<span class="dl">Hạn dùng thiết bị chuẩn cũ<b>31/12/2029</b></span></a>
+<div class="bd"><div class="tt"><span class="ico" style="width:38px;height:38px;background:linear-gradient(135deg,#F26B6F,#D9404A);box-shadow:3px 4px 0 #D9404A55,6px 8px 12px #D9404A55"><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="19"><path d="M12 3.5 19 6v5.5c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6z"></path><path d="m9 12 2.2 2.2L15.5 10"></path></svg></span><div><h3><a href="{{R}}camera-hanh-trinh-xe-container-dau-keo-nghi-dinh-10-2020-nd-cp/">Xe đầu kéo, container</a></h3><p>Đầu kéo, container, sơ mi rơ moóc</p></div></div>
+<p class="cr">Ảnh: Ilya Plekhanov, <a href="https://commons.wikimedia.org/wiki/File:Howo_A7_in_Vietnam_01.JPG" rel="noopener" target="_blank">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener" target="_blank">CC BY-SA 4.0</a> (đã chỉnh sửa: cắt khung, thêm logo Magiwan)</p></div></article><article class="vc"><a class="ph" href="{{R}}giai-phap-xe-noi-bo-cuu-thuong-cuu-ho-nghi-dinh-319/"><img alt="Xe nội bộ, cứu thương, cứu hộ" loading="lazy" src="{{R}}giai-phap-theo-loai-phuong-tien/img/magiwan_noibo_r.jpg"/><span class="noimg"><span class="ico" style="width:84px;height:84px;background:linear-gradient(135deg,#2EC4B6,#14918A);box-shadow:3px 4px 0 #14918A55,6px 8px 12px #14918A55"><svg aria-hidden="true" fill="none" height="42" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="42"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></span><small>Ảnh xe thật đang bổ sung</small></span>
+<span class="dl">Hạn camera người lái xe nội bộ<b>01/01/2028</b></span></a>
+<div class="bd"><div class="tt"><span class="ico" style="width:38px;height:38px;background:linear-gradient(135deg,#2EC4B6,#14918A);box-shadow:3px 4px 0 #14918A55,6px 8px 12px #14918A55"><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="19"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></span><div><h3><a href="{{R}}giai-phap-xe-noi-bo-cuu-thuong-cuu-ho-nghi-dinh-319/">Xe nội bộ, cứu thương, cứu hộ</a></h3><p>Xe đưa đón, xe cứu thương, cứu hộ</p></div></div>
+<p class="cr">Ảnh: Syced, <a href="https://commons.wikimedia.org/wiki/File:Ambulance_in_Saigon_near_district_4_hospital.jpg" rel="noopener" target="_blank">Wikimedia Commons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.vi" rel="noopener" target="_blank">CC0</a> (đã chỉnh sửa: cắt khung, thay chữ trên cửa bằng logo Magiwan)</p></div></article></div>
+<div class="src"><p>Nguồn ảnh ghi dưới từng thẻ: ảnh của Magiwan, ảnh sản phẩm của hãng xe, ảnh Wikimedia Commons theo giấy phép. Ảnh dùng để minh hoạ loại xe, không thể hiện quan hệ giữa Magiwan và các hãng xe, nhà xe trong ảnh.</p></div>
+<p style="margin-top:34px;font-size:15px">Tổng quan yêu cầu và giải pháp: <a href="{{R}}giai-phap-quan-ly-phuong-tien-nghi-dinh-319-2026/">Giải pháp quản lý phương tiện đáp ứng Nghị định 319/2026/NĐ-CP</a>.</p></div></div>
