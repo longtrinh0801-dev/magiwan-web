@@ -32,6 +32,10 @@ for _slug in sorted(os.listdir(CDIR)) if os.path.isdir(CDIR) else []:
         os.makedirs(os.path.join(OUT, _m['slug'], 'tuong-tac'), exist_ok=True)
         shutil.copy(os.path.join(_d, _m['interactive']), os.path.join(OUT, _m['slug'], 'tuong-tac', 'index.html'))
     if _m.get('menu'): EXTRA_MENU.append((_m['menu'], _m['slug'] + '/'))
+# Bài cũ gỡ khỏi site (content/redirects.json): bỏ khỏi danh sách, URL cũ chuyển sang bài mới
+_rf = os.path.join(ROOT, 'content', 'redirects.json')
+REDIRECTS = {k: v for k, v in (json.load(open(_rf)).items() if os.path.isfile(_rf) else []) if not k.startswith('_')}
+posts = [q for q in posts if q['slug'] not in REDIRECTS]
 YEAR = datetime.date.today().year
 HOT = '1900 6061'; HOT_RAW = '19006061'
 ZALO_URL = 'https://zalo.me/0906997565'; ZALO = '0906 997 565'
@@ -92,6 +96,7 @@ PAGE_MAP = {
     'tin-tuc': 'tin-tuc/', 'tin-tuc-cong-nghe': cat_url(332), 'lien-he': 'lien-he/',
     'chi-nhanh-ha-noi': 'lien-he/#ha-noi', 'chi-nhanh-da-nang': 'lien-he/#da-nang',
 }
+PAGE_MAP.update({k: v + '/' for k, v in REDIRECTS.items()})
 def map_internal(href):
     m = re.match(r'^https?://(?:www\.)?magiwan\.vn(/[^?#]*)?([?#].*)?$', href or '', re.I)
     if not m: return None
@@ -503,6 +508,8 @@ def alias(src, dst, title):
     if os.path.exists(fp): return
     os.makedirs(os.path.dirname(fp), exist_ok=True)
     open(fp, 'w').write(f'<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>{esc(title)} – Magiwan</title><meta http-equiv="refresh" content="0; url={r}{dst}"><link rel="canonical" href="{r}{dst}"></head><body><p>Trang đã chuyển tới <a href="{r}{dst}">{esc(title)}</a>.</p></body></html>')
+for sl, dst in REDIRECTS.items():
+    alias(sl + '/', dst + '/', by_slug[dst]['title_t'] if dst in by_slug else dst)
 for sl, dst in PAGE_MAP.items():
     if sl and '#' not in sl and dst and dst.rstrip('/') != sl:
         alias(sl + '/', dst, sl)
