@@ -216,6 +216,7 @@ h1,h2,h3,h4,h5{font-family:var(--f-head);line-height:1.2;margin:0 0 .5em;color:i
 .prose h2,.prose h3{color:var(--charcoal)}
 .prose p{margin:0 0 1.1em}
 .prose img{border-radius:10px;display:block;margin:1.2em auto}
+.prose video{width:100%;height:auto;border-radius:10px;display:block;margin:1.2em auto;background:#EDEFF1}
 .prose figure{margin:1.4em 0}
 .prose figcaption{font-size:13.5px;color:var(--gray-600);text-align:center;margin-top:6px}
 .prose a{text-decoration:underline;text-underline-offset:3px}
