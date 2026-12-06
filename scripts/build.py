@@ -11,6 +11,26 @@ shutil.copytree(os.path.join(ROOT, 'assets'), os.path.join(OUT, 'assets'), dirs_
 posts = json.load(open(f'{D}/posts.json')); pages = json.load(open(f'{D}/pages.json'))
 cats = {c['id']: c for c in json.load(open(f'{D}/categories.json'))}
 media = {m['id']: m for m in json.load(open(f'{D}/media.json'))}
+
+# ---------------- Bài viết bổ sung (content/posts/<slug>/) ----------------
+# Bài mới viết trực tiếp trong repo, không qua WordPress: post.json + content.html + img/ (+ bản tương tác tuỳ chọn)
+EXTRA_MENU = []
+CDIR = os.path.join(ROOT, 'content', 'posts')
+for _slug in sorted(os.listdir(CDIR)) if os.path.isdir(CDIR) else []:
+    _d = os.path.join(CDIR, _slug); _meta = os.path.join(_d, 'post.json')
+    if not os.path.isfile(_meta): continue
+    _m = json.load(open(_meta))
+    posts = [q for q in posts if q['slug'] != _m['slug']]
+    posts.append({'id': _m['id'], 'slug': _m['slug'], 'date': _m['date'], 'categories': _m['categories'],
+                  'title': {'rendered': html.escape(_m['title'])}, 'excerpt': {'rendered': html.escape(_m.get('excerpt', ''))},
+                  'content': {'rendered': open(os.path.join(_d, 'content.html')).read()},
+                  'fm_local': (_m['slug'] + '/' + _m['featured']) if _m.get('featured') else None})
+    if os.path.isdir(os.path.join(_d, 'img')):
+        shutil.copytree(os.path.join(_d, 'img'), os.path.join(OUT, _m['slug'], 'img'), dirs_exist_ok=True)
+    if _m.get('interactive'):
+        os.makedirs(os.path.join(OUT, _m['slug'], 'tuong-tac'), exist_ok=True)
+        shutil.copy(os.path.join(_d, _m['interactive']), os.path.join(OUT, _m['slug'], 'tuong-tac', 'index.html'))
+    if _m.get('menu'): EXTRA_MENU.append((_m['menu'], _m['slug'] + '/'))
 YEAR = datetime.date.today().year
 HOT = '1900 6061'; HOT_RAW = '19006061'
 ZALO_URL = 'https://zalo.me/0906997565'; ZALO = '0906 997 565'
@@ -47,6 +67,7 @@ by_slug = {p['slug']: p for p in posts}
 pages_by_slug = {p['slug']: p for p in pages}
 
 def fm_url(obj, size='medium_large'):
+    if obj.get('fm_local'): return obj['fm_local']
     m = media.get(obj.get('featured_media'))
     if not m: return None
     sz = m.get('media_details', {}).get('sizes', {})
@@ -210,7 +231,7 @@ def cn(cid): return NICE.get(cid, cname(cid))
 def U(slug): return by_slug[slug]['url'] if slug in by_slug else None
 NAV = [
  ('Giới thiệu', 'gioi-thieu/', [None, ('Về Magiwan', 'gioi-thieu/'), ('Tổng quan công ty', cat_url(107)), ('Văn hóa', cat_url(110)), ('Sự kiện', cat_url(109)), ('Tuyển dụng', cat_url(91))]),
- ('Giải pháp', cat_url(93), [None, ('Giải pháp theo chức năng', cat_url(98)), ('Giải pháp theo loại phương tiện', cat_url(99))]),
+ ('Giải pháp', cat_url(93), [None, ('Giải pháp theo chức năng', cat_url(98)), ('Giải pháp theo loại phương tiện', cat_url(99))] + EXTRA_MENU),
  ('Sản phẩm', cat_url(94), [None] + [(cn(c), cat_url(c)) for c in (336, 345, 344, 100, 101, 102, 103) if c in cats]),
  ('Dịch vụ', 'dich-vu/', ['Phần mềm'] + [(t, U(s)) for t, s in (('Dragonfly – Quản lý đội xe', 'dragonfly'), ('Quản lý truy cập mạng WiFi', 'v4-wifi'), ('Gia công phần mềm', 'giacongphanmem')) if U(s)]
    + [('Tất cả phần mềm', cat_url(95)), 'Dịch vụ khác'] + ([('Xuất nhập khẩu', U('xuat-nhap-khau'))] if U('xuat-nhap-khau') else [])),

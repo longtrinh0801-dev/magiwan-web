@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nghị định 319/2026: giải pháp quản lý phương tiện có AI | Magiwan</title>
+<meta name="description" content="Nghị định 319/2026 bắt buộc lắp giám sát hành trình, camera người lái, camera khoang khách có AI. Xem lộ trình theo loại xe và giải pháp 3-trong-1 của Magiwan.">
+<meta property="og:title" content="Nghị định 319/2026: giải pháp quản lý phương tiện có AI">
+<meta property="og:image" content="../img/01_anh_bia.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+:root{
+  --orange:#EB7F2F; --orange-l:#F69132; --orange-d:#E5712D; --orange-text:#B8480A; --tint:#FDEBDD;
+  --charcoal:#383B3E; --cam:#1F2225; --cam-2:#2A2E32;
+  --g600:#6B7075; --g200:#D9DCDF; --g100:#E9EBED; --g50:#F4F5F6; --data:#1E7FA6;
+  --grad:linear-gradient(135deg,var(--orange-l),var(--orange-d));
+  --f-head:'Montserrat',Arial,sans-serif; --f-body:'Open Sans',Arial,sans-serif;
+  --measure:68ch; --wide:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 18px/1.7 var(--f-body);color:var(--charcoal);background:#fff;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--orange-text);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--f-head);color:var(--charcoal);margin:0}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:var(--wide);margin:0 auto;padding:0 28px}
+.col{max-width:var(--measure)}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--g100)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.top img{height:46px;width:auto}
+.call{display:inline-flex;align-items:center;gap:10px;font:700 15px/1 var(--f-head);color:var(--charcoal);text-decoration:none;padding:11px 18px;border-radius:999px;background:var(--grad)}
+.call:hover{filter:brightness(1.05)}
+.call svg{width:16px;height:16px}
+
+/* hero */
+.hero{background:var(--g50);padding:64px 0 72px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center}
+.kicker{font:600 15px/1.4 var(--f-head);color:var(--orange-text);margin:0 0 18px}
+.hero h1{font-size:clamp(34px,4.2vw,54px);line-height:1.06;letter-spacing:-.025em;font-weight:800}
+.hero h1 .soft{display:block;color:var(--g600);font-weight:700}
+.lede{font-size:19px;line-height:1.65;margin:24px 0 0;max-width:46ch}
+.count{display:flex;align-items:baseline;gap:14px;margin-top:32px;padding-top:24px;border-top:1px solid var(--g200)}
+.count b{font:800 44px/1 var(--f-head);letter-spacing:-.02em;color:var(--charcoal)}
+.count span{font-size:15px;line-height:1.45;color:var(--g600);max-width:26ch}
+
+/* camera frame */
+.cam{position:relative;aspect-ratio:16/11;border-radius:20px;background:var(--cam);overflow:hidden;box-shadow:0 30px 60px -30px rgba(56,59,62,.55),0 0 0 1px rgba(56,59,62,.08)}
+.cam svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.osd{position:absolute;top:16px;left:18px;font:600 12.5px/1.55 var(--f-head);color:#F2F3F4;letter-spacing:.02em;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.osd .rec{display:inline-flex;align-items:center;gap:6px;color:#fff}
+.osd .rec i{width:8px;height:8px;border-radius:50%;background:#E5484D;display:inline-block;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.ir{position:absolute;top:16px;right:18px;font:600 12px/1 var(--f-head);color:#C9CDD1;padding:6px 9px;border:1px solid rgba(255,255,255,.22);border-radius:6px}
+.timer{position:absolute;font:700 13px/1 var(--f-head);color:var(--cam);background:var(--orange-l);padding:6px 9px;border-radius:6px;opacity:0}
+.alert{position:absolute;left:18px;right:18px;bottom:16px;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:var(--grad);color:var(--charcoal);transform:translateY(130%);opacity:0}
+.alert svg{width:28px;height:28px;flex:none}
+.alert strong{font:800 17px/1.2 var(--f-head);display:block}
+.alert small{font-size:13px;display:block;margin-top:3px}
+.cam.run .scan{animation:scan 1.3s ease-in-out .2s 1 both}
+@keyframes scan{from{transform:translateY(-10%)}to{transform:translateY(110%)}}
+.facebox{opacity:0;transform-origin:50% 40%}
+.cam.run .facebox{animation:lock .5s cubic-bezier(.2,.8,.2,1) 1.4s both}
+@keyframes lock{from{opacity:0;transform:scale(1.35)}to{opacity:1;transform:scale(1)}}
+.lm{opacity:0}
+.cam.run .lm{animation:fadein .4s ease 1.8s both}
+@keyframes fadein{to{opacity:1}}
+.cam.run .timer{animation:fadein .2s ease 2s both}
+.cam.alerting .alert{transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s;transform:none;opacity:1}
+.cam.alerting .facebox path{stroke:#F69132}
+.eye-open{transition:opacity .25s}
+.cam.closed .eye-open{opacity:0}
+.cam-cap{font-size:14px;color:var(--g600);margin:14px 2px 0;line-height:1.5}
+
+/* article flow */
+section{padding:88px 0}
+section.alt{background:var(--g50)}
+h2{font-size:clamp(28px,3.2vw,40px);line-height:1.15;letter-spacing:-.02em;font-weight:800;max-width:30ch}
+.sub{font-size:19px;color:var(--g600);margin:16px 0 0;max-width:60ch}
+.prose p{margin:0 0 1.1em}
+.prose{margin-top:28px}
+
+/* three changes */
+.changes{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;border-top:2px solid var(--charcoal)}
+.changes article{padding:28px 32px 8px 0}
+.changes article+article{padding-left:32px;border-left:1px solid var(--g200)}
+.changes h3{font-size:21px;line-height:1.3;margin-bottom:12px}
+.changes p{margin:0;font-size:16.5px;line-height:1.65}
+.changes .ref{display:block;margin-top:14px;font-size:14px;color:var(--g600)}
+.glyph{width:44px;height:44px;margin-bottom:18px}
+
+/* fleet selector */
+.picker{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.picker button{font:600 15px/1 var(--f-body);color:var(--charcoal);background:#fff;border:1.5px solid var(--g200);padding:12px 16px;border-radius:999px;cursor:pointer}
+.picker button:hover{border-color:var(--charcoal)}
+.picker button[aria-pressed="true"]{background:var(--charcoal);border-color:var(--charcoal);color:#fff}
+.fleet{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:40px;margin-top:40px;align-items:start}
+.track{position:relative;margin:0;padding:0;list-style:none}
+.track::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:var(--g200)}
+.track li{position:relative;display:grid;grid-template-columns:auto 1fr;gap:4px 24px;padding:0 0 26px 40px}
+.track li::before{content:"";position:absolute;left:4px;top:6px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--g200);transition:border-color .25s,background .25s}
+.track time{font:700 17px/1.3 var(--f-head);color:var(--g600);min-width:7.5em;transition:color .25s}
+.track .what{font-size:16px;line-height:1.55;color:var(--g600);transition:color .25s}
+.track .tag{grid-column:2;font:600 13px/1 var(--f-head);color:var(--orange-text);background:var(--tint);padding:6px 10px;border-radius:999px;justify-self:start;margin-top:6px;display:none;white-space:nowrap}
+.track li.hit::before{border-color:var(--orange);background:var(--orange)}
+.track li.hit time{color:var(--charcoal)}
+.track li.hit .what{color:var(--charcoal)}
+.track li.hit .tag{display:inline-block}
+.track li.mark::before{border-color:var(--charcoal)}
+.rx{background:#fff;border-radius:18px;padding:28px;border:1px solid var(--g200);position:sticky;top:96px}
+.rx h3{font-size:22px;line-height:1.25}
+.rx .lead{font-size:15px;color:var(--g600);margin:6px 0 18px}
+.rx ul{margin:0;padding:0;list-style:none}
+.rx li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--g100);font-size:16px;line-height:1.5}
+.rx li svg{flex:none;width:20px;height:20px;margin-top:3px}
+.rx .note{font-size:13.5px;color:var(--g600);margin:16px 0 0;line-height:1.5}
+.warn{margin-top:36px;display:flex;gap:16px;align-items:flex-start;padding:20px 22px;border-radius:14px;background:var(--tint);max-width:820px}
+.warn svg{flex:none;width:26px;height:26px;margin-top:2px}
+.warn p{margin:0;font-size:16.5px;line-height:1.6}
+
+/* specs */
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:44px}
+.specs div{padding:22px 0;border-top:1px solid var(--g200)}
+.specs dt{font:700 17px/1.3 var(--f-head);margin-bottom:8px}
+.specs dd{margin:0;font-size:16.5px;line-height:1.6}
+.specs .v{font:700 1em var(--f-head);color:var(--data);font-variant-numeric:tabular-nums}
+
+/* behaviours explorer */
+.bx{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;margin-top:44px;align-items:start}
+.bx-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bx-list h3{grid-column:1/-1;font-size:15px;font-weight:700;color:var(--g600);margin:14px 0 4px}
+.bx-list h3:first-child{margin-top:0}
+.bx-list button{display:flex;align-items:center;gap:12px;text-align:left;font:600 15.5px/1.3 var(--f-body);color:var(--charcoal);background:#fff;border:1.5px solid var(--g200);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:58px}
+.bx-list button:hover{border-color:var(--charcoal)}
+.bx-list button[aria-pressed="true"]{border-color:var(--orange);background:var(--tint)}
+.bx-list button svg{flex:none;width:28px;height:28px}
+.bx-card{position:sticky;top:96px;border-radius:20px;background:var(--cam);color:#E9EAEC;padding:28px;min-height:360px}
+.bx-card .say{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:14px;background:var(--grad);color:var(--charcoal)}
+.bx-card .say svg{flex:none;width:30px;height:30px}
+.bx-card .say q{font:800 22px/1.25 var(--f-head);quotes:"“" "”"}
+.bx-card .say small{display:block;font-size:13.5px;margin-top:6px}
+.bx-card dl{margin:22px 0 0;display:grid;grid-template-columns:auto 1fr;gap:12px 18px;font-size:15.5px;line-height:1.5}
+.bx-card dt{color:#A4A8AD}
+.bx-card dd{margin:0;color:#fff}
+.bx-card .kind{display:inline-block;font:700 13px/1 var(--f-head);padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.3)}
+.bx-card .kind.vi{background:#fff;color:var(--charcoal);border-color:#fff}
+.bx-foot{font-size:14px;color:var(--g600);margin-top:22px;max-width:70ch}
+
+/* architecture tabs */
+.tabs{display:flex;gap:4px;margin-top:40px;border-bottom:1px solid var(--g200);overflow-x:auto}
+.tabs button{font:700 15px/1 var(--f-head);color:var(--g600);background:none;border:0;padding:16px 18px;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--charcoal);border-bottom-color:var(--orange)}
+.panel{padding-top:28px}
+.panel[hidden]{display:none}
+.panel figure{margin:0}
+.panel img{border-radius:14px;border:1px solid var(--g100)}
+.panel figcaption{font-size:16px;line-height:1.6;margin-top:16px;max-width:72ch}
+
+/* layers prose */
+.layers{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:48px}
+.layers h3{font-size:19px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.layers h3 i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--charcoal);color:#fff;font:700 14px/1 var(--f-head)}
+.layers p{margin:0;font-size:16.5px;line-height:1.65}
+
+/* retention chart */
+.ret{margin-top:44px;max-width:980px}
+.ret-scale{display:grid;grid-template-columns:220px 1fr;font-size:13px;color:var(--g600)}
+.ret-scale .ticks{position:relative;height:22px}
+.ret-scale .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.ret-row{display:grid;grid-template-columns:220px 1fr;align-items:center;padding:16px 0;border-top:1px solid var(--g200)}
+.ret-row h3{font-size:16px;line-height:1.35}
+.ret-row h3 small{display:block;font:400 13.5px/1.4 var(--f-body);color:var(--g600);margin-top:2px}
+.bars{position:relative;display:grid;gap:6px}
+.bar{height:26px;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;font:700 13px/1 var(--f-head);white-space:nowrap;min-width:max-content}
+.bar.d{background:var(--charcoal);color:#fff}
+.bar.s{background:var(--tint);color:var(--orange-text);box-shadow:inset 0 0 0 1.5px var(--orange)}
+.bar.c{background:var(--grad);color:var(--charcoal)}
+.legend{display:flex;flex-wrap:wrap;gap:20px;margin-top:20px;font-size:14px;color:var(--g600)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+
+/* steps */
+.steps{counter-reset:s;list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.steps li{counter-increment:s;padding:0 28px 0 0;position:relative}
+.steps li+li{padding-left:28px;border-left:1px solid var(--g200)}
+.steps li::before{content:counter(s);display:block;font:800 56px/1 var(--f-head);color:transparent;-webkit-text-stroke:1.5px var(--orange);margin-bottom:14px}
+.steps h3{font-size:18px;line-height:1.3;margin-bottom:8px}
+.steps p{margin:0;font-size:16px;line-height:1.6}
+
+/* cta */
+.cta{background:var(--charcoal);color:#fff;padding:72px 0}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center}
+.cta h2{color:#fff;max-width:22ch}
+.cta p{color:#D5D8DB;margin:14px 0 0;max-width:52ch}
+.cta .acts{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.cta .call{font-size:18px;padding:16px 26px;justify-content:center}
+.cta .mail{color:#fff;text-align:center;font-size:15.5px}
+.sources{padding:40px 0 56px;font-size:14px;line-height:1.6;color:var(--g600)}
+.sources p{max-width:90ch;margin:0 0 .6em}
+
+/* responsive */
+@media (max-width:980px){
+  .hero .wrap,.fleet,.bx,.cta .wrap{grid-template-columns:1fr}
+  .changes,.layers{grid-template-columns:1fr}
+  .changes article,.changes article+article{padding:24px 0;border-left:0;border-top:1px solid var(--g200)}
+  .changes article:first-child{border-top:0}
+  .steps{grid-template-columns:1fr 1fr;gap:32px 0}
+  .steps li:nth-child(3){padding-left:0;border-left:0}
+  .rx,.bx-card{position:static}
+  section{padding:64px 0}
+}
+@media (max-width:620px){
+  .track li{grid-template-columns:1fr;padding-bottom:22px}
+  .track time{min-width:0}
+  .track .tag{grid-column:1}
+  body{font-size:17px}
+  .wrap{padding:0 20px}
+  .hero{padding:40px 0 48px}
+  .specs{grid-template-columns:1fr}
+  .bx-list{grid-template-columns:1fr}
+  .bx-card dl{grid-template-columns:1fr;gap:2px}
+  .bx-card dd{margin:0 0 12px}
+  .steps{grid-template-columns:1fr}
+  .steps li,.steps li+li{padding:0 0 24px;border-left:0}
+  .ret-scale,.ret-row{grid-template-columns:1fr}
+  .ret-scale>span{display:none}
+  .ret-row h3{margin-bottom:10px}
+  .osd{font-size:10.5px;top:10px;left:12px}
+  .alert{left:10px;right:10px;bottom:10px;padding:10px 12px}
+  .alert strong{font-size:15px}
+  .top img{height:38px}
+  .call{font-size:14px;padding:10px 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .facebox,.lm,.timer{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../../index.html" aria-label="Magiwan, trang chủ"><img src="../../assets/img/logo-light.png" alt="Magiwan Wireless World" height="40"></a>
+    <a class="call" href="tel:19006061"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>1900 6061</a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Nghị định 319/2026/NĐ-CP và dự thảo QCVN của Bộ Công an</p>
+      <h1 id="h1">Camera trên xe phải tự nhận ra lái xe buồn ngủ</h1>
+      <p class="lede">Đó là một trong những yêu cầu mới. Từ 01/7/2027, xe kinh doanh vận tải phải có thiết bị giám sát hành trình, camera người lái và camera khoang khách. Thiết bị phải dùng AI để tự phát hiện vi phạm, cảnh báo bằng tiếng Việt và gửi dữ liệu về Cục Cảnh sát giao thông.</p>
+      <div class="count"><b class="num" id="days">207</b><span>ngày nữa đến khi Nghị định 319 có hiệu lực, vào 01/7/2027</span></div>
+    </div>
+
+    <div>
+      <div class="cam" id="cam" role="img" aria-label="Mô phỏng camera người lái: AI phát hiện lái xe nhắm mắt quá 2 giây và phát cảnh báo bằng giọng nói tiếng Việt">
+        <svg class="scene" viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="vig" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#3A3F44"/><stop offset="1" stop-color="#16181A"/></radialGradient>
+            <linearGradient id="scanG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F69132" stop-opacity="0"/><stop offset=".85" stop-color="#F69132" stop-opacity=".22"/><stop offset="1" stop-color="#F69132" stop-opacity=".9"/></linearGradient>
+            <pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".035"/></pattern>
+          </defs>
+          <rect width="640" height="440" fill="url(#vig)"/>
+          <!-- cabin: window pillar & headrest -->
+          <path d="M0 0 L120 0 L60 440 L0 440 Z" fill="#26292C"/>
+          <path d="M520 0 L640 0 L640 440 L600 440 Z" fill="#232629"/>
+          <rect x="250" y="70" width="140" height="120" rx="40" fill="#2B2F33"/>
+          <!-- driver -->
+          <path d="M170 440 C 180 330, 240 300, 320 300 C 400 300, 460 330, 470 440 Z" fill="#4A4F55"/>
+          <path d="M296 262 h48 v46 h-48 z" fill="#5A6066"/>
+          <ellipse cx="320" cy="200" rx="62" ry="76" fill="#6D737A"/>
+          <path d="M258 186 C 258 130, 290 112, 320 112 C 352 112, 384 132, 382 186 C 372 150, 350 140, 320 140 C 290 140, 268 150, 258 186 Z" fill="#3E4348"/>
+          <!-- eyes -->
+          <g class="eye-open" fill="#2A2E32"><ellipse cx="296" cy="196" rx="9" ry="5"/><ellipse cx="344" cy="196" rx="9" ry="5"/></g>
+          <g stroke="#2A2E32" stroke-width="3" stroke-linecap="round"><path d="M287 197 q9 4 18 0"/><path d="M335 197 q9 4 18 0"/></g>
+          <path d="M318 206 q-6 18 2 22" stroke="#575D63" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M302 246 q18 6 36 0" stroke="#4A4F55" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- seatbelt -->
+          <path d="M408 318 L 250 440 L 282 440 L 430 334 Z" fill="#2E3236"/>
+          <!-- steering wheel -->
+          <path d="M120 440 C 160 360, 480 360, 520 440" stroke="#1B1D20" stroke-width="26" fill="none"/>
+          <rect width="640" height="440" fill="url(#lines)"/>
+          <!-- landmarks -->
+          <g class="lm" fill="#F69132">
+            <circle cx="287" cy="196" r="2.6"/><circle cx="305" cy="196" r="2.6"/><circle cx="335" cy="196" r="2.6"/><circle cx="353" cy="196" r="2.6"/>
+            <circle cx="320" cy="228" r="2.6"/><circle cx="302" cy="246" r="2.6"/><circle cx="338" cy="246" r="2.6"/><circle cx="320" cy="250" r="2.6"/>
+            <circle cx="268" cy="214" r="2.6"/><circle cx="372" cy="214" r="2.6"/><circle cx="320" cy="272" r="2.6"/>
+            <path d="M268 214 L302 246 L320 272 L338 246 L372 214 M287 196 L320 228 L353 196 M305 196 L320 228 L335 196" stroke="#F69132" stroke-width="1" stroke-opacity=".55" fill="none"/>
+          </g>
+          <!-- face box corners -->
+          <g class="facebox" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round">
+            <path d="M244 140 v-24 h24"/><path d="M372 116 h24 v24"/><path d="M396 264 v24 h-24"/><path d="M268 288 h-24 v-24"/>
+          </g>
+          <!-- scan line -->
+          <g class="scan"><rect x="0" y="-60" width="640" height="60" fill="url(#scanG)"/></g>
+        </svg>
+        <div class="osd num" aria-hidden="true">
+          <div class="rec"><i></i>51B-123.45 &nbsp; GPLX 79012345xxxx</div>
+          <div>LÁI XE: NGUYỄN VĂN A</div>
+          <div>10.80021N 106.66152E &nbsp; <span id="spd">62</span> km/h</div>
+          <div><span id="clk">06/12/2026 14:32:07</span> &nbsp; CAM-LX01</div>
+        </div>
+        <div class="ir" aria-hidden="true">IR · AI</div>
+        <div class="timer num" id="timer" style="left:64.5%;top:34%" aria-hidden="true">Nhắm mắt 0,0 s</div>
+        <div class="alert" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+          <div><strong>“Lái xe buồn ngủ, mệt mỏi”</strong><small>Phát lại mỗi 5 giây · gửi ảnh và video 10 giây về máy chủ</small></div>
+        </div>
+      </div>
+      <p class="cam-cap">Mô phỏng: AI phát hiện lái xe nhắm mắt quá 2 giây khi xe đang chạy, lập tức phát cảnh báo bằng giọng nói tiếng Việt. Dòng chữ góc trên được chèn vào video theo yêu cầu của dự thảo QCVN.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT CHANGES -->
+<section aria-labelledby="h-changes">
+  <div class="wrap">
+    <h2 id="h-changes">Ba điều thay đổi với mọi đội xe</h2>
+    <div class="changes">
+      <article>
+        <svg class="glyph" viewBox="0 0 44 44" fill="none" aria-hidden="true"><rect x="3" y="12" width="20" height="20" rx="5" stroke="#383B3E" stroke-width="2.5"/><rect x="21" y="8" width="20" height="20" rx="5" fill="#FDEBDD" stroke="#EB7F2F" stroke-width="2.5"/><rect x="12" y="20" width="20" height="20" rx="5" stroke="#383B3E" stroke-width="2.5"/></svg>
+        <h3>Ba thiết bị trong một hệ thống</h3>
+        <p>Mỗi xe thuộc diện quản lý cần giám sát hành trình, camera người lái và camera khoang khách. Ba chức năng có thể gộp chung một bộ thiết bị.</p>
+        <span class="ref">Điều 4, Nghị định 319</span>
+      </article>
+      <article>
+        <svg class="glyph" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M4 22c5-8 11-12 18-12s13 4 18 12c-5 8-11 12-18 12S9 30 4 22z" stroke="#383B3E" stroke-width="2.5"/><circle cx="22" cy="22" r="6" fill="#EB7F2F"/><path d="M6 6h7M6 6v7M38 6h-7M38 6v7M6 38h7M6 38v-7M38 38h-7M38 38v-7" stroke="#EB7F2F" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <h3>AI là yêu cầu bắt buộc</h3>
+        <p>Thiết bị phải tự phát hiện 10 hành vi nguy hiểm hoặc vi phạm, với tỉ lệ nhận diện đúng từ 90% trở lên, và cảnh báo ngay tại xe.</p>
+        <span class="ref">Điều 5, Nghị định 319 và Phụ lục C dự thảo QCVN</span>
+      </article>
+      <article>
+        <svg class="glyph" viewBox="0 0 44 44" fill="none" aria-hidden="true"><rect x="26" y="5" width="15" height="34" rx="3" stroke="#383B3E" stroke-width="2.5"/><path d="M30 13h7M30 19h7" stroke="#383B3E" stroke-width="2.5" stroke-linecap="round"/><circle cx="8" cy="30" r="5" fill="#EB7F2F"/><path d="M12 26c4-6 7-9 12-11" stroke="#EB7F2F" stroke-width="2.5" stroke-dasharray="3 4" stroke-linecap="round"/></svg>
+        <h3>Dữ liệu về thẳng Cục CSGT</h3>
+        <p>Hành trình gửi tối đa 30 giây một lần khi xe chạy. Ảnh và video vi phạm gửi ngay khi phát hiện, qua máy chủ dịch vụ đặt tại Việt Nam.</p>
+        <span class="ref">Điều 6, Nghị định 319 và mục 2.1.6 dự thảo QCVN</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FLEET PICKER -->
+<section class="alt" aria-labelledby="h-fleet">
+  <div class="wrap">
+    <h2 id="h-fleet">Xe của bạn phải lắp gì, và khi nào?</h2>
+    <p class="sub">Chọn loại xe để xem các mốc áp dụng và cấu hình thiết bị Magiwan đề xuất.</p>
+    <div class="picker" role="group" aria-label="Chọn loại xe">
+      <button type="button" data-v="tai" aria-pressed="true">Xe tải kinh doanh</button>
+      <button type="button" data-v="dauko" aria-pressed="false">Xe đầu kéo</button>
+      <button type="button" data-v="k8" aria-pressed="false">Xe khách dưới 8 chỗ</button>
+      <button type="button" data-v="k829" aria-pressed="false">Xe khách 8–29 chỗ</button>
+      <button type="button" data-v="k29" aria-pressed="false">Xe khách trên 29 chỗ</button>
+      <button type="button" data-v="noibo" aria-pressed="false">Xe vận tải nội bộ</button>
+      <button type="button" data-v="cuu" aria-pressed="false">Xe cứu thương, cứu hộ</button>
+    </div>
+    <div class="fleet">
+      <ol class="track" id="track" aria-live="polite">
+        <li data-k="m0" class="mark"><time datetime="2026-08-13">13/8/2026</time><span class="what">Chính phủ ban hành Nghị định 319/2026/NĐ-CP.</span></li>
+        <li data-k="m1"><time datetime="2027-07-01">01/7/2027</time><span class="what">Nghị định có hiệu lực. Thiết bị lắp mới hoặc thay thế phải theo quy định và QCVN mới.</span><span class="tag">Áp dụng cho xe này</span></li>
+        <li data-k="m2"><time datetime="2028-01-01">01/01/2028</time><span class="what">Bắt buộc camera người lái cho xe khách dưới 8 chỗ, xe tải (trừ đầu kéo) và xe vận tải nội bộ.</span><span class="tag">Áp dụng cho xe này</span></li>
+        <li data-k="m3"><time datetime="2029-01-01">01/01/2029</time><span class="what">Bắt buộc camera khoang khách cho xe khách trên 29 chỗ.</span><span class="tag">Áp dụng cho xe này</span></li>
+        <li data-k="m4" class="mark"><time datetime="2029-12-31">31/12/2029</time><span class="what">Thiết bị lắp trước 01/7/2027 theo QCVN 06:2024/BCA hết hạn sử dụng.</span><span class="tag">Thay thiết bị cũ trước mốc này</span></li>
+        <li data-k="m5"><time datetime="2030-01-01">01/01/2030</time><span class="what">Bắt buộc camera khoang khách cho xe khách từ 8 đến 29 chỗ.</span><span class="tag">Áp dụng cho xe này</span></li>
+      </ol>
+      <aside class="rx" aria-live="polite">
+        <h3 id="rx-t">Xe tải kinh doanh</h3>
+        <p class="lead" id="rx-l">Cấu hình đề xuất</p>
+        <ul id="rx-u"></ul>
+        <p class="note" id="rx-n"></p>
+      </aside>
+    </div>
+    <div class="warn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#B8480A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+      <p><strong>Đừng mua thêm thiết bị chuẩn cũ.</strong> Thiết bị theo QCVN 06:2024/BCA chỉ được dùng đến hết 31/12/2029. Đầu tư bây giờ nên chọn thiết bị có bộ xử lý AI, cập nhật được từ xa và còn kênh trống cho camera khoang khách.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SPECS -->
+<section aria-labelledby="h-specs">
+  <div class="wrap">
+    <h2 id="h-specs">Thiết bị đạt chuẩn mới cần làm được gì</h2>
+    <p class="sub">Tóm tắt từ dự thảo QCVN …:2026/BCA, văn bản sẽ thay thế QCVN 06:2024/BCA. Thông số có thể thay đổi khi ban hành chính thức.</p>
+    <dl class="specs">
+      <div><dt>Định vị và truyền dữ liệu</dt><dd>GPS/GNSS, kết nối 4G trở lên. Ghi hành trình từng giây, gửi về máy chủ tối đa <span class="v">30 giây</span>/lần khi xe chạy và <span class="v">15 phút</span>/lần khi đỗ. Tự gửi bù khi mất sóng.</dd></div>
+      <div><dt>Camera người lái</dt><dd>Tối thiểu <span class="v">720p</span>, <span class="v">10 hình/giây</span>, quan sát được ngày và đêm. Mỗi sự kiện gồm 1 ảnh và video dài ít nhất <span class="v">10 giây</span>.</dd></div>
+      <div><dt>Camera khoang khách</dt><dd>Tối thiểu <span class="v">1080p</span>, <span class="v">15 hình/giây</span>, thấy rõ lối đi và cửa lên xuống.</dd></div>
+      <div><dt>Nhận diện lái xe</dt><dd>Quẹt thẻ RFID hoặc nhận diện khuôn mặt. Khuôn mặt phải chống giả mạo bằng ảnh, video, mặt nạ; nhận nhầm dưới <span class="v">1%</span>, xử lý dưới <span class="v">3 giây</span>.</dd></div>
+      <div><dt>Cảnh báo tại xe</dt><dd>Giọng nói tiếng Việt <span class="v">65–90 dB</span>, xếp theo 13 mức ưu tiên. Báo trước 5 phút khi gần đủ 4 giờ lái liên tục.</dd></div>
+      <div><dt>An toàn dữ liệu</dt><dd>Mã hoá đường truyền <span class="v">TLS 1.2+</span>, máy chủ đặt tại Việt Nam, đổi mật khẩu mặc định, khoá cổng kết nối. Mô hình AI chỉ cập nhật khi có chữ ký số và mã băm SHA-256.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- AI BEHAVIOURS -->
+<section class="alt" aria-labelledby="h-ai">
+  <div class="wrap">
+    <h2 id="h-ai">10 hành vi AI phải tự phát hiện</h2>
+    <p class="sub">Chọn một hành vi để xem điều kiện phát hiện và câu cảnh báo tiếng Việt mà thiết bị phải phát.</p>
+    <div class="bx">
+      <div class="bx-list" role="group" aria-label="Chọn hành vi" id="bxl">
+        <h3>Ở vị trí lái xe</h3>
+      </div>
+      <div class="bx-card" aria-live="polite">
+        <div class="say">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+          <div><q id="bx-say">Lái xe buồn ngủ, mệt mỏi</q><small id="bx-rep">Phát lại mỗi 5 giây cho đến khi hành vi dừng</small></div>
+        </div>
+        <dl>
+          <dt>Phát hiện khi</dt><dd id="bx-when"></dd>
+          <dt>Phân loại</dt><dd><span class="kind" id="bx-kind"></span></dd>
+          <dt>Mức ưu tiên</dt><dd id="bx-pri"></dd>
+          <dt>Gửi về máy chủ</dt><dd id="bx-send"></dd>
+        </dl>
+      </div>
+    </div>
+    <p class="bx-foot">Nguồn: Phụ lục C và Phụ lục D, dự thảo QCVN …:2026/BCA. Mỗi hành vi phải đạt tỉ lệ chính xác và tỉ lệ phát hiện từ 90% trở lên (mục 2.1.4).</p>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section aria-labelledby="h-arch">
+  <div class="wrap">
+    <h2 id="h-arch">Giải pháp Magiwan: AI trên xe, nền tảng tại Việt Nam</h2>
+    <div class="prose col">
+      <p>Thành lập từ năm 2003, Magiwan chuyên cung cấp giải pháp giám sát và điều phối phương tiện. Giải pháp mới đặt AI ngay trên thiết bị. Thiết bị không cần gửi video liên tục, nên cảnh báo phát ra gần như tức thì và chi phí dữ liệu thấp. Phần quản lý, lưu trữ và kết nối với cơ quan chức năng do nền tảng Magiwan đảm nhận.</p>
+    </div>
+    <div class="layers">
+      <div><h3><i>1</i>Thiết bị trên xe</h3><p>AI Dashcam 2 camera cho xe tải và xe khách nhỏ. AI MDVR 4–8 kênh cho xe khách, xe buýt. Có thêm camera ADAS, BSD và camera khoang khách khi cần.</p></div>
+      <div><h3><i>2</i>Nền tảng Magiwan</h3><p>Bản đồ và hành trình theo thời gian thực, trung tâm cảnh báo có video, quản lý giờ lái liên tục. Lưu dữ liệu đúng thời hạn và cấp tài khoản cho Cục CSGT.</p></div>
+      <div><h3><i>3</i>Cơ quan quản lý</h3><p>Dữ liệu được chuyển tiếp về máy chủ Cục CSGT theo giao thức Bộ Công an quy định. Bộ Xây dựng và cơ quan đường bộ dùng dữ liệu này để kiểm tra.</p></div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Sơ đồ giải pháp">
+      <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Toàn hệ thống</button>
+      <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Mô hình AI trên thiết bị</button>
+      <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Chức năng AI</button>
+      <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Nền tảng 5 tầng</button>
+    </div>
+    <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1"><figure><img src="../img/03_kien_truc_giai_phap.png" alt="Kiến trúc giải pháp: thiết bị trên xe, nền tảng Magiwan, máy chủ Cục CSGT và doanh nghiệp vận tải" width="1200" height="700" loading="lazy"><figcaption>Dữ liệu đi từ thiết bị trên xe, qua nền tảng Magiwan, đến máy chủ Cục CSGT và người điều hành của doanh nghiệp.</figcaption></figure></div>
+    <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><figure><img src="../img/06_kien_truc_mo_hinh_AI.png" alt="Kiến trúc mô hình Edge AI: đầu vào, tiền xử lý, mô hình nhận dạng, bộ luật sự kiện, đầu ra và vòng đời mô hình" width="1200" height="770" loading="lazy"><figcaption>Ảnh được tiền xử lý để rõ cả ngày lẫn đêm, rồi đưa qua các mô hình nhận dạng khuôn mặt, vật thể, tư thế. Bộ luật sự kiện đối chiếu kết quả với tốc độ xe và ngưỡng thời gian để hạn chế cảnh báo sai. Mỗi phiên bản mô hình mới phải đạt ngưỡng 90%, được ký số và không cho hạ cấp.</figcaption></figure></div>
+    <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden><figure><img src="../img/07_chuc_nang_AI.png" alt="6 nhóm chức năng AI: giám sát lái xe, nhận diện lái xe, giám sát khoang khách, chống vô hiệu hoá camera, ADAS, BSD" width="1200" height="860" loading="lazy"><figcaption>Bốn nhóm chức năng bắt buộc theo quy định và hai nhóm nâng cao an toàn. Trên nền tảng, AI chấm điểm lái xe và hỗ trợ xác minh sự kiện.</figcaption></figure></div>
+    <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden><figure><img src="../img/08_kien_truc_nen_tang.png" alt="Kiến trúc 5 tầng của nền tảng Magiwan, bảo mật và dữ liệu cá nhân xuyên suốt" width="1200" height="700" loading="lazy"><figcaption>Nền tảng chia 5 tầng, từ kết nối thiết bị đến người dùng. Bảo mật và bảo vệ dữ liệu cá nhân áp dụng ở mọi tầng.</figcaption></figure></div>
+  </div>
+</section>
+
+<!-- RETENTION -->
+<section class="alt" aria-labelledby="h-ret">
+  <div class="wrap">
+    <h2 id="h-ret">Dữ liệu phải lưu bao lâu</h2>
+    <p class="sub">Thời hạn tối thiểu theo Điều 6 Nghị định 319. Thang thời gian dạng logarit để thấy được cả mốc 3 ngày lẫn 3 năm.</p>
+    <div class="ret" id="ret">
+      <div class="ret-scale" aria-hidden="true"><span></span><div class="ticks" id="ticks"></div></div>
+    </div>
+    <div class="legend"><span><i style="background:var(--charcoal)"></i>Trên thiết bị</span><span><i style="background:var(--tint);box-shadow:inset 0 0 0 1.5px var(--orange)"></i>Máy chủ dịch vụ</span><span><i style="background:var(--grad)"></i>Máy chủ Cục CSGT</span></div>
+    <div class="prose col">
+      <p style="margin-top:28px">Hình ảnh khuôn mặt và hành trình gắn với từng lái xe là dữ liệu cá nhân, trong đó có dữ liệu sinh trắc học. Magiwan thông báo và lấy đồng ý của lái xe, phân quyền truy cập, ghi nhật ký, mã hoá và xoá dữ liệu khi hết thời hạn lưu, theo Điều 6 khoản 4 Nghị định 319 và Luật Bảo vệ dữ liệu cá nhân.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section aria-labelledby="h-steps">
+  <div class="wrap">
+    <h2 id="h-steps">Bốn việc nên làm ngay</h2>
+    <ol class="steps">
+      <li><h3>Rà soát đội xe</h3><p>Xếp từng xe vào nhóm và mốc áp dụng 2027, 2028, 2029, 2030.</p></li>
+      <li><h3>Dừng mua thiết bị chuẩn cũ</h3><p>Thiết bị theo QCVN 06:2024/BCA chỉ dùng được đến hết 31/12/2029.</p></li>
+      <li><h3>Chọn thiết bị nâng cấp được</h3><p>Có bộ xử lý AI, cập nhật mô hình từ xa, còn kênh cho camera khoang khách.</p></li>
+      <li><h3>Chuẩn bị quy trình</h3><p>Hướng dẫn lái xe đăng nhập, giao người theo dõi cảnh báo, chuẩn bị tài khoản cho CSGT và hồ sơ dữ liệu cá nhân.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="cta" aria-labelledby="h-cta">
+  <div class="wrap">
+    <div>
+      <h2 id="h-cta">Lập lộ trình chuyển đổi cho đội xe của bạn</h2>
+      <p>Magiwan khảo sát đội xe, đề xuất cấu hình theo từng loại xe và lộ trình đáp ứng Nghị định 319/2026/NĐ-CP.</p>
+    </div>
+    <div class="acts">
+      <a class="call" href="tel:19006061"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Gọi 1900 6061</a>
+      <a class="mail" href="mailto:contact@magiwan.com">contact@magiwan.com</a>
+    </div>
+  </div>
+</section>
+
+<div class="sources wrap">
+  <p>Căn cứ: Nghị định 319/2026/NĐ-CP ngày 13/8/2026 của Chính phủ; dự thảo QCVN …:2026/BCA về thiết bị giám sát hành trình, thiết bị ghi nhận hình ảnh người lái xe và khoang chở khách (Bộ Công an lấy ý kiến tháng 11/2026). Thông số kỹ thuật lấy theo bản dự thảo và có thể thay đổi. Mọi thiết bị lắp đặt phải được chứng nhận hợp quy theo QCVN chính thức.</p>
+  <p>Hình mô phỏng camera chỉ mang tính minh hoạ. Biển số, tên và số giấy phép lái xe là dữ liệu mẫu.</p>
+</div>
+</main>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* countdown */
+  const target = Date.UTC(2027, 6, 1, -7); // 00:00 01/7/2027 giờ Việt Nam
+  const d = Math.ceil((target - Date.now()) / 864e5);
+  document.getElementById('days').textContent = d > 0 ? d : 0;
+  if (d <= 0) document.querySelector('.count span').textContent = 'Nghị định 319 đã có hiệu lực từ 01/7/2027';
+
+  /* camera hero: one orchestrated sequence */
+  const cam = document.getElementById('cam'), timer = document.getElementById('timer');
+  const clk = document.getElementById('clk');
+  let base = new Date(2026, 11, 6, 14, 32, 7);
+  const pad = n => String(n).padStart(2, '0');
+  const fmt = t => `${pad(t.getDate())}/${pad(t.getMonth()+1)}/${t.getFullYear()} ${pad(t.getHours())}:${pad(t.getMinutes())}:${pad(t.getSeconds())}`;
+  setInterval(() => { base = new Date(base.getTime() + 1000); clk.textContent = fmt(base); }, 1000);
+  const finalState = () => { cam.classList.add('closed', 'alerting'); timer.textContent = 'Nhắm mắt 2,4 s'; };
+  if (reduce) { finalState(); }
+  else {
+    cam.classList.add('run');
+    setTimeout(() => {
+      cam.classList.add('closed');
+      const t0 = performance.now();
+      const tick = now => {
+        const s = Math.min(2.4, (now - t0) / 1000);
+        timer.textContent = 'Nhắm mắt ' + s.toFixed(1).replace('.', ',') + ' s';
+        if (s >= 2.0) cam.classList.add('alerting');
+        if (s < 2.4) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, 2100);
+  }
+
+  /* fleet picker */
+  const V = {
+    tai:  {t:'Xe tải kinh doanh', hit:['m1','m2','m4'], cfg:['AI Dashcam 2 camera: phía trước và người lái','Giám sát hành trình tích hợp, 4G, GNSS','Đăng nhập lái xe bằng thẻ RFID hoặc khuôn mặt','Tuỳ chọn: camera cảnh báo điểm mù (BSD)'], n:'Không thuộc diện lắp camera khoang khách.'},
+    dauko:{t:'Xe đầu kéo', hit:['m1','m4'], cfg:['AI Dashcam 2 camera: phía trước và người lái','Giám sát hành trình tích hợp, 4G, GNSS','Camera điểm mù (BSD) hai bên cabin','Tuỳ chọn: ADAS cảnh báo va chạm, lệch làn'], n:'Điều 12 không nêu mốc riêng cho xe đầu kéo, nên theo mốc chung 01/7/2027. Cần đối chiếu hướng dẫn chính thức. Không thuộc diện lắp camera khoang khách.'},
+    k8:   {t:'Xe khách dưới 8 chỗ', hit:['m1','m2','m4'], cfg:['AI Dashcam 2 camera: phía trước và người lái','Đăng nhập lái xe bằng nhận diện khuôn mặt','Giám sát hành trình tích hợp, 4G, GNSS','Cảnh báo giọng nói tiếng Việt theo 13 mức ưu tiên'], n:'Không thuộc diện lắp camera khoang khách.'},
+    k829: {t:'Xe khách 8–29 chỗ', hit:['m1','m4','m5'], cfg:['AI MDVR 4 kênh','Camera người lái, khoang khách, cửa lên xuống, phía trước','Đấu nối cảm biến cửa và tín hiệu động cơ','Sẵn kênh camera khoang khách trước hạn 01/01/2030'], n:'Camera người lái theo mốc chung 01/7/2027 (Điều 12 khoản 1).'},
+    k29:  {t:'Xe khách trên 29 chỗ', hit:['m1','m3','m4'], cfg:['AI MDVR 6–8 kênh','Camera người lái, khoang khách, các cửa, phía trước','Cảm biến cửa, ADAS và camera điểm mù (BSD)','Camera khoang khách bắt buộc trước 01/01/2029'], n:'Camera người lái theo mốc chung 01/7/2027 (Điều 12 khoản 1).'},
+    noibo:{t:'Xe vận tải nội bộ', hit:['m1','m2','m4'], cfg:['AI Dashcam 2 camera hoặc AI MDVR theo số chỗ','Giám sát hành trình tích hợp, 4G, GNSS','Đăng nhập lái xe bằng thẻ RFID hoặc khuôn mặt','Dùng chung nền tảng quản lý với đội xe kinh doanh'], n:'Camera người lái bắt buộc từ 01/01/2028.'},
+    cuu:  {t:'Xe cứu thương, cứu hộ', hit:['m1','m4'], cfg:['AI Dashcam 2 camera: phía trước và người lái','Giám sát hành trình tích hợp, 4G, GNSS','Đăng nhập lái xe nhanh bằng thẻ RFID','Ưu tiên cảnh báo quá tốc độ, giờ lái liên tục'], n:'Điều 12 không nêu mốc riêng cho nhóm xe này, nên theo mốc chung 01/7/2027. Cần đối chiếu hướng dẫn chính thức.'}
+  };
+  const tick = '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#FDEBDD"/><path d="M6 10.5l2.6 2.5L14 7.5" stroke="#B8480A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const btns = document.querySelectorAll('.picker button');
+  function pick(k){
+    const v = V[k];
+    btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === k));
+    document.querySelectorAll('#track li').forEach(li => li.classList.toggle('hit', v.hit.includes(li.dataset.k)));
+    document.getElementById('rx-t').textContent = v.t;
+    document.getElementById('rx-u').innerHTML = v.cfg.map(c => `<li>${tick}<span>${c}</span></li>`).join('');
+    document.getElementById('rx-n').textContent = v.n;
+  }
+  btns.forEach(b => b.addEventListener('click', () => pick(b.dataset.v)));
+  pick('tai');
+
+  /* behaviours explorer */
+  const I = {
+    hand:'<path d="M14 26a10 10 0 1 1 0-.1" stroke="#383B3E" stroke-width="2.4" fill="none"/><circle cx="14" cy="16" r="3" fill="#EB7F2F"/><path d="M4 4l4 4M24 4l-4 4" stroke="#EB7F2F" stroke-width="2.4" stroke-linecap="round"/>',
+    eye:'<path d="M4 13q10 9 20 0" stroke="#EB7F2F" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M8 17l-2 4M14 19v4M20 17l2 4" stroke="#EB7F2F" stroke-width="2.2" stroke-linecap="round"/>',
+    phone:'<rect x="8" y="3" width="12" height="22" rx="3" stroke="#383B3E" stroke-width="2.4" fill="none"/><path d="M12 20h4" stroke="#EB7F2F" stroke-width="2.4" stroke-linecap="round"/>',
+    foot:'<circle cx="12" cy="12" r="8" stroke="#383B3E" stroke-width="2.4" fill="none"/><path d="M15 19q6-2 9 2q0 3-4 3h-6q-2 0-1-3z" fill="#EB7F2F"/>',
+    smoke:'<rect x="3" y="17" width="18" height="5" rx="1.5" stroke="#383B3E" stroke-width="2.2" fill="none"/><rect x="21" y="17" width="4" height="5" fill="#EB7F2F"/><path d="M10 13q-3-3 0-6q3-3 0-5" stroke="#EB7F2F" stroke-width="2" fill="none" stroke-linecap="round"/>',
+    belt:'<circle cx="14" cy="7" r="4" fill="#383B3E"/><path d="M6 25q0-11 8-11q8 0 8 11z" fill="#383B3E"/><path d="M9 13l12 12" stroke="#EB7F2F" stroke-width="3" stroke-linecap="round"/>',
+    cam:'<rect x="3" y="8" width="16" height="12" rx="3" stroke="#EB7F2F" stroke-width="2.4" fill="none"/><path d="M19 12l6-3v10l-6-3" stroke="#EB7F2F" stroke-width="2.4" fill="none" stroke-linejoin="round"/><path d="M3 3l22 22" stroke="#383B3E" stroke-width="2.4" stroke-linecap="round"/>',
+    door:'<rect x="6" y="3" width="13" height="22" rx="2" stroke="#383B3E" stroke-width="2.4" fill="none"/><path d="M19 3l6 4v20l-6-2" fill="#EB7F2F" opacity=".5"/><circle cx="15" cy="14" r="1.6" fill="#EB7F2F"/>',
+    aisle:'<path d="M4 3v22M24 3v22" stroke="#383B3E" stroke-width="2.2" stroke-dasharray="3 3"/><circle cx="13" cy="10" r="3.2" fill="#EB7F2F"/><path d="M8 22q1-8 5-8q4 0 4 5h5v3z" fill="#EB7F2F"/>'
+  };
+  const B = [
+    {g:0,i:'hand',n:'Buông cả hai tay khỏi vô lăng',say:'Lái xe buông hai tay',when:'Xe chạy trên 5 km/h và cả hai tay rời vô lăng.',k:'Gây mất an toàn',p:1},
+    {g:0,i:'eye',n:'Buồn ngủ, mệt mỏi, mất tập trung',say:'Lái xe buồn ngủ, mệt mỏi',when:'Xe chạy trên 5 km/h và nhắm mắt liên tục từ 2 giây; hoặc quay đầu quá 45°, cúi hay ngửa quá 30° từ 3 giây; hoặc ngáp kéo dài từ 3 giây.',k:'Gây mất an toàn',p:2},
+    {g:0,i:'phone',n:'Cầm và sử dụng điện thoại',say:'Lái xe sử dụng điện thoại',when:'Xe chạy trên 5 km/h và tay cầm, sử dụng điện thoại hoặc thiết bị điện tử.',k:'Vi phạm pháp luật',p:3},
+    {g:0,i:'foot',n:'Dùng chân điều khiển vô lăng',say:'Dùng chân điều khiển vô lăng',when:'Xe chạy trên 5 km/h và chân đặt lên điều khiển vô lăng.',k:'Vi phạm pháp luật',p:4},
+    {g:0,i:'smoke',n:'Hút thuốc khi lái xe',say:'Lái xe hút thuốc lá',when:'Xe chạy trên 5 km/h và phát hiện hút thuốc lá.',k:'Gây mất an toàn',p:7},
+    {g:0,i:'belt',n:'Không thắt dây an toàn',say:'Lái xe không thắt dây an toàn',when:'Xe chạy trên 5 km/h và không thấy dây đai an toàn.',k:'Vi phạm pháp luật',p:8},
+    {g:0,i:'cam',n:'Che, xoay lệch camera người lái',say:'Camera ghi hình lái xe có vấn đề',when:'Xe chạy trên 5 km/h và không thấy khuôn mặt lái xe liên tục từ 30 giây.',k:'Gây mất an toàn',p:12},
+    {g:1,i:'door',n:'Không đóng cửa lên, xuống',say:'Cửa chưa đóng hoàn toàn',when:'Xe chạy trên 5 km/h và cửa không đóng hoàn toàn quá 5 giây.',k:'Vi phạm pháp luật',p:10},
+    {g:1,i:'aisle',n:'Khách ngồi, nằm trên lối đi',say:'Hành khách ngồi, nằm trên lối đi',when:'Xe chạy trên 5 km/h và có người ngồi, nằm trên lối đi quá 10 giây.',k:'Gây mất an toàn',p:11},
+    {g:1,i:'cam',n:'Che, xoay lệch camera khoang khách',say:'Camera ghi hình khoang khách có vấn đề',when:'Xe chạy trên 5 km/h và không thấy cửa, khoang khách liên tục từ 30 giây.',k:'Gây mất an toàn',p:13}
+  ];
+  const list = document.getElementById('bxl');
+  B.forEach((b, idx) => {
+    if (idx === 7) { const h = document.createElement('h3'); h.textContent = 'Trong khoang khách'; list.appendChild(h); }
+    const el = document.createElement('button');
+    el.type = 'button'; el.setAttribute('aria-pressed', 'false'); el.dataset.i = idx;
+    el.innerHTML = `<svg viewBox="0 0 28 28" aria-hidden="true">${I[b.i]}</svg><span>${b.n}</span>`;
+    el.addEventListener('click', () => show(idx));
+    list.appendChild(el);
+  });
+  function show(idx){
+    const b = B[idx];
+    list.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.i == idx));
+    document.getElementById('bx-say').textContent = b.say;
+    document.getElementById('bx-rep').textContent = b.g === 0 ? 'Phát lại mỗi 5 giây cho đến khi hành vi dừng' : 'Phát 3 lần, mỗi lần cách nhau 5 giây';
+    document.getElementById('bx-when').textContent = b.when;
+    const k = document.getElementById('bx-kind'); k.textContent = b.k; k.className = 'kind' + (b.k.startsWith('Vi') ? ' vi' : '');
+    document.getElementById('bx-pri').textContent = `Thứ ${b.p} trên 13`;
+    document.getElementById('bx-send').textContent = b.g === 0 ? 'Ngay lập tức: 1 ảnh từ 1280×720 và video từ 10 giây, kèm dữ liệu hành trình.' : 'Ngay lập tức: 1 ảnh từ 1920×1080 và video từ 10 giây, kèm dữ liệu hành trình.';
+  }
+  show(1);
+
+  /* tabs (arrow-key support) */
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  function sel(t){
+    tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => sel(t));
+    t.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; sel(n); n.focus();
+    });
+  });
+
+  /* retention chart, log scale */
+  const R = [
+    {t:'Hành trình', s:'Vị trí, tốc độ, dừng đỗ, giờ lái', b:[['d',30,'30 ngày'],['s',365,'1 năm'],['c',1095,'3 năm']]},
+    {t:'Video người lái', s:'Ghi liên tục, 720p', b:[['d',3,'3 ngày']]},
+    {t:'Video khoang khách', s:'Ghi liên tục, 1080p', b:[['d',10,'10 ngày']]},
+    {t:'Dữ liệu vi phạm', s:'Ảnh và video sự kiện AI', b:[['s',90,'3 tháng'],['c',1095,'3 năm']]}
+  ];
+  const lo = Math.log(1), hi = Math.log(1200), pct = v => ((Math.log(v) - lo) / (hi - lo) * 100).toFixed(2);
+  document.getElementById('ticks').innerHTML = [[1,'1 ngày'],[7,'1 tuần'],[30,'1 tháng'],[365,'1 năm'],[1095,'3 năm']].map(([v,l]) => `<span style="left:${pct(v)}%">${l}</span>`).join('');
+  const ret = document.getElementById('ret');
+  R.forEach(r => {
+    const row = document.createElement('div'); row.className = 'ret-row';
+    const who = {d:'trên thiết bị', s:'trên máy chủ dịch vụ', c:'trên máy chủ Cục CSGT'};
+    row.innerHTML = `<h3>${r.t}<small>${r.s}</small></h3><div class="bars">${r.b.map(([c,v,l]) => `<div class="bar ${c} num" style="width:${pct(v)}%" title="${l} ${who[c]}"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">${who[c]}: </span>${l}</div>`).join('')}</div>`;
+    ret.appendChild(row);
+  });
+})();
+</script>
+</body>
+</html>
