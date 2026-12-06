@@ -209,6 +209,7 @@ h1,h2,h3,h4,h5{font-family:var(--f-head);line-height:1.2;margin:0 0 .5em;color:i
 
 /* ---------- Article ---------- */
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:56px;padding-top:56px;padding-bottom:88px}
+.layout.full{grid-template-columns:minmax(0,1fr);max-width:1000px}
 .prose{font-size:17px;line-height:1.75;color:#2B2E31;overflow-wrap:anywhere}
 .prose h2{font-size:26px;margin:1.6em 0 .6em}
 .prose h3{font-size:21px;margin:1.4em 0 .5em}

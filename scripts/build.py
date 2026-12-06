@@ -24,7 +24,8 @@ for _slug in sorted(os.listdir(CDIR)) if os.path.isdir(CDIR) else []:
     posts.append({'id': _m['id'], 'slug': _m['slug'], 'date': _m['date'], 'categories': _m['categories'],
                   'title': {'rendered': html.escape(_m['title'])}, 'excerpt': {'rendered': html.escape(_m.get('excerpt', ''))},
                   'content': {'rendered': open(os.path.join(_d, 'content.html')).read()},
-                  'fm_local': (_m['slug'] + '/' + _m['featured']) if _m.get('featured') else None})
+                  'fm_local': (_m['slug'] + '/' + _m['featured']) if _m.get('featured') else None,
+                  'full': _m.get('layout', 'full') == 'full'})  # bài viết trong repo: mặc định bỏ cột phải
     if os.path.isdir(os.path.join(_d, 'img')):
         shutil.copytree(os.path.join(_d, 'img'), os.path.join(OUT, _m['slug'], 'img'), dirs_exist_ok=True)
     if _m.get('interactive'):
@@ -389,9 +390,9 @@ for i, p in enumerate(posts):
     catlinks = ' · '.join(f'<a href="{{{{R}}}}{cat_url(c)}">{esc(cn(c))}</a>' for c in p['categories'] if c in cats)
     body = f'''<section class="dark lines phero"><div class="wrap">{crumbs(cr)}
 <h1>{esc(p["title_t"])}</h1><div class="meta"><span>{vdate(p["date"])}</span><span>{catlinks}</span></div></div></section>
-<div class="wrap layout"><article class="prose">{lead}{body_html if body_html else '<p><em>Nội dung bài viết đang được cập nhật.</em></p>'}
+<div class="wrap layout{' full' if p.get('full') else ''}"><article class="prose">{lead}{body_html if body_html else '<p><em>Nội dung bài viết đang được cập nhật.</em></p>'}
 <div class="share"><span>Chia sẻ:</span><a href="https://www.facebook.com/sharer/sharer.php?u=https://www.magiwan.vn/{p["slug"]}/" target="_blank" rel="noopener">Facebook</a><a href="https://zalo.me/share?u=https://www.magiwan.vn/{p["slug"]}/" target="_blank" rel="noopener">Zalo</a><a href="mailto:?subject={urllib.parse.quote(p["title_t"])}&body=https://www.magiwan.vn/{p["slug"]}/">Email</a></div>
-{pn}</article>{sidebar(p)}</div>'''
+{pn}</article>{'' if p.get('full') else sidebar(p)}</div>'''
     page(p['url'], f'{p["title_t"]} – Magiwan', body, top_section(p['pcat']), p['exc'], og=fm_url(p, 'large'))
 
 # ---------------- Category listings ----------------
