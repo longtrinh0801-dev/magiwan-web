@@ -193,7 +193,7 @@ h1,h2,h3,h4,h5{font-family:var(--f-head);line-height:1.2;margin:0 0 .5em;color:i
 .cta-band .tel:hover{text-decoration:none;color:var(--orange-l)}
 
 /* ---------- Page hero (inner) ---------- */
-.phero{padding:64px 0 56px}
+.phero{padding:30px 0 26px}
 .phero::after{content:"";position:absolute;right:-200px;top:-200px;width:620px;height:620px;background:radial-gradient(closest-side,rgba(246,145,50,.28),transparent);pointer-events:none}
 .phero .wrap{position:relative;z-index:2}
 .phero h1{font-size:clamp(28px,4vw,46px);color:#fff;max-width:900px;margin:10px 0 14px}
@@ -209,7 +209,7 @@ h1,h2,h3,h4,h5{font-family:var(--f-head);line-height:1.2;margin:0 0 .5em;color:i
 .chips a:hover,.chips a.on{border-color:var(--orange);background:rgba(235,127,47,.12);text-decoration:none}
 
 /* ---------- Article ---------- */
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:56px;padding-top:56px;padding-bottom:16px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:56px;padding-top:26px;padding-bottom:16px}
 .layout.full{grid-template-columns:minmax(0,1fr);max-width:1000px}
 .prose{font-size:17px;line-height:1.75;color:#2B2E31;overflow-wrap:anywhere}
 .prose h2{font-size:26px;margin:1.6em 0 .6em}
@@ -558,7 +558,7 @@ html[data-mode=warm] .soc a{background:rgba(255,255,255,.15);border-color:rgba(2
 @supports (-webkit-touch-callout:none){html[data-mode=warm] body{background-attachment:scroll}}
 
 /* ---------- Trang Liên hệ (gọn) ---------- */
-.phero.sm{padding:36px 0 30px}
+.phero.sm{padding:26px 0 22px}
 .phero.sm h1{margin:8px 0 10px}
 .contact-sec{padding:36px 0 0}
 .contact-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:stretch}

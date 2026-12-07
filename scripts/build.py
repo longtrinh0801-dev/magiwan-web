@@ -675,3 +675,43 @@ if EN_EXTRA and os.path.isfile(_ip):
     _t = open(_ip).read(); _d = json.loads(_t[_t.index('{'):_t.rindex('}') + 1])
     _d.update({' '.join(k.split()): v for k, v in EN_EXTRA.items()})
     open(_ip, 'w').write('window.MGW_EN=' + json.dumps(_d, ensure_ascii=False, separators=(',', ':')) + ';\n')
+
+# ---------------- Bản tương tác: gắn thanh menu chung của site ----------------
+# Trang tương tác là HTML độc lập; chèn header site vào Shadow DOM để CSS hai bên không đè nhau.
+def _shadow_css():
+    c = open(os.path.join(ROOT, 'assets', 'css', 'magiwan.css')).read()
+    c = c.replace(':root{', ':host{').replace('\nhtml{', '\n:host{')
+    c = re.sub(r'(^|[},\n])(\s*)html\s+body\b', r'\1\2.mgwb', c)
+    c = re.sub(r'(^|[},\n])(\s*)html\s+(?=[.#a-z\[:])', r'\1\2', c)
+    c = re.sub(r'(^|[},\n])(\s*)body(?=[\s{,.:])', r'\1\2.mgwb', c)
+    return c + '\n:host{display:block;position:sticky;top:0;z-index:999}.mgwb{background:transparent!important;font-family:var(--f-body)}.hdr{position:relative!important}.sr{display:none}'
+_ip = os.path.join(OUT, 'assets', 'js', 'i18n-en.js')
+_EN = {}
+if os.path.isfile(_ip):
+    _t = open(_ip).read(); _EN = json.loads(_t[_t.index('{'):_t.rindex('}') + 1])
+_SCSS = None
+for _slug in sorted(os.listdir(OUT)):
+    for _sub, _en in (('tuong-tac', False), ('tuong-tac-en', True)):
+        _f = os.path.join(OUT, _slug, _sub, 'index.html')
+        if not os.path.isfile(_f): continue
+        _SCSS = _SCSS or _shadow_css()
+        _h = open(_f).read()
+        if 'id="mgw-site-hdr"' in _h: continue
+        _h = re.sub(r'<header class="(?:top|brand)".*?</header>', '', _h, count=1, flags=re.S)
+        r = '../../'
+        hd = header(r, 'Giải pháp')
+        hd = re.sub(r'<button class="icon-btn" data-search[^>]*>.*?</button>', '', hd, flags=re.S)
+        other = '../tuong-tac/' if _en else '../tuong-tac-en/'
+        tg = ('<span class="off">VI</span><span class="on">EN</span>' if _en else '<span class="on">VI</span><span class="off">EN</span>')
+        hd = hd.replace('<div class="tools">', f'<div class="tools"><a class="icon-btn tg" href="{other}" data-l="{"vi" if _en else "en"}" aria-label="{"Tiếng Việt" if _en else "English"}">{tg}</a>')
+        if _en:
+            hd = re.sub(r'>([^<>]+)<', lambda m: '>' + _EN.get(m.group(1).strip(), m.group(1)) + '<', hd)
+            hd = re.sub(r'(aria-label|alt)="([^"]+)"', lambda m: f'{m.group(1)}="{esc(_EN.get(html.unescape(m.group(2)), html.unescape(m.group(2))))}"', hd)
+        inj = (f'<div id="mgw-site-hdr"></div><template id="mgw-hdr-tpl"><style>{_SCSS}</style><div class="mgwb">{hd}</div></template>'
+               '<script>(function(){var h=document.getElementById("mgw-site-hdr"),t=document.getElementById("mgw-hdr-tpl");if(!h.attachShadow)return;'
+               'var s=h.attachShadow({mode:"open"});s.appendChild(t.content.cloneNode(true));'
+               + ('try{localStorage.setItem("mgw-lang","en")}catch(e){}' if _en else '') +
+               'var mb=s.querySelector(".menu-btn"),nav=s.querySelector(".nav");if(mb&&nav)mb.addEventListener("click",function(){var o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",o)});'
+               'var g=s.querySelector(".tg");if(g)g.addEventListener("click",function(){try{localStorage.setItem("mgw-lang",g.getAttribute("data-l"))}catch(e){}});})();</script>')
+        _h = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + inj, _h, count=1)
+        open(_f, 'w').write(_h)
