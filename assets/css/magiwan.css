@@ -693,3 +693,5 @@ html[data-mode=warm] .hdr-hot{background:rgba(255,255,255,.9)}
 @media (max-width:640px){.hdr-hot{display:none}}
 /* khoảng cách trước khối tư vấn: section cuối của trang không đệm dày */
 main>.sec:last-child:not(.bg-soft){padding-bottom:40px}
+/* icon nhỏ trong ô bảng (bảng thông số, loại xe) */
+.prose td img{display:inline-block;vertical-align:middle;margin:-3px 10px 0 0;border-radius:0}
