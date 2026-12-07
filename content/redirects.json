@@ -9,5 +9,10 @@
  "rf-wireless-monitoring-sensor-and-gateway_rd06_wifi": "cam-bien-nhiet-do-do-am-rf-gateway-wifi",
  "rf-wireless-monitoring-sensor-and-gateway_gprs-2": "cam-bien-nhiet-do-do-am-rf-gateway-4g",
  "lora-monitoring-sensor-and-gateway_wifi": "cam-bien-nhiet-do-do-am-lora-gateway-wifi",
- "cam-bien-giam-sat-lora-va-gateway_gprs": "cam-bien-nhiet-do-do-am-lora-gateway-4g"
+ "cam-bien-giam-sat-lora-va-gateway_gprs": "cam-bien-nhiet-do-do-am-lora-gateway-4g",
+ "modem-gsm-g800ur": "modem-4g-cong-nghiep-usb-rs232",
+ "gsm-modem-intercel-sam2w": "modem-4g-nhan-tin-sms-tu-dong",
+ "ptrack-key-finder-moc-chia-khoa-thong-minh-chong-mat-do": "moc-chia-khoa-thong-minh-chong-mat-do",
+ "chong-trom-xe-may-ptrack-cam-bien": "khoa-the-tu-chong-trom-xe-may",
+ "cam-bien-nhiet-do-do-am": "cam-bien-nhiet-do-rf-xe-tai-lanh"
 }

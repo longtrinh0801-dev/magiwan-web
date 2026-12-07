@@ -1,0 +1,16 @@
+{
+ "id": 809,
+ "slug": "cam-bien-nhien-lieu-luu-luong",
+ "date": "2016-08-16T00:01:00",
+ "title": "Cảm biến nhiên liệu theo lưu lượng",
+ "excerpt": "Lưu lượng kế lắp trên đường dầu, đo chính xác lượng nhiên liệu đi vào động cơ và thời gian máy chạy. Dùng độc lập (bản có màn hình) hoặc kết hợp thiết bị giám sát hành trình để quản lý nhiên liệu từ xa.",
+ "categories": [
+  102
+ ],
+ "featured": "img/nl_luuluong_hero.jpg",
+ "lead": false,
+ "interactive": "tuong-tac.html",
+ "interactive_en": "tuong-tac-en.html",
+ "title_en": "Fuel flow meter",
+ "excerpt_en": "A flow meter fitted in the fuel line measures exactly how much fuel enters the engine and how long it runs. Use it standalone (display version) or with a vehicle tracker for remote fuel management."
+}

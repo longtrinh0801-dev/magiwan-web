@@ -1,0 +1,16 @@
+{
+ "id": 805,
+ "slug": "modem-4g-cong-nghiep-usb-rs232",
+ "date": "2016-08-16T00:03:00",
+ "title": "Modem 4G công nghiệp cổng USB, RS-232",
+ "excerpt": "Modem 4G LTE điều khiển bằng lệnh AT, kết nối máy tính, PLC hoặc thiết bị nhúng qua USB hoặc RS-232 để gửi, nhận SMS, gọi thoại và truyền dữ liệu TCP/IP. Thay thế trực tiếp các modem GSM 2G không còn hoạt động sau khi Việt Nam tắt sóng 2G ngày 15/9/2026.",
+ "categories": [
+  103
+ ],
+ "featured": "img/art_modem_cn.svg",
+ "lead": false,
+ "interactive": "tuong-tac.html",
+ "interactive_en": "tuong-tac-en.html",
+ "title_en": "Industrial 4G modem with USB and RS-232",
+ "excerpt_en": "A 4G LTE modem controlled by AT commands, linking PCs, PLCs or embedded devices over USB or RS-232 to send and receive SMS, make calls and move TCP/IP data. A drop-in replacement for 2G GSM modems that stopped working when Vietnam switched off 2G on 15 September 2026."
+}

@@ -1,0 +1,16 @@
+{
+ "id": 1992,
+ "slug": "moc-chia-khoa-thong-minh-chong-mat-do",
+ "date": "2017-08-07T00:00:00",
+ "title": "Móc chìa khoá thông minh chống mất đồ",
+ "excerpt": "Móc nhỏ gọn gắn vào chìa khoá, túi xách hoặc đồ vật. Bấm trên điện thoại để móc phát âm thanh 80 dB và nháy đèn; bấm nút trên móc để điện thoại đổ chuông khi bạn để quên điện thoại.",
+ "categories": [
+  101
+ ],
+ "featured": "img/art_keyfinder.svg",
+ "lead": false,
+ "interactive": "tuong-tac.html",
+ "interactive_en": "tuong-tac-en.html",
+ "title_en": "Smart key-finder tag",
+ "excerpt_en": "A small tag for keys, bags or anything you carry. Tap your phone to make it sound at 80 dB and flash; press its button to ring your phone when you mislay it."
+}

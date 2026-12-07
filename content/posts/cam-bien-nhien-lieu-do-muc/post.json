@@ -1,0 +1,16 @@
+{
+ "id": 808,
+ "slug": "cam-bien-nhien-lieu-do-muc",
+ "date": "2016-08-16T00:00:00",
+ "title": "Cảm biến nhiên liệu đo mức",
+ "excerpt": "Cảm biến điện dung lắp trong thùng nhiên liệu, đo liên tục mức dầu còn lại, lượng đổ vào và lượng hụt bất thường. Kết hợp thiết bị giám sát hành trình để theo dõi từ xa theo thời gian thực.",
+ "categories": [
+  102
+ ],
+ "featured": "img/nl_domuc_hero.jpg",
+ "lead": false,
+ "interactive": "tuong-tac.html",
+ "interactive_en": "tuong-tac-en.html",
+ "title_en": "Fuel level sensor",
+ "excerpt_en": "A capacitive sensor fitted inside the fuel tank continuously measures the fuel left, the amount refuelled and any abnormal loss. Paired with a vehicle tracker, it is monitored remotely in real time."
+}

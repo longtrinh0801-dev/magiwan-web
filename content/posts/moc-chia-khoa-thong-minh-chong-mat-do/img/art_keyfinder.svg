@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 500" width="860" height="500" role="img" aria-label="Móc chìa khoá thông minh tìm đồ"><title>Móc chìa khoá thông minh tìm đồ</title><style>
+text{font-family:'Montserrat','Segoe UI',Arial,sans-serif;fill:#383B3E}
+.t{font-size:15px;font-weight:700} .s{font-size:13px;fill:#6B7075} .h{font-size:24px;font-weight:800} .n{font-size:15px;font-weight:800;fill:#fff}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pl 2.4s ease-out infinite}
+.d1{animation-delay:.8s} .d2{animation-delay:1.6s}
+@keyframes pl{0%{transform:scale(.3);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+.flow{stroke-dasharray:6 7;animation:fl 1.2s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-26}}
+.blink{animation:bk 2.4s ease-in-out infinite}
+@keyframes bk{0%,60%,100%{opacity:1}70%,90%{opacity:.25}}
+</style><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F8F9"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><rect width="860" height="500" fill="url(#bg)"/><style>
+.pop{opacity:0;animation:pop 9s ease-in-out infinite}
+.p2{animation-delay:3s}.p3{animation-delay:6s}
+@keyframes pop{0%,3%{opacity:0;transform:translateY(6px)}8%,28%{opacity:1;transform:none}33%,100%{opacity:0}}
+.tag{animation:tg 6s ease-in-out infinite}
+@keyframes tg{0%,10%{transform:translate(-120px,40px)}35%,60%{transform:none}85%,100%{transform:translate(-120px,40px)}}
+.ok{opacity:0;animation:ok 6s ease-in-out infinite}
+@keyframes ok{0%,36%{opacity:0}40%,58%{opacity:1}62%,100%{opacity:0}}
+.ring{animation:rg .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes rg{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.lvl{animation:lv 9s ease-in-out infinite}
+@keyframes lv{0%{transform:translateY(0)}45%{transform:translateY(60px)}55%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+</style><ellipse cx="430" cy="440" rx="240" ry="20" fill="#000" opacity=".08"/><circle cx="380" cy="300" r="120" fill="#383B3E"/><circle cx="380" cy="300" r="104" fill="#2B2E31"/><circle cx="380" cy="300" r="46" fill="#EB7F2F"/><circle cx="380" cy="300" r="46" fill="none" stroke="#fff" stroke-width="4" opacity=".5"/><circle cx="290" cy="210" r="20" fill="none" stroke="#fff" stroke-width="7"/><path d="M290 190 C270 160 240 150 215 160" fill="none" stroke="#9AA0A6" stroke-width="8"/><g class="ring"><circle cx="190" cy="165" r="28" fill="none" stroke="#C9A227" stroke-width="14"/><path d="M162 165 h-100 v18 h12 v-10 h12 v14 h12 v-14 h14 v-8z" fill="#C9A227"/></g><path d="M510 250 a60 60 0 0 1 0 100" fill="none" stroke="#EB7F2F" stroke-width="5" opacity="0.8" class="blink" style="animation-delay:0.0s"/><path d="M536 240 a86 86 0 0 1 0 120" fill="none" stroke="#EB7F2F" stroke-width="5" opacity="0.6000000000000001" class="blink" style="animation-delay:0.3s"/><path d="M562 230 a112 112 0 0 1 0 140" fill="none" stroke="#EB7F2F" stroke-width="5" opacity="0.4" class="blink" style="animation-delay:0.6s"/><g transform="translate(640 230)"><rect x="0" y="0" width="40" height="70" rx="7" fill="#383B3E"/><rect x="4" y="9" width="32" height="50" rx="2" fill="#fff"/><path d="M8 46 l6 -8 6 4 6 -14 6 6" fill="none" stroke="#2E86C1" stroke-width="2"/><rect x="8" y="14" width="24" height="8" rx="2" fill="#EB7F2F" class="blink"/></g><text x="660" y="335" text-anchor="middle" class="s">Bluetooth</text></svg>

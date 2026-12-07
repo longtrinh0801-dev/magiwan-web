@@ -1,0 +1,16 @@
+{
+ "id": 1799,
+ "slug": "khoa-the-tu-chong-trom-xe-may",
+ "date": "2017-01-16T00:00:00",
+ "title": "Khoá thẻ từ chống trộm xe máy",
+ "excerpt": "Bộ khoá dùng chip RFID mã hoá: kẻ gian bẻ ổ khoá hay dùng chìa vạn năng cũng không nổ được máy, còi báo động hú liên tục. Xe tự khoá 5 giây sau khi tắt máy; lắp được cho mọi dòng xe máy.",
+ "categories": [
+  101
+ ],
+ "featured": "img/art_rfid.svg",
+ "lead": false,
+ "interactive": "tuong-tac.html",
+ "interactive_en": "tuong-tac-en.html",
+ "title_en": "RFID anti-theft motorbike lock",
+ "excerpt_en": "A lock keyed to an encrypted RFID chip: a forced ignition or master key cannot start the engine and the siren sounds continuously. The bike locks itself 5 seconds after switch-off; fits every motorbike model."
+}

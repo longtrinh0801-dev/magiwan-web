@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cảm biến nhiên liệu theo lưu lượng – Magiwan</title>
+<meta name="description" content="Lưu lượng kế lắp trên đường dầu, đo chính xác lượng nhiên liệu đi vào động cơ và thời gian máy chạy. Dùng độc lập (bản có màn hình) hoặc kết hợp thiết bị giám sát hành trình để quản lý nhiên liệu từ xa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#B8480A}a:hover{color:#8f3707}
+h1,h2,h3{font-family:Montserrat,Arial,sans-serif}
+</style>
+<style>
+body{background:repeating-linear-gradient(115deg,rgba(235,127,47,.035) 0 1px,transparent 1px 90px),linear-gradient(165deg,#FFF1E5 0%,#FFF7F1 38%,#FFFCFA 75%,#fff 100%)!important}
+section[style*="background:#F4F5F6"]{background:transparent!important}
+table{border-collapse:separate!important;border-spacing:0;border:1px solid #D9DCDF;border-radius:14px;overflow:hidden;box-shadow:5px 6px 0 rgba(229,113,45,.2),10px 12px 18px -6px rgba(229,113,45,.36)}
+th{background:linear-gradient(180deg,#F9A866 0%,#F08A3A 45%,#E06A26 100%)!important;color:#fff!important;text-shadow:0 1px 1px rgba(120,45,0,.35);border:0!important}
+td{border:0!important;border-bottom:1px solid #ECEDEF!important}
+tr:nth-child(even) td{background:#FFFBF7!important}
+div[style*="border-radius:12px;padding:20px"],figure[style*="background:#F4F5F6"]{background:#fff!important;border:1px solid #F3DCC8!important;border-radius:22px!important;box-shadow:5px 6px 0 rgba(229,113,45,.14),10px 12px 22px -8px rgba(229,113,45,.3)}
+video,img[style*="border-radius:12px"]{box-shadow:6px 8px 0 rgba(229,113,45,.22),14px 18px 30px -10px rgba(150,60,10,.35)}
+</style></head>
+<body>
+<div style="font-family:'Open Sans',Arial,sans-serif;color:#383B3E;font-size:16px;line-height:1.6;width:100%">
+
+<header class="brand"></header>
+
+<section style="max-width:1120px;margin:0 auto;padding:40px 24px;display:flex;flex-wrap:wrap;gap:32px;align-items:center">
+<div style="flex:999 1 480px;min-width:0">
+<p style="margin:0 0 12px;font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#B8480A">Cảm biến đo lường · Nhiên liệu</p>
+<h1 style="margin:0 0 16px;font-size:40px;line-height:1.15;font-weight:800">Cảm biến nhiên liệu theo lưu lượng<br><span style="font-weight:700;font-size:30px">đo lít dầu động cơ thực tiêu thụ</span></h1>
+<p style="margin:0 0 24px;font-size:18px">Lưu lượng kế lắp trên đường dầu, đo chính xác lượng nhiên liệu đi vào động cơ và thời gian máy chạy. Dùng độc lập (bản có màn hình) hoặc kết hợp thiết bị giám sát hành trình để quản lý nhiên liệu từ xa.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px">
+<span style="padding:6px 14px;border-radius:999px;background:#FDEBDD;font-size:14px;font-weight:600">Sai số ±1–2%</span>
+<span style="padding:6px 14px;border-radius:999px;background:#FDEBDD;font-size:14px;font-weight:600">Dải 50–400 L/h</span>
+<span style="padding:6px 14px;border-radius:999px;background:#FDEBDD;font-size:14px;font-weight:600">Nguồn 10–50 V</span>
+<span style="padding:6px 14px;border-radius:999px;background:#FDEBDD;font-size:14px;font-weight:600">Bộ lọc cặn tích hợp</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="#lien-he" style="display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:6px;font-family:Montserrat,Arial,sans-serif;font-weight:700;text-decoration:none;background:#EB7F2F;color:#383B3E">Yêu cầu báo giá và khảo sát</a>
+<a href="tel:19006061" style="display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:6px;font-family:Montserrat,Arial,sans-serif;font-weight:700;text-decoration:none;border:1px solid #383B3E;color:#383B3E">Hotline 1900 6061</a>
+</div>
+</div>
+<figure style="flex:1 1 456px;margin:0;background:#F4F5F6;border-radius:12px;padding:24px;box-sizing:border-box">
+<img src="../../cam-bien-nhien-lieu-luu-luong/img/nl_luuluong_hero.jpg" alt="Cảm biến nhiên liệu theo lưu lượng" style="width:100%;height:auto;display:block;mix-blend-mode:multiply">
+</figure>
+</section>
+
+<section style="background:#F4F5F6">
+<div style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<h2 style="margin:0 0 8px;font-size:30px;font-weight:700">Vì sao đo lưu lượng thay vì đo mức</h2>
+<p style="margin:0 0 20px;color:#6B7075">Lưu lượng kế đo đúng lượng dầu động cơ đốt, không bị ảnh hưởng bởi hình dạng thùng hay xe nghiêng, rung.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px">
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_timer.svg" alt="" width="44" height="44" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Kiểm soát tiêu hao</h3></div>
+<p style="margin:0;font-size:15px">Biết L/h khi chạy và khi nổ máy chờ để xây định mức sát thực tế.</p>
+</div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_bell.svg" alt="" width="44" height="44" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Phát hiện rút dầu</h3></div>
+<p style="margin:0;font-size:15px">So lượng đổ vào với lượng động cơ thực dùng để tìm chênh lệch.</p>
+</div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_check.svg" alt="" width="44" height="44" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Kiểm tra động cơ</h3></div>
+<p style="margin:0;font-size:15px">Tiêu hao tăng bất thường là dấu hiệu động cơ cần bảo dưỡng.</p>
+</div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_box.svg" alt="" width="44" height="44" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Máy tĩnh, tàu thuyền</h3></div>
+<p style="margin:0;font-size:15px">Dùng được cho máy phát, nồi hơi, đầu đốt, tàu thuyền.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<h2 style="margin:0 0 8px;font-size:30px;font-weight:700">Hệ thống hoạt động thế nào</h2>
+<p style="margin:0 0 20px;color:#6B7075">Lưu lượng kế → thiết bị giám sát hành trình → nền tảng Magiwan → web, ứng dụng.</p>
+<figure style="margin:0"><img src="../../cam-bien-nhien-lieu-luu-luong/img/sys_luuluong.svg" alt="Lưu lượng kế → thiết bị giám sát hành trình → nền tảng Magiwan → web, ứng dụng." style="width:100%;height:auto;display:block;border:1px solid #D9DCDF;border-radius:12px"></figure>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px 32px;margin-top:24px;font-size:15px">
+<div style="display:flex;gap:12px;align-items:flex-start"><img src="../../side-view-camera-a1wz4-series/img/ic_wave.svg" alt="" width="30" height="30" style="flex:none"><div><b>Buồng đo vòng:</b> mỗi lần một thể tích dầu bằng thể tích buồng đi qua, cảm biến phát một xung.</div></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><img src="../../side-view-camera-a1wz4-series/img/ic_monitor.svg" alt="" width="30" height="30" style="flex:none"><div><b>Ba phiên bản:</b> có màn hình hiển thị (đếm độc lập), ngõ ra xung, và vi sai đo cả đường cấp và đường hồi.</div></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><img src="../../side-view-camera-a1wz4-series/img/ic_drop.svg" alt="" width="30" height="30" style="flex:none"><div><b>Chất lỏng đo được:</b> dầu diesel, dầu đốt lò, dầu máy; độ nhớt 1,5–6 mm²/s; vật liệu chịu xăng.</div></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><img src="../../side-view-camera-a1wz4-series/img/ic_shield.svg" alt="" width="30" height="30" style="flex:none"><div><b>Bền, chống can thiệp:</b> chịu rung, va đập thuỷ lực; lọc cặn lớn tích hợp; mỗi thiết bị được kiểm định trên bàn thử khi xuất xưởng.</div></div>
+</div>
+</section>
+
+<section style="background:#F4F5F6">
+<div style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<h2 style="margin:0 0 8px;font-size:30px;font-weight:700">Vị trí lắp đặt trên xe</h2>
+<p style="margin:0 0 20px;color:#6B7075">Lắp nối tiếp trên đường dầu theo sơ đồ được duyệt cho từng loại động cơ; nên niêm phong các mối nối sau lưu lượng kế.</p>
+<figure style="margin:0">
+<img src="../../cam-bien-nhien-lieu-luu-luong/img/scene_luuluong.svg" alt="Vị trí lắp đặt trên xe" style="width:100%;height:auto;display:block;border-radius:12px;background:#fff">
+</figure>
+<div style="display:flex;flex-wrap:wrap;gap:32px;align-items:center;margin-top:24px">
+<figure style="flex:1.3 1 420px;margin:0;min-width:0">
+<img src="../../cam-bien-nhien-lieu-luu-luong/img/chart_luuluong.svg" alt="Tiêu hao theo giờ: tách rõ giờ xe chạy và giờ nổ máy chờ." style="width:100%;height:auto;display:block;border-radius:12px;background:#fff">
+<figcaption style="font-size:14px;color:#6B7075;margin-top:8px">Tiêu hao theo giờ: tách rõ giờ xe chạy và giờ nổ máy chờ.</figcaption>
+</figure>
+<div style="flex:1 1 300px;min-width:0">
+<h3 style="margin:0 0 12px;font-size:18px">Vị trí khuyến nghị</h3>
+<div style="display:flex;flex-direction:column;gap:14px;font-size:15px">
+<div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#EB7F2F;color:#fff;font:700 13px/26px Montserrat,Arial,sans-serif;text-align:center">1</span><div><b>Đường dầu cấp:</b> trước hoặc sau bơm thấp áp, sau lọc thô; bản vi sai lắp thêm trên đường hồi về thùng.</div></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#383B3E;color:#fff;font:700 13px/26px Montserrat,Arial,sans-serif;text-align:center">2</span><div><b>Thiết bị giám sát trong cabin:</b> đếm xung, gửi lít và giờ máy về nền tảng.</div></div>
+<div style="color:#6B7075">Chọn dải đo theo công suất động cơ (bảng bên dưới); lắp sai dải sẽ làm tăng sai số hoặc giảm áp đường dầu.</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<h2 style="margin:0 0 8px;font-size:30px;font-weight:700">Thông số kỹ thuật</h2>
+<p style="margin:0 0 20px;color:#6B7075">Thông số theo tài liệu gốc của sản phẩm.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:24px;align-items:start">
+<div style="min-width:0"><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px;background:#fff">
+<thead><tr><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left;width:44%">Lưu lượng kế nhiên liệu</th><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left">Thông số</th></tr></thead>
+<tbody>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_check.svg" alt="" width="30" height="30" style="flex:none"><b>Sai số</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">±1% hoặc ±2% tuỳ dải đo</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_drop.svg" alt="" width="30" height="30" style="flex:none"><b>Dải lưu lượng</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Tối đa 50 · 90 · 100 · 220 · 250 · 400 L/h</td></tr>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_mount.svg" alt="" width="30" height="30" style="flex:none"><b>Ren kết nối</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">M14 × 1,5</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_wave.svg" alt="" width="30" height="30" style="flex:none"><b>Áp suất</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Danh định 0,2 MPa · tối đa 2,5 MPa</td></tr>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_bolt.svg" alt="" width="30" height="30" style="flex:none"><b>Điện áp nguồn</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">10–50 V · chống quá áp đến 100 V</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_power.svg" alt="" width="30" height="30" style="flex:none"><b>Dòng tiêu thụ</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">≤ 25 mA (24 V) · ≤ 50 mA (12 V)</td></tr>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_temp.svg" alt="" width="30" height="30" style="flex:none"><b>Nhiệt độ hoạt động</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">−40 °C đến +80 °C (không màn hình) · −20 °C đến +60 °C (có màn hình)</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_shield.svg" alt="" width="30" height="30" style="flex:none"><b>Bảo hành</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">12 tháng</td></tr>
+</tbody></table></div></div>
+</div>
+</section>
+
+<section style="max-width:1120px;margin:0 auto;padding:40px 24px;padding-top:0">
+<h3 style="margin:0 0 6px;font-size:22px">Chọn dải đo theo động cơ</h3>
+<p style="margin:0 0 20px;color:#6B7075">Theo khuyến nghị của nhà sản xuất cho động cơ đốt trong và nồi hơi.</p>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px;background:#fff">
+<thead><tr><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left">Công suất động cơ</th><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left">Công suất nhiệt nồi hơi</th><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left">Dải đo khuyến nghị</th><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left">Lưu lượng tối thiểu</th></tr></thead>
+<tbody>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_bolt.svg" alt="" width="30" height="30" style="flex:none"><b>Dưới 80 kW</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Dưới 400 kW</td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Tối đa 50 L/h</td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">1 L/h</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_bolt.svg" alt="" width="30" height="30" style="flex:none"><b>80–150 kW</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">400–800 kW</td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Tối đa 90 hoặc 100 L/h</td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">2–3 L/h</td></tr>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_bolt.svg" alt="" width="30" height="30" style="flex:none"><b>150–300 kW</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">800–1.500 kW</td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Tối đa 220 hoặc 250 L/h</td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">5–8 L/h</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_bolt.svg" alt="" width="30" height="30" style="flex:none"><b>300–500 kW</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">1.500–3.500 kW</td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Tối đa 400 L/h</td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">30 L/h</td></tr>
+</tbody></table></div>
+</section>
+<section style="background:#F4F5F6">
+<div style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<h2 style="margin:0 0 8px;font-size:30px;font-weight:700">Ứng dụng</h2>
+<p style="margin:0 0 20px;color:#6B7075">Theo tài liệu nhà sản xuất, mức tiết kiệm nhiên liệu thường đạt 10–40%, tuỳ hiện trạng và mức độ quản lý của từng doanh nghiệp.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px">
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_box.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Xe tải, đầu kéo</h3></div>
+<p style="margin:0;font-size:15px">Định mức theo tuyến, theo tài xế.</p>
+</div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_mount.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Máy công trình, máy kéo</h3></div>
+<p style="margin:0;font-size:15px">Máy xúc, máy san, xe nâng, máy kéo nông nghiệp.</p>
+</div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_bolt.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Máy phát, nồi hơi</h3></div>
+<p style="margin:0;font-size:15px">Đo dầu đốt cho máy phát, nồi hơi, đầu đốt.</p>
+</div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_drop.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Tàu thuyền</h3></div>
+<p style="margin:0;font-size:15px">Theo dõi dầu cho tàu cá, tàu vận tải.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<h2 style="margin:0 0 8px;font-size:30px;font-weight:700">So với các giải pháp khác trên thị trường</h2>
+<p style="margin:0 0 20px;color:#6B7075">Ba cách đo nhiên liệu phổ biến; nhiều đội xe kết hợp đo mức và đo lưu lượng.</p>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px;background:#fff;min-width:760px">
+<thead><tr><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left;width:22%">Tiêu chí</th><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left">Lưu lượng kế Magiwan</th><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left">Cảm biến đo mức trong thùng</th><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left">Đọc dữ liệu tiêu hao qua CAN</th></tr></thead>
+<tbody>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_check.svg" alt="" width="30" height="30" style="flex:none"><b>Đại lượng đo</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Lít động cơ thực tiêu thụ</td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Lít còn trong thùng</td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Số liệu ECU tính toán</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_drop.svg" alt="" width="30" height="30" style="flex:none"><b>Phát hiện hút trộm trong thùng</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Gián tiếp</td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Có</td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Không</td></tr>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_timer.svg" alt="" width="30" height="30" style="flex:none"><b>Tách giờ chạy, giờ chờ</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Có</td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Khó</td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Có</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_mount.svg" alt="" width="30" height="30" style="flex:none"><b>Lắp đặt</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Cắt nối đường dầu</td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Khoan mặt bích thùng</td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Cắm vào cổng CAN, cần xe hỗ trợ</td></tr>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_box.svg" alt="" width="30" height="30" style="flex:none"><b>Dùng cho máy cũ, máy tĩnh</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Có</td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Có</td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Hạn chế</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="lien-he" style="max-width:1120px;margin:0 auto;padding:0 24px 40px">
+<div style="background:#FDEBDD;border-radius:12px;padding:28px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 420px;min-width:0">
+<h2 style="margin:0 0 8px;font-size:28px;font-weight:700">Cần tư vấn cấu hình phù hợp?</h2>
+<p style="margin:0">Kỹ thuật viên Magiwan khảo sát nhu cầu, đề xuất thiết bị, cách lắp đặt và kết nối với hệ thống bạn đang dùng.</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="#" style="display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:6px;font-family:Montserrat,Arial,sans-serif;font-weight:700;text-decoration:none;background:#EB7F2F;color:#383B3E">Yêu cầu báo giá và khảo sát</a>
+<a href="tel:19006061" style="display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:6px;font-family:Montserrat,Arial,sans-serif;font-weight:700;text-decoration:none;background:#383B3E;color:#fff">1900 6061</a>
+</div>
+</div>
+<p style="margin:24px 0 0;font-size:13px;color:#6B7075">Sản phẩm của Magiwan – Công ty TNHH A.D.A. Hình sản phẩm và thông số lấy từ tài liệu gốc trên magiwan.com; hình minh hoạ do Magiwan thực hiện.</p>
+</section>
+
+</div>
+</body>
+</html>

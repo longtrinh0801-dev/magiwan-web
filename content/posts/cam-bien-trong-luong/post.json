@@ -1,0 +1,16 @@
+{
+ "id": 810,
+ "slug": "cam-bien-trong-luong",
+ "date": "2016-08-16T00:02:00",
+ "title": "Cảm biến tải trọng trục",
+ "excerpt": "Cảm biến đo tải trên trục xe, nối vào ngõ vào analog của thiết bị giám sát hành trình. Hệ thống biết thời điểm, vị trí xếp và dỡ hàng, cảnh báo khi xe chở quá tải.",
+ "categories": [
+  102
+ ],
+ "featured": "img/trongluong_hero.jpg",
+ "lead": false,
+ "interactive": "tuong-tac.html",
+ "interactive_en": "tuong-tac-en.html",
+ "title_en": "Axle load sensor",
+ "excerpt_en": "A sensor measuring the load on a vehicle axle, wired to the analog input of a tracker. The system knows when and where cargo is loaded or unloaded, and warns of overloading."
+}

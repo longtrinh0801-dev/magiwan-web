@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 500" width="860" height="500" role="img" aria-label="RFID anti-theft motorbike lock kit"><title>RFID anti-theft motorbike lock kit</title><style>
+text{font-family:'Montserrat','Segoe UI',Arial,sans-serif;fill:#383B3E}
+.t{font-size:15px;font-weight:700} .s{font-size:13px;fill:#6B7075} .h{font-size:24px;font-weight:800} .n{font-size:15px;font-weight:800;fill:#fff}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pl 2.4s ease-out infinite}
+.d1{animation-delay:.8s} .d2{animation-delay:1.6s}
+@keyframes pl{0%{transform:scale(.3);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+.flow{stroke-dasharray:6 7;animation:fl 1.2s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-26}}
+.blink{animation:bk 2.4s ease-in-out infinite}
+@keyframes bk{0%,60%,100%{opacity:1}70%,90%{opacity:.25}}
+</style><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F8F9"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><rect width="860" height="500" fill="url(#bg)"/><style>
+.pop{opacity:0;animation:pop 9s ease-in-out infinite}
+.p2{animation-delay:3s}.p3{animation-delay:6s}
+@keyframes pop{0%,3%{opacity:0;transform:translateY(6px)}8%,28%{opacity:1;transform:none}33%,100%{opacity:0}}
+.tag{animation:tg 6s ease-in-out infinite}
+@keyframes tg{0%,10%{transform:translate(-120px,40px)}35%,60%{transform:none}85%,100%{transform:translate(-120px,40px)}}
+.ok{opacity:0;animation:ok 6s ease-in-out infinite}
+@keyframes ok{0%,36%{opacity:0}40%,58%{opacity:1}62%,100%{opacity:0}}
+.ring{animation:rg .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes rg{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.lvl{animation:lv 9s ease-in-out infinite}
+@keyframes lv{0%{transform:translateY(0)}45%{transform:translateY(60px)}55%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+</style><ellipse cx="430" cy="440" rx="320" ry="20" fill="#000" opacity=".08"/><rect x="120" y="230" width="230" height="160" rx="16" fill="#383B3E"/><rect x="140" y="250" width="190" height="34" rx="6" fill="#4A4F55"/><circle class="blink" cx="160" cy="360" r="8" fill="#3FD07A"/><circle cx="190" cy="360" r="8" fill="#D9472B"/><path d="M350 300 v20" stroke="#D9472B" stroke-width="5"/><path d="M364 292 v36" stroke="#383B3E" stroke-width="5"/><path d="M378 284 v52" stroke="#EB7F2F" stroke-width="5"/><path d="M392 276 v68" stroke="#F7C948" stroke-width="5"/><rect x="420" y="150" width="300" height="190" rx="16" fill="#F7C948" stroke="#383B3E" stroke-width="3"/><rect x="450" y="190" width="60" height="44" rx="6" fill="#D4A017"/><path d="M600 210 a26 26 0 0 1 0 50 M620 195 a46 46 0 0 1 0 80 M640 180 a66 66 0 0 1 0 110" fill="none" stroke="#383B3E" stroke-width="5" stroke-linecap="round"/><text x="450" y="310" style="font-family:Montserrat,Arial;font-weight:800;font-size:24px;fill:#383B3E">RFID</text><g transform="translate(470 400)"><path d="M0 -40 C30 -40 44 -20 44 10 C44 40 24 54 0 54 C-24 54 -44 40 -44 10 C-44 -20 -30 -40 0 -40z" fill="#383B3E"/><circle cx="0" cy="-22" r="8" fill="#fff"/><circle cx="0" cy="14" r="16" fill="#EB7F2F"/></g><g transform="translate(600 400)"><path d="M0 -40 C30 -40 44 -20 44 10 C44 40 24 54 0 54 C-24 54 -44 40 -44 10 C-44 -20 -30 -40 0 -40z" fill="#383B3E"/><circle cx="0" cy="-22" r="8" fill="#fff"/><circle cx="0" cy="14" r="16" fill="#EB7F2F"/></g></svg>

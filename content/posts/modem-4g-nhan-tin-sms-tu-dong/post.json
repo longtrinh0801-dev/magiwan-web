@@ -1,0 +1,16 @@
+{
+ "id": 804,
+ "slug": "modem-4g-nhan-tin-sms-tu-dong",
+ "date": "2016-08-16T00:04:00",
+ "title": "Modem 4G nhắn tin SMS tự động",
+ "excerpt": "Modem 4G kèm phần mềm quản lý gửi, nhận tin nhắn: lấy số điện thoại và nội dung từ Excel hoặc cơ sở dữ liệu, gửi tự động, báo cáo kết quả, nhận phản hồi. Dùng cho thông báo nội bộ, chăm sóc khách hàng và cảnh báo hệ thống.",
+ "categories": [
+  103
+ ],
+ "featured": "img/art_modem_sms.svg",
+ "lead": false,
+ "interactive": "tuong-tac.html",
+ "interactive_en": "tuong-tac-en.html",
+ "title_en": "4G modem for automatic SMS",
+ "excerpt_en": "A 4G modem with software to send and receive messages: numbers and content come from Excel or a database, messages go out automatically with delivery reports and replies come back. For internal notices, customer care and system alerts."
+}
