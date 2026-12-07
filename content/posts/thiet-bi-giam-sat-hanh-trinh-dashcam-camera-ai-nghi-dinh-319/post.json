@@ -1,0 +1,15 @@
+{
+ "id": 9000006,
+ "slug": "thiet-bi-giam-sat-hanh-trinh-dashcam-camera-ai-nghi-dinh-319",
+ "date": "2026-12-07T13:00:00",
+ "title": "Thiết bị giám sát hành trình Dashcam tích hợp camera AI (DMS, ADAS) theo Nghị định 319/2026",
+ "excerpt": "AI Dashcam gắn kính lái gộp giám sát hành trình, camera DMS và camera ADAS trong một thiết bị, mở rộng thêm 2 kênh camera. Dành cho xe tải, đầu kéo, taxi và xe dưới 16 chỗ.",
+ "categories": [
+  336
+ ],
+ "featured": "img/hero_dashcam.jpg",
+ "interactive": "tuong-tac.html",
+ "title_en": "Dashcam journey monitoring device with integrated AI cameras (DMS, ADAS) under Decree No. 319/2026/ND-CP",
+ "excerpt_en": "A windshield-mounted AI Dashcam combines journey monitoring, a DMS camera and an ADAS camera in one device, with 2 extra camera channels. For trucks, tractor units, taxis and vehicles under 16 seats.",
+ "interactive_en": "tuong-tac-en.html"
+}
