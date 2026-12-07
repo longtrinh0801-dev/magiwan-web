@@ -42,6 +42,10 @@ for _slug in sorted(os.listdir(CDIR)) if os.path.isdir(CDIR) else []:
 _rf = os.path.join(ROOT, 'content', 'redirects.json')
 REDIRECTS = {k: v for k, v in (json.load(open(_rf)).items() if os.path.isfile(_rf) else []) if not k.startswith('_')}
 posts = [q for q in posts if q['slug'] not in REDIRECTS]
+# Bài gỡ hẳn khỏi site (content/removed.json): không tạo trang, không liệt kê
+_rm = os.path.join(ROOT, 'content', 'removed.json')
+REMOVED = set(x for x in (json.load(open(_rm)) if os.path.isfile(_rm) else []) if not x.startswith('_'))
+posts = [q for q in posts if q['slug'] not in REMOVED]
 YEAR = datetime.date.today().year
 HOT = '1900 6061'; HOT_RAW = '19006061'
 ZALO_URL = 'https://zalo.me/0906997565'; ZALO = '0906 997 565'
@@ -196,12 +200,21 @@ def clean(h):
         if a.find('img') and re.search(r'\.(jpe?g|png|gif|webp)$', a.get('href', ''), re.I):
             a['target'] = '_blank'
     # đoạn rỗng
-    for p in s.find_all(['p', 'h2', 'h3', 'h4', 'strong', 'b', 'em']):
-        if not p.get_text(strip=True).replace('\xa0', '') and not p.find(['img', 'iframe', 'video', 'br']):
-            p.decompose()
+    for p in s.find_all(['p', 'h2', 'h3', 'h4', 'strong', 'b', 'em', 'span', 'div', 'figcaption']):
+        if not p.get_text(strip=True).replace('\xa0', '') and not p.find(['img', 'iframe', 'video', 'svg', 'table', 'picture', 'source']):
+            p.decompose()   # đoạn rỗng, kể cả đoạn chỉ có &nbsp; hoặc <br>
+    # bỏ <br> thừa ở đầu, cuối đoạn
+    for p in s.find_all(['p', 'li', 'td', 'h2', 'h3']):
+        for end in (0, -1):
+            while p.contents:
+                c = p.contents[end]
+                if getattr(c, 'name', None) == 'br' or (isinstance(c, str) and not c.replace('\xa0', ' ').strip()):
+                    c.extract()
+                else: break
     body = s.body or s
     out = ''.join(str(c) for c in body.contents)
-    out = re.sub(r'(<br/?>\s*){3,}', '<br/><br/>', out)
+    out = re.sub(r'(<br/?>\s*){2,}', '<br/>', out)   # nhiều dòng trống liên tiếp -> một lần xuống dòng
+    out = re.sub(r'(&nbsp;|\xa0)\s*(?=</p>)', '', out)
     return out.strip()
 
 def rel(depth): return '../' * depth
