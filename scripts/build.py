@@ -292,11 +292,11 @@ SOC = {
 }
 def footer(r, cta=True):
     s = lambda k: f'<svg viewBox="0 0 24 24">{SOC[k]}</svg>'
-    cta_h = f'''<section class="sec-sm" style="padding-top:40px;padding-bottom:0"><div class="wrap">
+    cta_h = f'''<section class="sec-sm" style="padding-top:24px;padding-bottom:0"><div class="wrap">
 <div class="cta-band rv"><div><span class="eyebrow">Tư vấn giải pháp</span><h2>Cần giải pháp giám sát cho đội xe, kho lạnh hay dự án IoT?</h2><p>Đội ngũ kỹ thuật Magiwan tư vấn, khảo sát và đề xuất cấu hình phù hợp với quy định và ngân sách của doanh nghiệp.</p></div>
 <div class="act"><a class="tel" href="tel:{HOT_RAW}">{HOT}</a><a class="btn btn-p arrow" href="{r}lien-he/">Gửi yêu cầu tư vấn</a></div></div>
 </div></section>''' if cta else ''
-    return cta_h + f'''<footer class="ftr" style="margin-top:{48 if cta else 48}px"><div class="wrap">
+    return cta_h + f'''<footer class="ftr" style="margin-top:{24 if cta else 32}px"><div class="wrap">
 <div class="ftr-top">
  <div><img class="lg" src="{r}assets/img/logo-white.png" alt="Magiwan – Wireless World" width="228" height="44" loading="lazy">
   <p class="tagline">Phát triển cộng đồng bằng giải pháp không dây.</p>
