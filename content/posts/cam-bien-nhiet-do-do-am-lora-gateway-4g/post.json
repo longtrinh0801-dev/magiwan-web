@@ -1,0 +1,16 @@
+{
+ "id": 2995,
+ "slug": "cam-bien-nhiet-do-do-am-lora-gateway-4g",
+ "date": "2019-11-27T13:55:04",
+ "title": "Cảm biến nhiệt độ, độ ẩm LoRa và Gateway di động phủ sóng đến 5 km",
+ "excerpt": "Công nghệ LoRa cho tầm truyền đến 5 km ở khu vực thoáng: một gateway thu dữ liệu từ nhiều kho, nhà xưởng, nhà kính cách xa nhau, gửi về nền tảng Magiwan qua mạng di động.",
+ "categories": [
+  344
+ ],
+ "featured": "img/nd_hero_lora.jpg",
+ "lead": false,
+ "interactive": "tuong-tac.html",
+ "interactive_en": "tuong-tac-en.html",
+ "title_en": "LoRa temperature & humidity sensors with cellular gateway with up to 5 km coverage",
+ "excerpt_en": "LoRa reaches up to 5 km in open areas: one gateway collects data from stores, workshops and greenhouses far apart and uploads to the Magiwan platform over cellular."
+}

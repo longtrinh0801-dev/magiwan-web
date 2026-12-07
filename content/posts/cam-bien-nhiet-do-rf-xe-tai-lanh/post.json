@@ -1,0 +1,16 @@
+{
+ "id": 3047,
+ "slug": "cam-bien-nhiet-do-rf-xe-tai-lanh",
+ "date": "2019-11-27T14:49:48",
+ "title": "Cảm biến nhiệt độ RF và thiết bị định vị cho xe tải lạnh",
+ "excerpt": "Cảm biến không dây đặt trong thùng xe gửi nhiệt độ, độ ẩm về thiết bị định vị trong cabin; nền tảng Magiwan hiển thị nhiệt độ cùng vị trí xe và cảnh báo ngay khi vượt ngưỡng.",
+ "categories": [
+  344
+ ],
+ "featured": "img/nd_hero_rfveh.jpg",
+ "lead": false,
+ "interactive": "tuong-tac.html",
+ "interactive_en": "tuong-tac-en.html",
+ "title_en": "RF temperature sensors with GPS unit for refrigerated trucks",
+ "excerpt_en": "Wireless sensors inside the body send temperature and humidity to a GPS unit in the cab; the Magiwan platform shows temperature with vehicle position and alarms the moment a threshold is crossed."
+}

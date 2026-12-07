@@ -4,5 +4,10 @@
  "giam-sat-hanh-trinh-xe-khach": "camera-hanh-trinh-cho-xe-khach-nghi-dinh-10-2020-nd-cp",
  "giam-sat-xe-dau-keo": "camera-hanh-trinh-xe-container-dau-keo-nghi-dinh-10-2020-nd-cp",
  "thiet-bi-gsht-tich-hop-camera-mobile-dvr-df821-x1": "thiet-bi-giam-sat-hanh-trinh-camera-ai-nghi-dinh-319",
- "camera-hanh-trinh-nghi-dinh-102020nd-cp-a1hb41-full-hd-1080-4-kenh-hdd": "thiet-bi-giam-sat-hanh-trinh-camera-ai-nghi-dinh-319"
+ "camera-hanh-trinh-nghi-dinh-102020nd-cp-a1hb41-full-hd-1080-4-kenh-hdd": "thiet-bi-giam-sat-hanh-trinh-camera-ai-nghi-dinh-319",
+ "rf-wireless-monitoring-sensor-and-gateway_avl11": "cam-bien-nhiet-do-rf-xe-tai-lanh",
+ "rf-wireless-monitoring-sensor-and-gateway_rd06_wifi": "cam-bien-nhiet-do-do-am-rf-gateway-wifi",
+ "rf-wireless-monitoring-sensor-and-gateway_gprs-2": "cam-bien-nhiet-do-do-am-rf-gateway-4g",
+ "lora-monitoring-sensor-and-gateway_wifi": "cam-bien-nhiet-do-do-am-lora-gateway-wifi",
+ "cam-bien-giam-sat-lora-va-gateway_gprs": "cam-bien-nhiet-do-do-am-lora-gateway-4g"
 }

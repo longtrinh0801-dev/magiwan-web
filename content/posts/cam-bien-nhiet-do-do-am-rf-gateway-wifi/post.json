@@ -1,0 +1,16 @@
+{
+ "id": 3036,
+ "slug": "cam-bien-nhiet-do-do-am-rf-gateway-wifi",
+ "date": "2019-11-27T14:41:11",
+ "title": "Cảm biến nhiệt độ, độ ẩm RF và Gateway WiFi cho kho, phòng bảo quản",
+ "excerpt": "Cảm biến pin không dây gửi dữ liệu về gateway qua sóng RF 433 MHz; gateway đưa lên nền tảng Magiwan qua mạng WiFi, LAN có sẵn. Vượt ngưỡng là có cảnh báo.",
+ "categories": [
+  344
+ ],
+ "featured": "img/nd_hero_rf.jpg",
+ "lead": false,
+ "interactive": "tuong-tac.html",
+ "interactive_en": "tuong-tac-en.html",
+ "title_en": "RF temperature & humidity sensors with WiFi gateway for warehouses and storage rooms",
+ "excerpt_en": "Battery-powered wireless sensors report to a gateway over RF 433 MHz; the gateway uploads to the Magiwan platform over the existing WiFi or LAN. Any threshold breach triggers an alarm."
+}

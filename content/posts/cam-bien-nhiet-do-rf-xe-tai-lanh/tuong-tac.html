@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cảm biến nhiệt độ RF và thiết bị định vị – Magiwan</title>
+<meta name="description" content="Cảm biến không dây đặt trong thùng xe gửi nhiệt độ, độ ẩm về thiết bị định vị trong cabin; nền tảng Magiwan hiển thị nhiệt độ cùng vị trí xe và cảnh báo ngay khi vượt ngưỡng.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#B8480A}a:hover{color:#8f3707}
+h1,h2,h3{font-family:Montserrat,Arial,sans-serif}
+</style>
+<style>
+body{background:repeating-linear-gradient(115deg,rgba(235,127,47,.035) 0 1px,transparent 1px 90px),linear-gradient(165deg,#FFF1E5 0%,#FFF7F1 38%,#FFFCFA 75%,#fff 100%)!important}
+section[style*="background:#F4F5F6"]{background:transparent!important}
+table{border-collapse:separate!important;border-spacing:0;border:1px solid #D9DCDF;border-radius:14px;overflow:hidden;box-shadow:5px 6px 0 rgba(229,113,45,.2),10px 12px 18px -6px rgba(229,113,45,.36)}
+th{background:linear-gradient(180deg,#F9A866 0%,#F08A3A 45%,#E06A26 100%)!important;color:#fff!important;text-shadow:0 1px 1px rgba(120,45,0,.35);border:0!important}
+td{border:0!important;border-bottom:1px solid #ECEDEF!important}
+tr:nth-child(even) td{background:#FFFBF7!important}
+div[style*="border-radius:12px;padding:20px"],figure[style*="background:#F4F5F6"]{background:#fff!important;border:1px solid #F3DCC8!important;border-radius:22px!important;box-shadow:5px 6px 0 rgba(229,113,45,.14),10px 12px 22px -8px rgba(229,113,45,.3)}
+video,img[style*="border-radius:12px"]{box-shadow:6px 8px 0 rgba(229,113,45,.22),14px 18px 30px -10px rgba(150,60,10,.35)}
+</style></head>
+<body>
+<div style="font-family:'Open Sans',Arial,sans-serif;color:#383B3E;font-size:16px;line-height:1.6;width:100%">
+
+<header class="brand"></header>
+
+<section style="max-width:1120px;margin:0 auto;padding:40px 24px;display:flex;flex-wrap:wrap;gap:32px;align-items:center">
+<div style="flex:999 1 480px;min-width:0">
+<p style="margin:0 0 12px;font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#B8480A">Giám sát nhiệt độ chuỗi lạnh</p>
+<h1 style="margin:0 0 16px;font-size:40px;line-height:1.15;font-weight:800">Cảm biến nhiệt độ RF và thiết bị định vị<br><span style="font-weight:700;font-size:30px">cho xe tải lạnh</span></h1>
+<p style="margin:0 0 24px;font-size:18px">Cảm biến không dây đặt trong thùng xe gửi nhiệt độ, độ ẩm về thiết bị định vị trong cabin; nền tảng Magiwan hiển thị nhiệt độ cùng vị trí xe và cảnh báo ngay khi vượt ngưỡng.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px">
+<span style="padding:6px 14px;border-radius:999px;background:#FDEBDD;font-size:14px;font-weight:600">RF 433 MHz · 300 m</span>
+<span style="padding:6px 14px;border-radius:999px;background:#FDEBDD;font-size:14px;font-weight:600">GPS 10–15 m</span>
+<span style="padding:6px 14px;border-radius:999px;background:#FDEBDD;font-size:14px;font-weight:600">Pin cảm biến ~3 năm</span>
+<span style="padding:6px 14px;border-radius:999px;background:#FDEBDD;font-size:14px;font-weight:600">100 cảm biến / xe</span>
+<span style="padding:6px 14px;border-radius:999px;background:#FDEBDD;font-size:14px;font-weight:600">IP66</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="#lien-he" style="display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:6px;font-family:Montserrat,Arial,sans-serif;font-weight:700;text-decoration:none;background:#EB7F2F;color:#383B3E">Yêu cầu báo giá và khảo sát</a>
+<a href="tel:19006061" style="display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:6px;font-family:Montserrat,Arial,sans-serif;font-weight:700;text-decoration:none;border:1px solid #383B3E;color:#383B3E">Hotline 1900 6061</a>
+</div>
+</div>
+<figure style="flex:1 1 456px;margin:0;background:#F4F5F6;border-radius:12px;padding:24px;box-sizing:border-box">
+<img src="../../cam-bien-nhiet-do-rf-xe-tai-lanh/img/nd_hero_rfveh.jpg" alt="Cảm biến nhiệt độ RF và thiết bị định vị" style="width:100%;height:auto;display:block;mix-blend-mode:multiply">
+</figure>
+</section>
+
+<section style="background:#F4F5F6">
+<div style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<h2 style="margin:0 0 8px;font-size:30px;font-weight:700">Vì sao xe lạnh cần giám sát liên tục</h2>
+<p style="margin:0 0 20px;color:#6B7075">Một lần mất lạnh vài chục phút có thể làm hỏng cả chuyến hàng; biết sớm là giữ được hàng.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px">
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_temp.svg" alt="" width="44" height="44" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Nhiệt độ theo thời gian thực</h3></div>
+<p style="margin:0;font-size:15px">Không phải chờ hết chuyến mới tải dữ liệu; điều hành viên thấy nhiệt độ từng thùng ngay trên màn hình.</p>
+</div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_globe.svg" alt="" width="44" height="44" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Gắn với vị trí xe</h3></div>
+<p style="margin:0;font-size:15px">Biết sự cố xảy ra ở đâu, lúc nào: dừng đỗ lâu, mở cửa giữa đường hay máy lạnh tắt.</p>
+</div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_bell.svg" alt="" width="44" height="44" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Cảnh báo trước khi hàng hỏng</h3></div>
+<p style="margin:0;font-size:15px">Vượt ngưỡng là gửi SMS, email, thông báo ứng dụng để tài xế xử lý kịp.</p>
+</div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_check.svg" alt="" width="44" height="44" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Hồ sơ cho chủ hàng</h3></div>
+<p style="margin:0;font-size:15px">Biểu đồ nhiệt độ cả chuyến làm bằng chứng khi giao nhận, khi có khiếu nại.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<h2 style="margin:0 0 8px;font-size:30px;font-weight:700">Hệ thống hoạt động thế nào</h2>
+<p style="margin:0 0 20px;color:#6B7075">Cảm biến trong thùng → thiết bị định vị trong cabin → nền tảng Magiwan → web, ứng dụng, SMS.</p>
+<figure style="margin:0"><img src="../../cam-bien-nhiet-do-rf-xe-tai-lanh/img/nd_sys_rfveh.svg" alt="Cảm biến trong thùng → thiết bị định vị trong cabin → nền tảng Magiwan → web, ứng dụng, SMS." style="width:100%;height:auto;display:block;border:1px solid #D9DCDF;border-radius:12px"></figure>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px 32px;margin-top:24px;font-size:15px">
+<div style="display:flex;gap:12px;align-items:flex-start"><img src="../../side-view-camera-a1wz4-series/img/ic_wave.svg" alt="" width="30" height="30" style="flex:none"><div><b>RF 433 MHz:</b> sóng xuyên vách thùng cách nhiệt tốt hơn Bluetooth, tầm 300 m, không cần đi dây từ thùng lên cabin.</div></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><img src="../../side-view-camera-a1wz4-series/img/ic_globe.svg" alt="" width="30" height="30" style="flex:none"><div><b>Định vị GPS:</b> mỗi bản ghi nhiệt độ kèm toạ độ, tốc độ, thời gian.</div></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><img src="../../side-view-camera-a1wz4-series/img/ic_power.svg" alt="" width="30" height="30" style="flex:none"><div><b>Pin trong 4.500 mAh:</b> tiếp tục ghi khoảng 1 ngày khi tắt máy hoặc mất nguồn xe.</div></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><img src="../../side-view-camera-a1wz4-series/img/ic_chip.svg" alt="" width="30" height="30" style="flex:none"><div><b>100 cảm biến / thiết bị:</b> xe nhiều ngăn, nhiều nhiệt độ vẫn dùng một thiết bị.</div></div>
+</div>
+</section>
+
+<section style="background:#F4F5F6">
+<div style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<h2 style="margin:0 0 8px;font-size:30px;font-weight:700">Vị trí lắp đặt trên xe</h2>
+<p style="margin:0 0 20px;color:#6B7075">Khuyến nghị tối thiểu 2 cảm biến cho thùng dưới 6 m: một ở đầu thùng, một sát cửa sau; thùng dài hoặc nhiều ngăn bổ sung cảm biến giữa.</p>
+<figure style="margin:0">
+<img src="../../cam-bien-nhiet-do-rf-xe-tai-lanh/img/nd_truck.svg" alt="Vị trí lắp đặt trên xe" style="width:100%;height:auto;display:block;border-radius:12px;background:#fff">
+<figcaption style="font-size:14px;color:#6B7075;margin-top:8px">Minh hoạ: Magiwan.</figcaption>
+</figure>
+<div style="display:flex;flex-wrap:wrap;gap:32px;align-items:center;margin-top:24px">
+<figure style="flex:1.3 1 420px;margin:0;min-width:0">
+<img src="../../giai-phap-quan-ly-nhien-lieu-xe-tai/img/09_nhiet_do.svg" alt="Biểu đồ nhiệt độ thùng 24 giờ, ngưỡng cảnh báo trên nền tảng Magiwan." style="width:100%;height:auto;display:block;border-radius:12px;background:#fff">
+<figcaption style="font-size:14px;color:#6B7075;margin-top:8px">Biểu đồ nhiệt độ thùng 24 giờ, ngưỡng cảnh báo trên nền tảng Magiwan.</figcaption>
+</figure>
+<div style="flex:1 1 300px;min-width:0">
+<h3 style="margin:0 0 12px;font-size:18px">Vị trí khuyến nghị</h3>
+<div style="display:flex;flex-direction:column;gap:14px;font-size:15px">
+<div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#383B3E;color:#fff;font:700 13px/26px Montserrat,Arial,sans-serif;text-align:center">1</span><div><b>Đầu thùng, gần dàn lạnh:</b> điểm lạnh nhất, phát hiện máy lạnh làm việc bất thường.</div></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#383B3E;color:#fff;font:700 13px/26px Montserrat,Arial,sans-serif;text-align:center">2</span><div><b>Đầu dò giữa lô hàng:</b> bản đầu dò dây cắm vào thùng hàng, đo nhiệt độ thực của sản phẩm.</div></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#383B3E;color:#fff;font:700 13px/26px Montserrat,Arial,sans-serif;text-align:center">3</span><div><b>Sát cửa sau:</b> điểm ấm nhất, nhạy với việc mở cửa giao hàng.</div></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#EB7F2F;color:#fff;font:700 13px/26px Montserrat,Arial,sans-serif;text-align:center">4</span><div><b>Thiết bị định vị trong cabin:</b> lấy nguồn xe 9–36 V, anten hướng lên trời.</div></div>
+<div style="color:#6B7075">Cảm biến bắt vít hoặc dán vào vách, tránh luồng gió thổi trực tiếp từ dàn lạnh.</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<h2 style="margin:0 0 8px;font-size:30px;font-weight:700">Thông số kỹ thuật</h2>
+<p style="margin:0 0 20px;color:#6B7075">Thông số theo tài liệu gốc của sản phẩm.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:24px;align-items:start">
+<div style="min-width:0"><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px;background:#fff">
+<thead><tr><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left;width:44%">Cảm biến nhiệt độ, độ ẩm</th><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left">Thông số</th></tr></thead>
+<tbody>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_box.svg" alt="" width="30" height="30" style="flex:none"><b>Kích thước, khối lượng</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">63 × 38 × 31 mm · 80 g</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_temp.svg" alt="" width="30" height="30" style="flex:none"><b>Môi trường hoạt động</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">−30 °C đến +60 °C · 0–85% RH</td></tr>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_check.svg" alt="" width="30" height="30" style="flex:none"><b>Độ chính xác</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">±0,3 °C, ±3% RH (bản nhiệt độ, độ ẩm tích hợp) · ±0,5 °C (bản đầu dò dây)</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_wave.svg" alt="" width="30" height="30" style="flex:none"><b>Vô tuyến</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">RF 433 MHz GFSK · công suất phát 20 dBm</td></tr>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_signal.svg" alt="" width="30" height="30" style="flex:none"><b>Tầm truyền</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">300 m (không vật cản)</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_timer.svg" alt="" width="30" height="30" style="flex:none"><b>Chu kỳ gửi dữ liệu</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">1 giây – 60 phút, cài đặt được</td></tr>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_power.svg" alt="" width="30" height="30" style="flex:none"><b>Pin</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">3,6 V · 1.200 mAh, không sạc · khoảng 3 năm ở chu kỳ 60 giây</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_bolt.svg" alt="" width="30" height="30" style="flex:none"><b>Dòng chờ</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">< 1 µA</td></tr>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_bell.svg" alt="" width="30" height="30" style="flex:none"><b>Cảnh báo</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Vượt ngưỡng nhiệt độ, pin yếu</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_drop.svg" alt="" width="30" height="30" style="flex:none"><b>Cấp bảo vệ</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">IP66</td></tr>
+</tbody></table></div></div>
+<div style="min-width:0"><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px;background:#fff">
+<thead><tr><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left;width:44%">Thiết bị định vị, thu sóng RF</th><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left">Thông số</th></tr></thead>
+<tbody>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_box.svg" alt="" width="30" height="30" style="flex:none"><b>Kích thước, khối lượng</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">122 × 81 × 30,8 mm · 250 g</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_plug.svg" alt="" width="30" height="30" style="flex:none"><b>Nguồn</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Nguồn xe DC 9–36 V · sạc qua USB 5 V</td></tr>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_power.svg" alt="" width="30" height="30" style="flex:none"><b>Pin trong</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">4.500 mAh, sạc lại · hoạt động khoảng 1 ngày khi mất nguồn xe</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_globe.svg" alt="" width="30" height="30" style="flex:none"><b>Định vị</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">GPS · sai số 10–15 m</td></tr>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_signal.svg" alt="" width="30" height="30" style="flex:none"><b>Kết nối về nền tảng</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">4G</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_wave.svg" alt="" width="30" height="30" style="flex:none"><b>Thu sóng cảm biến</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">RF 433 MHz GFSK · 300 m</td></tr>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_chip.svg" alt="" width="30" height="30" style="flex:none"><b>Số cảm biến</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Tối đa 100 cảm biến cùng lúc</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_timer.svg" alt="" width="30" height="30" style="flex:none"><b>Chu kỳ gửi về nền tảng</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">10 – 999 giây</td></tr>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_eye.svg" alt="" width="30" height="30" style="flex:none"><b>Đèn báo</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">3 đèn LED: mạng, GPS, sạc</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_monitor.svg" alt="" width="30" height="30" style="flex:none"><b>Cấu hình</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Qua cổng USB, tin nhắn SMS</td></tr>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_temp.svg" alt="" width="30" height="30" style="flex:none"><b>Môi trường hoạt động</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">−20 °C đến +60 °C · ≤ 95% RH</td></tr>
+</tbody></table></div></div>
+</div>
+</section>
+
+<section style="background:#F4F5F6">
+<div style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<h2 style="margin:0 0 8px;font-size:30px;font-weight:700">Ứng dụng</h2>
+<p style="margin:0 0 20px;color:#6B7075">Phù hợp các đội xe vận chuyển hàng cần giữ nhiệt độ.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px">
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_temp.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Xe tải lạnh giao thực phẩm</h3></div>
+<p style="margin:0;font-size:15px">Thịt, sữa, kem, hàng đông lạnh cho siêu thị, chuỗi cửa hàng.</p>
+</div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_shield.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Xe chở thuốc, vắc xin</h3></div>
+<p style="margin:0;font-size:15px">Giám sát dải 2–8 °C, có dữ liệu chứng minh khi bàn giao.</p>
+</div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_drop.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Xe chở thuỷ sản, nông sản</h3></div>
+<p style="margin:0;font-size:15px">Theo dõi cả nhiệt độ và độ ẩm để giữ độ tươi.</p>
+</div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_box.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Container lạnh, rơ moóc</h3></div>
+<p style="margin:0;font-size:15px">Nhiều cảm biến cho thùng dài, nhiều ngăn.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<h2 style="margin:0 0 8px;font-size:30px;font-weight:700">So với các giải pháp khác trên thị trường</h2>
+<p style="margin:0 0 20px;color:#6B7075">So với bộ ghi dữ liệu đọc sau chuyến và giải pháp cảm biến Bluetooth (BLE) phổ biến trên thị trường quốc tế.</p>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px;background:#fff;min-width:760px">
+<thead><tr><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left;width:22%">Tiêu chí</th><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left">Cảm biến RF + thiết bị định vị Magiwan</th><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left">Bộ ghi USB đặt trong thùng</th><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left">Cảm biến Bluetooth + thiết bị GPS</th></tr></thead>
+<tbody>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_bell.svg" alt="" width="30" height="30" style="flex:none"><b>Cảnh báo tức thời</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Có, qua SMS, email, ứng dụng</td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Không</td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Có</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_globe.svg" alt="" width="30" height="30" style="flex:none"><b>Nhiệt độ kèm vị trí xe</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Có, GPS 10–15 m</td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Không</td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Có</td></tr>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_signal.svg" alt="" width="30" height="30" style="flex:none"><b>Tầm cảm biến đến thiết bị</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">300 m</td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Không áp dụng</td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Khoảng 50 m</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_power.svg" alt="" width="30" height="30" style="flex:none"><b>Pin cảm biến</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Khoảng 3 năm (chu kỳ 60 giây)</td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Tuỳ dòng</td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Trên 1 năm</td></tr>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_plug.svg" alt="" width="30" height="30" style="flex:none"><b>Khi tắt máy, mất nguồn xe</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Pin trong, khoảng 1 ngày</td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Chạy pin riêng</td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Tuỳ thiết bị</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_monitor.svg" alt="" width="30" height="30" style="flex:none"><b>Báo cáo cho chủ hàng</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Biểu đồ cả chuyến trên nền tảng</td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Tải thủ công sau chuyến</td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Qua nền tảng của hãng</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="lien-he" style="max-width:1120px;margin:0 auto;padding:0 24px 40px">
+<div style="background:#FDEBDD;border-radius:12px;padding:28px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 420px;min-width:0">
+<h2 style="margin:0 0 8px;font-size:28px;font-weight:700">Cần tư vấn số lượng cảm biến cho kho, đội xe của bạn?</h2>
+<p style="margin:0">Kỹ thuật viên Magiwan khảo sát mặt bằng, thùng xe, đề xuất vị trí đặt cảm biến, gateway và ngưỡng cảnh báo phù hợp.</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="#" style="display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:6px;font-family:Montserrat,Arial,sans-serif;font-weight:700;text-decoration:none;background:#EB7F2F;color:#383B3E">Yêu cầu báo giá và khảo sát</a>
+<a href="tel:19006061" style="display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:6px;font-family:Montserrat,Arial,sans-serif;font-weight:700;text-decoration:none;background:#383B3E;color:#fff">1900 6061</a>
+</div>
+</div>
+<p style="margin:24px 0 0;font-size:13px;color:#6B7075">Sản phẩm của Magiwan – Công ty TNHH A.D.A. Hình sản phẩm và thông số lấy từ tài liệu gốc trên magiwan.com; hình minh hoạ do Magiwan thực hiện.</p>
+</section>
+
+</div>
+</body>
+</html>
