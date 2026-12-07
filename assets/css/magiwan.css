@@ -209,7 +209,7 @@ h1,h2,h3,h4,h5{font-family:var(--f-head);line-height:1.2;margin:0 0 .5em;color:i
 .chips a:hover,.chips a.on{border-color:var(--orange);background:rgba(235,127,47,.12);text-decoration:none}
 
 /* ---------- Article ---------- */
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:56px;padding-top:56px;padding-bottom:88px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:56px;padding-top:56px;padding-bottom:48px}
 .layout.full{grid-template-columns:minmax(0,1fr);max-width:1000px}
 .prose{font-size:17px;line-height:1.75;color:#2B2E31;overflow-wrap:anywhere}
 .prose h2{font-size:26px;margin:1.6em 0 .6em}
@@ -303,7 +303,7 @@ h1,h2,h3,h4,h5{font-family:var(--f-head);line-height:1.2;margin:0 0 .5em;color:i
 .ftr{background:#0B0C0D;color:var(--txt-d2);font-size:14px;position:relative;overflow:hidden}
 .ftr::before{content:"";position:absolute;left:50%;top:-260px;width:1100px;height:420px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(229,113,45,.22),transparent);pointer-events:none}
 .ftr .wrap{position:relative}
-.ftr-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding:72px 0 48px}
+.ftr-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding:48px 0 28px}
 .ftr img.lg{height:44px;width:auto;margin-bottom:18px}
 .ftr h5{font:700 12px/1 var(--f-head);letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:18px}
 .ftr ul{list-style:none;margin:0;padding:0}
