@@ -447,10 +447,12 @@ for i, p in enumerate(posts):
 
 # ---------------- Trang riêng trong repo (content/pages/<slug>/) ----------------
 PDIR = os.path.join(ROOT, 'content', 'pages')
+PAGE_SLUGS = set()  # trang soạn trong repo thay cho trang chuyên mục cùng đường dẫn (vd. hub Phụ kiện camera)
 for _slug in sorted(os.listdir(PDIR)) if os.path.isdir(PDIR) else []:
     _d = os.path.join(PDIR, _slug); _meta = os.path.join(_d, 'page.json')
     if not os.path.isfile(_meta): continue
     _m = json.load(open(_meta))
+    PAGE_SLUGS.add(_m['slug'].strip('/') + '/')
     if os.path.isdir(os.path.join(_d, 'img')):
         shutil.copytree(os.path.join(_d, 'img'), os.path.join(OUT, _m['slug'], 'img'), dirs_exist_ok=True)
     _b = open(os.path.join(_d, 'body.html')).read()
@@ -508,7 +510,7 @@ for cid, c in cats.items():
         sub = '<div class="subcats">' + ''.join(f'<a class="lk" href="{{{{R}}}}{cat_url(k["id"])}">{esc(cn(k["id"]))}<small>{sum(1 for q in posts if set(q["categories"]) & descendants(k["id"]))} bài viết</small></a>' for k in kids) + '</div>'
     ch = cat_chain(cid)
     cr = [(cn(x['id']), cat_url(x['id'])) for x in ch[:-1]] + [(cn(cid), None)]
-    if cid in HIDDEN_CATS: continue
+    if cid in HIDDEN_CATS or cat_url(cid) in PAGE_SLUGS: continue
     listing(cat_url(cid), cn(cid), pl, top_section(cid), cr, INTRO.get(cid, ''), chips_for(cid), sub)
 
 # Tin tức hub (tất cả tin + chuyên mục khác)

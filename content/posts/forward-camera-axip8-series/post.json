@@ -1,0 +1,16 @@
+{
+ "id": 3347,
+ "slug": "forward-camera-axip8-series",
+ "date": "2020-05-15T13:14:08",
+ "title": "Camera kính lái nhìn phía trước",
+ "excerpt": "Camera AHD nhỏ gọn gắn kính lái, góc nhìn 90°, độ nhạy 0,1 lux, công suất chỉ 1 W. Kênh camera phía trước cho bộ đầu ghi MDVR trên xe tải, xe khách.",
+ "categories": [
+  345
+ ],
+ "featured": "img/c9.jpg",
+ "lead": false,
+ "interactive": "tuong-tac.html",
+ "interactive_en": "tuong-tac-en.html",
+ "title_en": "Windscreen forward camera",
+ "excerpt_en": "A compact windscreen AHD camera with a 90° view, 0.1 lux sensitivity and only 1 W draw. The forward channel for an MDVR kit on trucks and buses."
+}

@@ -1,0 +1,204 @@
+<style>.nd319{--orange:#EB7F2F;--orange-l:#F69132;--orange-d:#E5712D;--ot:#B8480A;--tint:#FDEBDD;--warm:#FFF7F1;--ch:#383B3E;--ink:#1F2124;
+--g600:#6B7075;--g200:#D9DCDF;--g100:#ECEDEF;--blue:#1E7FA6;--good:#1E8449;--grad:linear-gradient(135deg,#F69132,#E5712D);
+--fh:'Montserrat',Arial,sans-serif;--fb:'Open Sans',Arial,sans-serif;--r:14px;--rl:22px}
+.nd319 *{box-sizing:border-box}
+.nd319{scroll-behavior:smooth}
+.nd319{margin:0;font:400 17px/1.7 var(--fb);color:var(--ink);background:#FBF1E8;-webkit-font-smoothing:antialiased}
+.nd319 .page{max-width:1280px;margin:0 auto;background:repeating-linear-gradient(115deg,rgba(235,127,47,.035) 0 1px,transparent 1px 90px),linear-gradient(165deg,#FFF1E5 0%,#FFF7F1 38%,#FFFCFA 75%,#fff 100%);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.nd319 img{max-width:100%;height:auto;display:block}
+.nd319 a{color:var(--ot);text-underline-offset:3px}
+.nd319 :focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+.nd319 h1,.nd319 h2,.nd319 h3{font-family:var(--fh);color:var(--ink);margin:0}
+.nd319 .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.nd319 header.brand{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:10px 28px;background:#fff;border-bottom:1px solid var(--g200);box-shadow:0 2px 10px rgba(31,33,36,.05)}
+.nd319 header.brand:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad)}
+.nd319 header.brand img{height:34px;width:auto}
+.nd319 header.brand nav{flex:1;font:600 14px var(--fh);color:var(--g600)}
+.nd319 .btn{display:inline-flex;align-items:center;gap:8px;font:700 15px/1 var(--fh);color:#fff;text-decoration:none;background:var(--grad);padding:11px 18px;border-radius:99px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),3px 4px 0 rgba(184,72,10,.35),7px 9px 14px -3px rgba(229,113,45,.45)}
+.nd319 .btn svg{width:16px;height:16px}
+.nd319 .btn.ghost{background:#fff;color:var(--ot);border:1.5px solid var(--orange);box-shadow:3px 4px 0 rgba(229,113,45,.25)}
+.nd319 .ico{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:12px;color:#fff;position:relative}
+.nd319 .ico:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.15);pointer-events:none}
+.nd319 .ico svg{display:block}
+.nd319 .chip{display:inline-block;font:600 13px var(--fh);color:var(--ot);background:var(--tint);border:1px solid #F6C9A6;padding:5px 12px;border-radius:99px}
+.nd319 .hero{padding:40px 0 8px}
+.nd319 .hero .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:center}
+.nd319 .hero h1{font-size:clamp(30px,3.6vw,44px);line-height:1.15;letter-spacing:-.015em;font-weight:800;margin:16px 0 0}
+.nd319 .hero h1 em{font-style:normal;color:var(--ot)}
+.nd319 .hero .lede{font-size:18px;color:var(--ch);margin:18px 0 0;max-width:50ch}
+.nd319 .hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.nd319 .photo{position:relative;border-radius:var(--rl);overflow:hidden;background:#eee;box-shadow:6px 8px 0 rgba(229,113,45,.22),14px 18px 30px -10px rgba(150,60,10,.35)}
+.nd319 .photo img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.nd319 .credit{font-size:12px;color:var(--g600);margin:10px 2px 0;line-height:1.5}
+.nd319 .credit a{color:var(--g600)}
+.nd319 .hot{position:absolute;transform:translate(-9px,-50%);display:flex;align-items:center;gap:8px;font:700 13px/1.2 var(--fh);color:var(--ink);white-space:nowrap}
+.nd319 .hot i{width:18px;height:18px;border-radius:50%;background:var(--orange);border:3px solid #fff;box-shadow:0 0 0 0 rgba(235,127,47,.7);animation:ping 2.2s infinite;flex:none}
+.nd319 .hot span{background:#fff;padding:5px 10px;border-radius:8px;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.nd319 .hot.l{flex-direction:row-reverse;transform:translate(calc(-100% + 9px),-50%)}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(235,127,47,.7)}70%{box-shadow:0 0 0 14px rgba(235,127,47,0)}100%{box-shadow:0 0 0 0 rgba(235,127,47,0)}}
+.nd319 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:38px 0 0}
+.nd319 .kt{--h:#EB7F2F;--t:#FFF4EA;background:linear-gradient(180deg,#fff 0%,var(--t) 60%,color-mix(in srgb,var(--t) 80%,var(--h) 20%) 100%);border:1px solid color-mix(in srgb,var(--h) 30%,#fff);border-top:4px solid var(--h);border-radius:14px;padding:12px 16px 14px;box-shadow:inset 0 1px 0 #fff,5px 6px 0 color-mix(in srgb,var(--h) 30%,transparent),10px 12px 18px -4px color-mix(in srgb,var(--h) 45%,transparent);transform:translate(-2px,-2px)}
+.nd319 .kt.c2{--h:#22A06B;--t:#EAF8F1}
+.nd319 .kt.c3{--h:#1E7FA6;--t:#E9F5FB}
+.nd319 .kt.c4{--h:#7E4FCF;--t:#F3EEFC}
+.nd319 .kt.c5{--h:#D9404A;--t:#FDEEEF}
+.nd319 .kt .kh{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--g600);line-height:1.35}
+.nd319 .kt .v{font:800 26px/1.1 var(--fh);margin-top:8px;color:var(--ink);font-variant-numeric:tabular-nums}
+.nd319 .kt .d{font-size:13px;color:var(--g600);margin-top:4px}
+.nd319 section{padding:56px 0 8px}
+.nd319 h2{display:flex;align-items:center;gap:14px;font-size:clamp(24px,2.6vw,32px);line-height:1.2;font-weight:800}
+.nd319 .sub{color:var(--g600);font-size:17px;margin:12px 0 0 58px;max-width:68ch}
+.nd319 .card{background:#fff;border:1px solid #F3DCC8;border-radius:var(--rl);padding:24px 26px;box-shadow:5px 6px 0 rgba(229,113,45,.14),10px 12px 22px -8px rgba(229,113,45,.3)}
+.nd319 .band{margin-top:26px}
+.nd319 .tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:28px;position:relative}
+.nd319 .tl:before{content:"";position:absolute;left:4%;right:4%;top:22px;height:4px;border-radius:2px;background:linear-gradient(90deg,#F69132,#F9C9A0)}
+.nd319 .tl li{list-style:none;position:relative;padding-top:52px}
+.nd319 .tl li:before{content:"";position:absolute;left:50%;top:12px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#fff;border:4px solid #F9C9A0}
+.nd319 .tl li.on:before{border-color:var(--ch)}
+.nd319 .tl li.key:before{background:var(--orange);border-color:#fff;box-shadow:0 0 0 4px var(--orange),0 0 0 9px rgba(235,127,47,.25)}
+.nd319 .tl .c{background:#fff;border:1px solid var(--g100);border-radius:14px;padding:14px 14px 16px;height:100%;text-align:center}
+.nd319 .tl .key .c{background:var(--tint);border-color:#F6C9A6;box-shadow:4px 5px 0 rgba(229,113,45,.25)}
+.nd319 .tl time{display:block;font:800 18px var(--fh);color:var(--ink)}
+.nd319 .tl .key time{color:var(--ot)}
+.nd319 .tl small{display:block;font:700 12px var(--fh);color:var(--g600);margin:4px 0 6px}
+.nd319 .tl .key small{color:var(--ot)}
+.nd319 .tl p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ch)}
+.nd319 .tl li.off p,.nd319 .tl li.off time{color:#9AA0A6}
+.nd319 .note{display:flex;gap:14px;align-items:flex-start;margin-top:22px;padding:16px 18px;border-radius:14px;background:var(--warm);border:1px solid #F6D7BF;border-left:5px solid var(--orange);font-size:16px}
+.nd319 table{border-collapse:separate;border-spacing:0;width:100%;font-size:15.5px;border:1px solid var(--g200);border-radius:var(--r);overflow:hidden;box-shadow:5px 6px 0 rgba(229,113,45,.2),10px 12px 18px -6px rgba(229,113,45,.36);background:#fff;margin-top:24px}
+.nd319 th{background:linear-gradient(180deg,#F9A866 0%,#F08A3A 45%,#E06A26 100%);color:#fff;padding:12px 14px;text-align:left;font:700 14px var(--fh);text-shadow:0 1px 1px rgba(120,45,0,.35)}
+.nd319 td{padding:12px 14px;border-bottom:1px solid #ECEDEF;vertical-align:top}
+.nd319 tr:last-child td{border-bottom:0}
+.nd319 tr:nth-child(even) td{background:#FFFBF7}
+.nd319 td b{font-family:var(--fh)}
+.nd319 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:26px}
+.nd319 .dev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.nd319 .dev>div{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--g100);border-radius:14px;padding:14px 16px}
+.nd319 .dev b{display:block;font:700 16px/1.3 var(--fh);margin-bottom:3px}
+.nd319 .dev p{margin:0;font-size:15px;line-height:1.55;color:var(--ch)}
+.nd319 .aiwrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px;margin-top:26px;align-items:start}
+.nd319 .zone{position:absolute;border:3px solid #22A06B;border-radius:10px;background:rgba(34,160,107,.12);animation:zone 9s infinite}
+.nd319 .zone b{position:absolute;left:-3px;top:-30px;font:700 12.5px var(--fh);color:#fff;background:#22A06B;padding:5px 9px;border-radius:6px;white-space:nowrap;animation:zoneb 9s infinite}
+.nd319 .z2{animation-delay:-3s}
+.nd319 .z2 b{animation-delay:-3s}
+@keyframes zone{0%,55%{border-color:#22A06B;background:rgba(34,160,107,.12)}62%,92%{border-color:#EB7F2F;background:rgba(235,127,47,.18)}100%{border-color:#22A06B}}
+@keyframes zoneb{0%,55%{background:#22A06B}62%,92%{background:#EB7F2F}100%{background:#22A06B}}
+.nd319 .osd{position:absolute;left:0;right:0;top:0;padding:8px 14px;font:600 12.5px var(--fh);color:#fff;background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,0))}
+.nd319 .status{display:grid;gap:10px}
+.nd319 .st{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--g100);border-radius:12px;padding:12px 14px;font-size:15px}
+.nd319 .st b{display:block;font:700 15px var(--fh)}
+.nd319 .st small{color:var(--g600);font-size:13.5px}
+.nd319 .st .ok{margin-left:auto;font:700 12px var(--fh);color:#13704A;background:#D5F5E3;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.nd319 .say{display:flex;gap:12px;align-items:flex-start;background:var(--grad);color:#1F2124;border-radius:14px;padding:14px 16px;box-shadow:4px 5px 0 rgba(184,72,10,.3)}
+.nd319 .say q{font:700 16.5px/1.35 var(--fh);quotes:"“" "”"}
+.nd319 .say small{display:block;font-size:13px;margin-top:4px}
+.nd319 .fig img{width:100%;border-radius:var(--rl);border:1px solid #F3DCC8}
+.nd319 .fig figcaption{font-size:14px;color:var(--g600);margin-top:10px}
+.nd319 figure{margin:0}
+.nd319 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:26px;padding:0;counter-reset:s}
+.nd319 .steps li{list-style:none;counter-increment:s;background:#fff;border:1px solid #F3DCC8;border-radius:16px;padding:16px 18px;font-size:15.5px;line-height:1.55;box-shadow:4px 5px 0 rgba(34,160,107,.18)}
+.nd319 .steps li:before{content:counter(s);display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#34C185,#1F9A66);color:#fff;font:800 14px var(--fh);margin-bottom:10px;box-shadow:2px 3px 0 #1F9A6655}
+.nd319 .drv{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:26px}
+.nd319 .drv>div{display:flex;gap:14px;background:#fff;border:1px solid var(--g100);border-radius:16px;padding:16px 18px}
+.nd319 .drv b{display:block;font:700 16px/1.35 var(--fh);margin-bottom:4px}
+.nd319 .drv p{margin:0;font-size:15px;line-height:1.55;color:var(--ch)}
+.nd319 .faq{margin-top:22px;max-width:880px}
+.nd319 .faq details{background:#fff;border:1px solid var(--g100);border-radius:14px;margin-bottom:10px;padding:2px 18px}
+.nd319 .faq summary{cursor:pointer;list-style:none;font:700 16.5px/1.4 var(--fh);padding:14px 30px 14px 0;position:relative}
+.nd319 .faq summary::-webkit-details-marker{display:none}
+.nd319 .faq summary:after{content:"+";position:absolute;right:0;top:10px;font:700 22px var(--fh);color:var(--orange)}
+.nd319 .faq details[open] summary:after{content:"–"}
+.nd319 .faq p{margin:0 0 16px;font-size:16px}
+.nd319 .sib{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.nd319 .sib a{font:600 14.5px var(--fb);color:var(--ink);text-decoration:none;background:#fff;border:1.5px solid #F3DCC8;padding:10px 14px;border-radius:99px}
+.nd319 .sib a:hover{border-color:var(--orange)}
+.nd319 footer.brand{margin-top:56px;background:linear-gradient(135deg,#F69132 0%,#EB7F2F 45%,#D9651F 100%);color:#fff;padding:36px 0}
+.nd319 footer.brand .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+.nd319 footer.brand h2{color:#fff;font-size:26px}
+.nd319 footer.brand p{margin:8px 0 0;max-width:56ch;color:rgba(255,255,255,.92)}
+.nd319 footer.brand .btn{background:#fff;color:var(--ot);box-shadow:3px 4px 0 rgba(120,45,0,.3)}
+.nd319 .src{font-size:13px;color:var(--g600);padding:22px 0 30px;line-height:1.6}
+.nd319 .src p{margin:0 0 6px;max-width:100ch}
+@media (max-width:980px){.nd319 .hero .grid,.nd319 .aiwrap,.nd319 .two{grid-template-columns:1fr}
+.nd319 .tiles{grid-template-columns:repeat(2,1fr)}
+.nd319 .tl{grid-template-columns:1fr;gap:10px}
+.nd319 .tl:before{display:none}
+.nd319 .tl li{padding:0 0 0 0}
+.nd319 .tl li:before{display:none}
+.nd319 .tl .c{text-align:left}
+.nd319 .sub{margin-left:0}}
+@media (max-width:620px){.nd319{font-size:16px}
+.nd319 .wrap{padding:0 18px}
+.nd319 header.brand{padding:10px 16px}
+.nd319 header.brand nav{display:none}
+.nd319 .dev{grid-template-columns:1fr}
+.nd319 .tiles{grid-template-columns:1fr 1fr;gap:12px}
+.nd319 .kt .v{font-size:21px}
+.nd319 h2{font-size:22px;gap:10px}
+.nd319 h2 .ico{width:36px!important;height:36px!important}
+.nd319 .hot span{font-size:11px;padding:3px 7px}
+.nd319 table{font-size:14px;display:block;overflow-x:auto}}
+@media (prefers-reduced-motion:reduce){.nd319 *{animation:none!important;scroll-behavior:auto!important}}
+.nd319 .grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:30px}
+.nd319 .vc{background:#fff;border:1px solid #F3DCC8;border-radius:var(--rl);overflow:hidden;box-shadow:5px 6px 0 rgba(229,113,45,.18),10px 12px 22px -8px rgba(229,113,45,.32);transition:transform .15s,box-shadow .15s}
+.nd319 .vc:hover{transform:translate(-2px,-2px);box-shadow:7px 9px 0 rgba(229,113,45,.22),14px 16px 26px -8px rgba(229,113,45,.38)}
+.nd319 .vc .ph{position:relative;display:block}
+.nd319 .vc .ph img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.nd319 .vc .noimg{display:none}
+.nd319 .vc .nf .noimg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;aspect-ratio:3/2;background:linear-gradient(160deg,#FFF1E5,#FDEBDD);color:var(--g600);font-size:13px}
+.nd319 .vc .dl{position:absolute;left:12px;bottom:12px;background:#fff;border-radius:10px;padding:6px 10px;font:600 12px var(--fh);color:var(--g600);box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.nd319 .vc .in{position:absolute;right:10px;top:10px;width:46%;background:#fff;border-radius:12px;padding:4px 4px 0;box-shadow:3px 4px 0 rgba(229,113,45,.35),0 6px 14px rgba(0,0,0,.18)}
+.nd319 .vc .ph .in img{aspect-ratio:3/2;border-radius:9px}
+.nd319 .vc .in span,.nd319 .vc .tg{display:block;font:700 11.5px var(--fh);color:var(--ch);padding:3px 6px 5px}
+.nd319 .vc .tg{position:absolute;left:10px;top:10px;background:#fff;border-radius:8px;padding:4px 8px;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.nd319 .vc .dl b{display:block;font:800 17px var(--fh);color:var(--ot)}
+.nd319 .vc .bd{padding:16px 18px 14px}
+.nd319 .vc .tt{display:flex;gap:12px;align-items:flex-start}
+.nd319 .vc h3{font-size:18px;line-height:1.3}
+.nd319 .vc h3 a{color:var(--ink);text-decoration:none}
+.nd319 .vc h3 a:hover{color:var(--ot)}
+.nd319 .vc .tt p{margin:4px 0 0;font-size:14.5px;color:var(--g600);line-height:1.45}
+.nd319 .vc .cr{font-size:11.5px;color:#9AA0A6;margin:12px 0 0;line-height:1.4}
+.nd319 .vc .cr a{color:#9AA0A6}
+.nd319 .intro{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:30px;align-items:end;padding-top:40px}
+.nd319 .intro h1{font-size:clamp(30px,3.4vw,42px);line-height:1.15;font-weight:800;margin-top:14px}
+.nd319 .intro p{font-size:17.5px;color:var(--ch);margin:14px 0 0;max-width:60ch}
+@media (max-width:980px){.nd319 .grid6{grid-template-columns:1fr 1fr}
+.nd319 .intro{grid-template-columns:1fr}}
+@media (max-width:620px){.nd319 .grid6{grid-template-columns:1fr}}
+.nd319{background:transparent;padding:8px 0 80px}.nd319 .intro{padding-top:48px}.nd319 .vc .ph img{object-fit:contain;background:#fff;padding:14px}.nd319 .grp{margin-top:44px}.nd319 .grp h2 img{width:44px;height:44px}.nd319 .grp .sub{margin-left:58px}.nd319 .intro .kt .v{font-size:22px}.nd319 .vc .tt img{width:38px;height:38px;flex:none}</style>
+<div class="nd319"><div class="wrap">
+<div class="intro"><div><span class="chip">Phụ kiện camera</span>
+<h1>Camera, màn hình cho mọi vị trí trên xe</h1>
+<p>Camera AHD và màn hình dùng cùng đầu ghi MDVR, camera hành trình 4G của Magiwan. Chọn theo vị trí cần quan sát: hai bên hông, đuôi xe, kính lái, trong khoang, hoặc xe chở hàng nguy hiểm.</p></div>
+<div class="tiles" style="grid-template-columns:1fr 1fr;margin:0">
+<div class="kt"><div class="kh"><img src="{{R}}side-view-camera-a1wz4-series/img/ic_hd.svg" alt="" width="28" height="28">Độ phân giải</div><div class="v">720p – 1080p</div></div>
+<div class="kt c3"><div class="kh"><img src="{{R}}side-view-camera-a1wz4-series/img/ic_drop.svg" alt="" width="28" height="28">Lắp ngoài xe</div><div class="v">IP68</div></div></div></div>
+<div class="grp"><h2><img src="{{R}}side-view-camera-a1wz4-series/img/ic_eye.svg" alt="" width="44" height="44">Camera bên hông</h2><p class="sub">Quan sát điểm mù dọc thân xe khi rẽ, chuyển làn, vào bến.</p><div class="grid6">
+<article class="vc"><a class="ph" href="{{R}}side-view-camera-a1wz4-series/"><img alt="Camera bên hông vỏ kim loại 3 inch" loading="lazy" src="{{R}}side-view-camera-a1wz4-series/img/c7.jpg"/></a><div class="bd"><div class="tt"><img src="{{R}}side-view-camera-a1wz4-series/img/ic_eye.svg" alt="" width="38" height="38"><div><h3><a href="{{R}}side-view-camera-a1wz4-series/">Camera bên hông vỏ kim loại 3 inch</a></h3><p>Quan sát điểm mù dọc thân xe tải, xe khách, đầu kéo</p></div></div></div></article>
+<article class="vc"><a class="ph" href="{{R}}side-mount-waterproof-camera-axwz1-series/"><img alt="Camera gắn tay gương chống nước" loading="lazy" src="{{R}}side-mount-waterproof-camera-axwz1-series/img/c6.jpg"/></a><div class="bd"><div class="tt"><img src="{{R}}side-view-camera-a1wz4-series/img/ic_eye.svg" alt="" width="38" height="38"><div><h3><a href="{{R}}side-mount-waterproof-camera-axwz1-series/">Camera gắn tay gương chống nước</a></h3><p>Gắn cần gương, nhìn dọc thân xe</p></div></div></div></article>
+<article class="vc"><a class="ph" href="{{R}}side-view-camera-a1wz5-series/"><img alt="Camera bên hông vỏ kim loại 2 inch" loading="lazy" src="{{R}}side-view-camera-a1wz5-series/img/c8.jpg"/></a><div class="bd"><div class="tt"><img src="{{R}}side-view-camera-a1wz4-series/img/ic_eye.svg" alt="" width="38" height="38"><div><h3><a href="{{R}}side-view-camera-a1wz5-series/">Camera bên hông vỏ kim loại 2 inch</a></h3><p>Bản gọn cho xe tải nhẹ, xe khách nhỏ</p></div></div></div></article>
+</div></div>
+<div class="grp"><h2><img src="{{R}}side-view-camera-a1wz4-series/img/ic_cam.svg" alt="" width="44" height="44">Camera lùi, camera trước</h2><p class="sub">Thấy vùng khuất sau đuôi và sát đầu xe khi lùi, vào kho.</p><div class="grid6">
+<article class="vc"><a class="ph" href="{{R}}rear-viewfront-view-camera-metal-shell-water-proof-camera-axwc2-series/"><img alt="Camera lùi, camera trước vỏ kim loại có mái che" loading="lazy" src="{{R}}rear-viewfront-view-camera-metal-shell-water-proof-camera-axwc2-series/img/c4.jpg"/></a><div class="bd"><div class="tt"><img src="{{R}}side-view-camera-a1wz4-series/img/ic_cam.svg" alt="" width="38" height="38"><div><h3><a href="{{R}}rear-viewfront-view-camera-metal-shell-water-proof-camera-axwc2-series/">Camera lùi, camera trước vỏ kim loại có mái che</a></h3><p>Lùi xe, vào bến an toàn hơn</p></div></div></div></article>
+<article class="vc"><a class="ph" href="{{R}}rear-viewfront-view-water-proof-camera-axwc7-series/"><img alt="Camera lùi, camera trước nhỏ gọn chống nước" loading="lazy" src="{{R}}rear-viewfront-view-water-proof-camera-axwc7-series/img/c5.jpg"/></a><div class="bd"><div class="tt"><img src="{{R}}side-view-camera-a1wz4-series/img/ic_cam.svg" alt="" width="38" height="38"><div><h3><a href="{{R}}rear-viewfront-view-water-proof-camera-axwc7-series/">Camera lùi, camera trước nhỏ gọn chống nước</a></h3><p>Thân nhỏ, chân đế kim loại, IP68</p></div></div></div></article>
+<article class="vc"><a class="ph" href="{{R}}mini-camera-rain-proof-series/"><img alt="Camera mini chống mưa" loading="lazy" src="{{R}}mini-camera-rain-proof-series/img/c13.jpg"/></a><div class="bd"><div class="tt"><img src="{{R}}side-view-camera-a1wz4-series/img/ic_cam.svg" alt="" width="38" height="38"><div><h3><a href="{{R}}mini-camera-rain-proof-series/">Camera mini chống mưa</a></h3><p>Nhỏ gọn cho biển số, cửa, gương</p></div></div></div></article>
+</div></div>
+<div class="grp"><h2><img src="{{R}}side-view-camera-a1wz4-series/img/ic_dual.svg" alt="" width="44" height="44">Camera trong cabin</h2><p class="sub">Ghi mặt đường phía trước và hành vi trong cabin.</p><div class="grid6">
+<article class="vc"><a class="ph" href="{{R}}forward-camera-axip8-series/"><img alt="Camera kính lái nhìn phía trước" loading="lazy" src="{{R}}forward-camera-axip8-series/img/c9.jpg"/></a><div class="bd"><div class="tt"><img src="{{R}}side-view-camera-a1wz4-series/img/ic_dual.svg" alt="" width="38" height="38"><div><h3><a href="{{R}}forward-camera-axip8-series/">Camera kính lái nhìn phía trước</a></h3><p>Ghi rõ mặt đường phía trước</p></div></div></div></article>
+<article class="vc"><a class="ph" href="{{R}}dual-lens-camera-axid-series/"><img alt="Camera kép StarLight, có micro" loading="lazy" src="{{R}}dual-lens-camera-axid-series/img/Dl1.jpg"/></a><div class="bd"><div class="tt"><img src="{{R}}side-view-camera-a1wz4-series/img/ic_dual.svg" alt="" width="38" height="38"><div><h3><a href="{{R}}dual-lens-camera-axid-series/">Camera kép StarLight, có micro</a></h3><p>Ghi đường và cabin cùng lúc</p></div></div></div></article>
+<article class="vc"><a class="ph" href="{{R}}dual-lens-camera-ai-series/"><img alt="Camera kép hồng ngoại, có micro" loading="lazy" src="{{R}}dual-lens-camera-ai-series/img/c11.jpg"/></a><div class="bd"><div class="tt"><img src="{{R}}side-view-camera-a1wz4-series/img/ic_dual.svg" alt="" width="38" height="38"><div><h3><a href="{{R}}dual-lens-camera-ai-series/">Camera kép hồng ngoại, có micro</a></h3><p>Hai camera HD trong một thân máy</p></div></div></div></article>
+</div></div>
+<div class="grp"><h2><img src="{{R}}side-view-camera-a1wz4-series/img/ic_video.svg" alt="" width="44" height="44">Camera dome trong khoang</h2><p class="sub">Gắn trần khoang khách, cabin, khoang hàng.</p><div class="grid6">
+<article class="vc"><a class="ph" href="{{R}}dome-view-camera-axij2-series/"><img alt="Camera dome vỏ kim loại chống sốc" loading="lazy" src="{{R}}dome-view-camera-axij2-series/img/c15.jpg"/></a><div class="bd"><div class="tt"><img src="{{R}}side-view-camera-a1wz4-series/img/ic_video.svg" alt="" width="38" height="38"><div><h3><a href="{{R}}dome-view-camera-axij2-series/">Camera dome vỏ kim loại chống sốc</a></h3><p>Gắn trần khoang khách, cabin</p></div></div></div></article>
+<article class="vc"><a class="ph" href="{{R}}dome-view-inside-camera-axis20-series/"><img alt="Camera dome vỏ nhựa trong khoang" loading="lazy" src="{{R}}dome-view-inside-camera-axis20-series/img/c14.jpg"/></a><div class="bd"><div class="tt"><img src="{{R}}side-view-camera-a1wz4-series/img/ic_video.svg" alt="" width="38" height="38"><div><h3><a href="{{R}}dome-view-inside-camera-axis20-series/">Camera dome vỏ nhựa trong khoang</a></h3><p>Nhẹ, gọn, chi phí thấp</p></div></div></div></article>
+</div></div>
+<div class="grp"><h2><img src="{{R}}side-view-camera-a1wz4-series/img/ic_fire.svg" alt="" width="44" height="44">Xe chở hàng nguy hiểm</h2><p class="sub">Camera vỏ kim loại cho xe bồn xăng dầu, hoá chất.</p><div class="grid6">
+<article class="vc"><a class="ph" href="{{R}}dome-view-explosion-proof-shockproof-camera-axij11-series/"><img alt="Camera dome chống cháy nổ, chống sốc" loading="lazy" src="{{R}}dome-view-explosion-proof-shockproof-camera-axij11-series/img/c3.jpg"/></a><div class="bd"><div class="tt"><img src="{{R}}side-view-camera-a1wz4-series/img/ic_fire.svg" alt="" width="38" height="38"><div><h3><a href="{{R}}dome-view-explosion-proof-shockproof-camera-axij11-series/">Camera dome chống cháy nổ, chống sốc</a></h3><p>Cabin, khoang kín xe chở hàng nguy hiểm</p></div></div></div></article>
+<article class="vc"><a class="ph" href="{{R}}oil-gas-chemical-camera-axwfb2-series/"><img alt="Camera chống cháy nổ, chống nước cho xe bồn" loading="lazy" src="{{R}}oil-gas-chemical-camera-axwfb2-series/img/c12.jpg"/></a><div class="bd"><div class="tt"><img src="{{R}}side-view-camera-a1wz4-series/img/ic_fire.svg" alt="" width="38" height="38"><div><h3><a href="{{R}}oil-gas-chemical-camera-axwfb2-series/">Camera chống cháy nổ, chống nước cho xe bồn</a></h3><p>Xe bồn xăng dầu, khí hoá lỏng, hoá chất</p></div></div></div></article>
+</div></div>
+<div class="grp"><h2><img src="{{R}}side-view-camera-a1wz4-series/img/ic_monitor.svg" alt="" width="44" height="44">Màn hình</h2><p class="sub">Màn hình LCD cho tài xế xem camera.</p><div class="grid6">
+<article class="vc"><a class="ph" href="{{R}}lcd-monitor/"><img alt="Màn hình LCD 7 inch, 9 inch" loading="lazy" src="{{R}}lcd-monitor/img/l2.jpg"/></a><div class="bd"><div class="tt"><img src="{{R}}side-view-camera-a1wz4-series/img/ic_monitor.svg" alt="" width="38" height="38"><div><h3><a href="{{R}}lcd-monitor/">Màn hình LCD 7 inch, 9 inch</a></h3><p>Xem camera ngay trên taplô</p></div></div></div></article>
+</div></div>
+<div class="note" style="margin-top:44px"><img src="{{R}}side-view-camera-a1wz4-series/img/ic_bolt.svg" alt="" width="30" height="30"><div>Cần tư vấn cấu hình camera cho đội xe? Gọi hotline <a href="tel:19006061">1900 6061</a> để kỹ thuật viên Magiwan khảo sát và đề xuất.</div></div>
+</div></div>
