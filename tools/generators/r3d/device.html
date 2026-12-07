@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// Đầu ghi AI MDVR 3D (không mô phỏng sản phẩm của hãng nào): thân nhôm tản nhiệt, mặt trước có cửa ổ cứng khoá được, đèn trạng thái.
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const W = 900, H = 700;
+const r = new THREE.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true});
+r.setPixelRatio(2); r.setSize(W, H); r.setClearColor(0x000000, 0);
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.1;
+document.body.appendChild(r.domElement);
+const scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight('#ffffff', '#9aa0a6', 1.5));
+const sun = new THREE.DirectionalLight('#ffffff', 2.6); sun.position.set(-3, 8, 5); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, {left: -4, right: 4, top: 4, bottom: -4}); sun.shadow.radius = 8; scene.add(sun);
+const rim = new THREE.DirectionalLight('#FFD9B8', 1.2); rim.position.set(6, 3, -4); scene.add(rim);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.ShadowMaterial({opacity: .28}));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const M = (c, ro = .45, me = .6) => new THREE.MeshStandardMaterial({color: c, roughness: ro, metalness: me});
+const g = new THREE.Group(); scene.add(g);
+// kích thước tỉ lệ 145 (rộng, z) × 58 (cao) × 193 (sâu, x); mặt trước hướng +x
+const Wd = 1.45, Ht = .58, Dp = 1.93;
+const body = new THREE.Mesh(new RoundedBoxGeometry(Dp, Ht, Wd, 6, .06), M('#5C6269', .42, .35)); body.position.y = Ht / 2; body.castShadow = true; g.add(body);
+// lá tản nhiệt trên nóc
+for (let i = 0; i < 11; i++) {
+  const f = new THREE.Mesh(new RoundedBoxGeometry(Dp - .34, .05, .05, 2, .02), M('#6E747B', .38, .4));
+  f.position.set(-.1, Ht + .02, -Wd / 2 + .14 + i * (Wd - .28) / 10); f.castShadow = true; g.add(f);
+}
+// mặt trước
+const face = new THREE.Mesh(new RoundedBoxGeometry(.06, Ht - .02, Wd - .02, 4, .03), M('#2E3237', .55, .2)); face.position.set(Dp / 2, Ht / 2, 0); g.add(face);
+const stripe = new THREE.Mesh(new THREE.BoxGeometry(.065, .05, Wd - .1), new THREE.MeshStandardMaterial({color: '#EB7F2F', emissive: '#A54A0F', emissiveIntensity: .35, roughness: .4}));
+stripe.position.set(Dp / 2 + .005, Ht - .055, 0); g.add(stripe);
+// cửa ổ cứng
+const door = new THREE.Mesh(new RoundedBoxGeometry(.04, .34, .9, 3, .02), M('#3C4147', .5, .3)); door.position.set(Dp / 2 + .03, .24, -.2); g.add(door);
+for (let i = 0; i < 6; i++) { const gr = new THREE.Mesh(new THREE.BoxGeometry(.02, .012, .62), M('#1C1E21', .7, .2)); gr.position.set(Dp / 2 + .052, .14 + i * .04, -.27); g.add(gr); }
+const lock = new THREE.Mesh(new THREE.CylinderGeometry(.045, .045, .05, 24), M('#C9CDD2', .25, .95)); lock.rotation.z = Math.PI / 2; lock.position.set(Dp / 2 + .06, .24, .17); g.add(lock);
+const key = new THREE.Mesh(new THREE.BoxGeometry(.01, .045, .01), M('#1C1E21')); key.position.set(Dp / 2 + .087, .24, .17); g.add(key);
+// đèn trạng thái
+['#38D27A', '#3AA0FF', '#FF5A2A', '#FFB020'].forEach((c, i) => {
+  const l = new THREE.Mesh(new THREE.CylinderGeometry(.022, .022, .02, 16), new THREE.MeshStandardMaterial({color: c, emissive: c, emissiveIntensity: 1.6}));
+  l.rotation.z = Math.PI / 2; l.position.set(Dp / 2 + .04, .44, .34 + i * .075); g.add(l);
+});
+// nắp khe thẻ SD
+const sd = new THREE.Mesh(new RoundedBoxGeometry(.03, .1, .26, 2, .015), M('#30343A', .5, .4)); sd.position.set(Dp / 2 + .03, .16, .46); g.add(sd);
+// tai bắt vít hai bên
+for (const s of [-1, 1]) for (const x of [-.6, .6]) {
+  const t = new THREE.Mesh(new RoundedBoxGeometry(.22, .03, .14, 2, .012), M('#6E747B', .4, .4)); t.position.set(x, .015, s * (Wd / 2 + .06)); t.castShadow = true; g.add(t);
+  const h = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .035, 16), M('#1C1E21')); h.position.set(x, .02, s * (Wd / 2 + .08)); g.add(h);
+}
+// khe thông gió cạnh trái
+for (let i = 0; i < 9; i++) { const v = new THREE.Mesh(new THREE.BoxGeometry(.1, .018, .01), M('#1C1E21', .8, .1)); v.position.set(-.55 + i * .13, .3, -Wd / 2 - .002); g.add(v); }
+// logo trên mặt trước (dải trên cửa)
+const tex = await new THREE.TextureLoader().loadAsync('logo-white.png'); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+const lg = new THREE.Mesh(new THREE.PlaneGeometry(.5, .5 * 112 / 580), new THREE.MeshBasicMaterial({map: tex, transparent: true}));
+lg.position.set(Dp / 2 + .032, .46, -.33); lg.rotation.y = Math.PI / 2; g.add(lg);
+// nhãn cổng phía sau: đầu nối camera tròn nhìn thấy một phần
+for (let i = 0; i < 4; i++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .08, 20), M('#1C1E21', .5, .4)); c.rotation.z = Math.PI / 2; c.position.set(-Dp / 2 - .04, .22, -.45 + i * .3); g.add(c); }
+const cam = new THREE.PerspectiveCamera(26, W / H, .1, 50);
+cam.position.set(4.6, 3.1, 3.4); cam.lookAt(.15, .25, 0);
+r.render(scene, cam); setTimeout(() => { r.render(scene, cam); window.__done = true; }, 400);
+</script></body></html>

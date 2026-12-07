@@ -1,0 +1,3762 @@
+[
+[
+0,
+"10 hành vi thiết bị phải tự động phát hiện bằng AI theo dự thảo QCVN",
+"attr"
+],
+[
+1,
+"6 nhóm chức năng AI: DSM, nhận diện lái xe, giám sát khoang khách, chống vô hiệu hoá camera, ADAS, BSD",
+"attr"
+],
+[
+2,
+"6 nhóm chức năng AI: giám sát lái xe, nhận diện lái xe, giám sát khoang khách, chống vô hiệu hoá camera, ADAS, BSD",
+"attr"
+],
+[
+3,
+"Chọn hành vi",
+"attr"
+],
+[
+4,
+"Chọn loại xe",
+"attr"
+],
+[
+5,
+"Chọn loại xe để xem mốc bắt buộc, thiết bị cần lắp và cách AI cảnh báo theo Nghị định 319/2026/NĐ-CP.",
+"attr"
+],
+[
+6,
+"Clip mô phỏng hệ thống giám sát người lái",
+"attr"
+],
+[
+7,
+"Clip mô phỏng hệ thống giám sát người lái: AI phát hiện buồn ngủ, dùng điện thoại, không thắt dây an toàn, hút thuốc, mất tập trung",
+"attr"
+],
+[
+8,
+"Giám sát nhiên liệu bằng cảm biến điện dung",
+"attr"
+],
+[
+9,
+"Giám sát nhiên liệu xe khách giường nằm bằng cảm biến điện dung",
+"attr"
+],
+[
+10,
+"Giám sát nhiệt độ thùng hàng xe tải lạnh",
+"attr"
+],
+[
+11,
+"Giải pháp quản lý phương tiện 3-trong-1 đáp ứng Nghị định 319/2026/NĐ-CP",
+"attr"
+],
+[
+12,
+"Giải pháp theo loại xe: Nghị định 319/2026",
+"attr"
+],
+[
+13,
+"Khoang khách xe 27 chỗ ghế da, nhìn từ đầu xe dọc lối đi về cuối xe",
+"attr"
+],
+[
+14,
+"Kiến trúc 5 tầng của nền tảng Magiwan, bảo mật và dữ liệu cá nhân xuyên suốt",
+"attr"
+],
+[
+15,
+"Kiến trúc 5 tầng của nền tảng quản lý phương tiện Magiwan",
+"attr"
+],
+[
+16,
+"Kiến trúc giải pháp quản lý phương tiện Magiwan: thiết bị, nền tảng, máy chủ Cục CSGT",
+"attr"
+],
+[
+17,
+"Kiến trúc giải pháp: thiết bị trên xe, nền tảng Magiwan, máy chủ Cục CSGT và doanh nghiệp vận tải",
+"attr"
+],
+[
+18,
+"Kiến trúc mô hình Edge AI: đầu vào, tiền xử lý, mô hình nhận dạng, bộ luật sự kiện, đầu ra",
+"attr"
+],
+[
+19,
+"Kiến trúc mô hình Edge AI: đầu vào, tiền xử lý, mô hình nhận dạng, bộ luật sự kiện, đầu ra và vòng đời mô hình",
+"attr"
+],
+[
+20,
+"Luồng dữ liệu từ xe về máy chủ Magiwan và Cục CSGT",
+"attr"
+],
+[
+21,
+"Lộ trình áp dụng Nghị định 319/2026/NĐ-CP từ 2026 đến 2030",
+"attr"
+],
+[
+22,
+"Magiwan, trang chủ",
+"attr"
+],
+[
+23,
+"Mô hình 3D xe 16 chỗ: vị trí camera người lái, camera phía trước, camera khoang khách, camera cửa lùa và đầu ghi AI MDVR",
+"attr"
+],
+[
+24,
+"Mô hình 3D xe 5 chỗ: AI Dashcam hai mắt giữa kính lái",
+"attr"
+],
+[
+25,
+"Mô hình 3D xe tải thùng kín: AI Dashcam giữa kính, cảm biến nhiên liệu ở thùng dầu, cảm biến nhiệt độ, độ ẩm phía sau thùng hàng và cảm biến cửa thùng",
+"attr"
+],
+[
+26,
+"Mô hình cắt lớp xe khách: vị trí camera người lái, camera ADAS, camera khoang khách, camera cửa và đầu ghi AI MDVR",
+"attr"
+],
+[
+27,
+"Mô phỏng camera người lái: AI phát hiện lái xe nhắm mắt quá 2 giây và phát cảnh báo bằng giọng nói tiếng Việt",
+"attr"
+],
+[
+28,
+"Nghị định 319/2026 bắt buộc lắp giám sát hành trình, camera người lái, camera khoang khách có AI. Xem lộ trình theo loại xe và giải pháp 3-trong-1 của Magiwan.",
+"attr"
+],
+[
+29,
+"Nghị định 319/2026 bắt buộc xe khách trên 29 chỗ lắp camera khoang khách có AI từ 01/01/2029. Chủ xe cần lắp gì, tài xế cần biết gì và giải pháp AI MDVR của Magiwan.",
+"attr"
+],
+[
+30,
+"Nghị định 319/2026 bắt buộc xe tải kinh doanh vận tải hàng hoá lắp camera người lái từ 01/01/2028. Cấu hình AI Dashcam, cảm biến nhiên liệu, nhiệt độ và việc tài xế cần làm.",
+"attr"
+],
+[
+31,
+"Nghị định 319/2026: giải pháp quản lý phương tiện có AI",
+"attr"
+],
+[
+32,
+"Sơ đồ giải pháp",
+"attr"
+],
+[
+33,
+"Taxi và xe dưới 8 chỗ: bắt buộc camera người lái từ 01/01/2028",
+"attr"
+],
+[
+34,
+"Taxi, xe công nghệ dưới 8 chỗ",
+"attr"
+],
+[
+35,
+"Thời gian lưu trữ dữ liệu tối thiểu theo Điều 6 Nghị định 319/2026",
+"attr"
+],
+[
+36,
+"Từ 01/01/2028, xe kinh doanh vận tải dưới 8 chỗ phải lắp camera ghi hình người lái có AI theo Nghị định 319/2026. Giải pháp AI Dashcam gọn nhẹ cho taxi và xe hợp đồng.",
+"attr"
+],
+[
+37,
+"Xe Ford Transit 16 chỗ và xe khách 27 chỗ đỗ cạnh nhau, cùng có logo Magiwan",
+"attr"
+],
+[
+38,
+"Xe công nghệ Grab và xe taxi truyền thống đỗ cạnh nhau, cùng có logo Magiwan",
+"attr"
+],
+[
+39,
+"Xe cứu thương bệnh viện tại TP.HCM, có logo Magiwan trên cửa tài",
+"attr"
+],
+[
+40,
+"Xe khách 8–29 chỗ và limousine: lộ trình camera AI đến 01/01/2030",
+"attr"
+],
+[
+41,
+"Xe khách 8–29 chỗ, limousine",
+"attr"
+],
+[
+42,
+"Xe khách giường nằm một thùng nhiên liệu",
+"attr"
+],
+[
+43,
+"Xe khách trên 29 chỗ và xe giường nằm: lắp camera khoang khách AI trước 01/01/2029",
+"attr"
+],
+[
+44,
+"Xe khách trên 29 chỗ, xe giường nằm",
+"attr"
+],
+[
+45,
+"Xe khách từ 8 đến 29 chỗ phải lắp camera khoang khách từ 01/01/2030 theo Nghị định 319/2026. Lộ trình từng mốc, cấu hình AI MDVR 4 kênh và những điều tài xế cần biết.",
+"attr"
+],
+[
+46,
+"Xe khách và xe đầu kéo có camera AI quan sát phía trước, kết nối nền tảng quản lý",
+"attr"
+],
+[
+47,
+"Xe nội bộ, cứu thương, cứu hộ",
+"attr"
+],
+[
+48,
+"Xe tải Thaco Ollin thùng mui bạt chạy trên quốc lộ, có logo Magiwan trên thành thùng",
+"attr"
+],
+[
+49,
+"Xe tải hàng hoá",
+"attr"
+],
+[
+50,
+"Xe tải hàng hoá: lắp camera người lái AI trước 01/01/2028",
+"attr"
+],
+[
+51,
+"Xe vận tải nội bộ phải lắp camera người lái từ 01/01/2028; xe cứu thương, cứu hộ thuộc diện áp dụng từ 01/07/2027. Cấu hình gợi ý và quy trình vận hành cho đội xe chuyên dùng.",
+"attr"
+],
+[
+52,
+"Xe vận tải nội bộ, xe cứu thương, xe cứu hộ: những mốc cần nhớ theo Nghị định 319",
+"attr"
+],
+[
+53,
+"Xe đầu kéo container chạy trên quốc lộ Việt Nam",
+"attr"
+],
+[
+54,
+"Xe đầu kéo container có vùng quan sát ADAS phía trước",
+"attr"
+],
+[
+55,
+"Xe đầu kéo nhiều thùng nhiên liệu",
+"attr"
+],
+[
+56,
+"Xe đầu kéo áp dụng Nghị định 319/2026 từ 01/07/2027; thiết bị lắp theo chuẩn cũ chỉ dùng đến 31/12/2029. Giải pháp AI Dashcam, ADAS và cảnh báo điểm mù cho xe container.",
+"attr"
+],
+[
+57,
+"Xe đầu kéo, container",
+"attr"
+],
+[
+58,
+"Xe đầu kéo, container: chuẩn mới từ 01/07/2027, thiết bị cũ dùng đến hết 2029",
+"attr"
+],
+[
+59,
+"1 · Camera người lái hồng ngoại",
+"html"
+],
+[
+60,
+"1. Ba thay đổi lớn doanh nghiệp vận tải cần biết",
+"html"
+],
+[
+61,
+"10 hành vi AI phải tự phát hiện",
+"html"
+],
+[
+62,
+"10 hành vi AI phải tự phát hiện: 7 hành vi ở vị trí lái và 3 hành vi trong khoang khách.",
+"html"
+],
+[
+63,
+"2 loại",
+"html"
+],
+[
+64,
+"2 thùng dầu",
+"html"
+],
+[
+65,
+"2 · Camera ADAS phía trước",
+"html"
+],
+[
+66,
+"2. Yêu cầu kỹ thuật cốt lõi theo dự thảo QCVN mới",
+"html"
+],
+[
+67,
+"3 loại",
+"html"
+],
+[
+68,
+"3 · Camera khoang trước",
+"html"
+],
+[
+69,
+"3. Giải pháp Magiwan: kiến trúc 3 lớp",
+"html"
+],
+[
+70,
+"4. Công nghệ AI trong giải pháp",
+"html"
+],
+[
+71,
+"5 · Camera cửa lên xuống",
+"html"
+],
+[
+72,
+"5. Cấu hình gợi ý theo loại xe",
+"html"
+],
+[
+73,
+"6 · Đầu ghi AI MDVR 6–8 kênh",
+"html"
+],
+[
+74,
+"6. Doanh nghiệp nên làm gì ngay từ bây giờ?",
+"html"
+],
+[
+75,
+"7 hành vi ở ghế lái",
+"html"
+],
+[
+76,
+"7 ở ghế lái, 3 trong khoang",
+"html"
+],
+[
+77,
+"<a class=\"btn\" href=\"#h-time\">Xem mốc thời gian</a><a class=\"btn ghost\" href=\"#h-dev\">Lắp gì trên xe</a>",
+"html"
+],
+[
+78,
+"<a class=\"btn\" href=\"tel:19006061\">Gọi 1900 6061</a><a href=\"mailto:contact@magiwan.com\" style=\"color:#fff\">contact@magiwan.com</a>",
+"html"
+],
+[
+79,
+"<a href=\"../giai-phap-xe-khach-8-den-29-cho-nghi-dinh-319/trang_bai_viet.html\">Xe khách 8–29 chỗ, limousine</a><a href=\"../giai-phap-xe-duoi-8-cho-taxi-nghi-dinh-319/trang_bai_viet.html\">Taxi, xe công nghệ dưới 8 chỗ</a><a href=\"../giai-phap-xe-tai-hang-hoa-nghi-dinh-319/trang_bai_viet.html\">Xe tải hàng hoá</a><a href=\"../giai-phap-xe-dau-keo-container-nghi-dinh-319/trang_bai_viet.html\">Xe đầu kéo, container</a><a href=\"../giai-phap-xe-noi-bo-cuu-thuong-cuu-ho-nghi-dinh-319/trang_bai_viet.html\">Xe nội bộ, cứu thương, cứu hộ</a>",
+"html"
+],
+[
+80,
+"<a href=\"../giai-phap-xe-khach-tren-29-cho-nghi-dinh-319/trang_bai_viet.html\">Xe khách trên 29 chỗ, xe giường nằm</a><a href=\"../giai-phap-xe-duoi-8-cho-taxi-nghi-dinh-319/trang_bai_viet.html\">Taxi, xe công nghệ dưới 8 chỗ</a><a href=\"../giai-phap-xe-tai-hang-hoa-nghi-dinh-319/trang_bai_viet.html\">Xe tải hàng hoá</a><a href=\"../giai-phap-xe-dau-keo-container-nghi-dinh-319/trang_bai_viet.html\">Xe đầu kéo, container</a><a href=\"../giai-phap-xe-noi-bo-cuu-thuong-cuu-ho-nghi-dinh-319/trang_bai_viet.html\">Xe nội bộ, cứu thương, cứu hộ</a>",
+"html"
+],
+[
+81,
+"<a href=\"../giai-phap-xe-khach-tren-29-cho-nghi-dinh-319/trang_bai_viet.html\">Xe khách trên 29 chỗ, xe giường nằm</a><a href=\"../giai-phap-xe-khach-8-den-29-cho-nghi-dinh-319/trang_bai_viet.html\">Xe khách 8–29 chỗ, limousine</a><a href=\"../giai-phap-xe-duoi-8-cho-taxi-nghi-dinh-319/trang_bai_viet.html\">Taxi, xe công nghệ dưới 8 chỗ</a><a href=\"../giai-phap-xe-dau-keo-container-nghi-dinh-319/trang_bai_viet.html\">Xe đầu kéo, container</a><a href=\"../giai-phap-xe-noi-bo-cuu-thuong-cuu-ho-nghi-dinh-319/trang_bai_viet.html\">Xe nội bộ, cứu thương, cứu hộ</a>",
+"html"
+],
+[
+82,
+"<a href=\"../giai-phap-xe-khach-tren-29-cho-nghi-dinh-319/trang_bai_viet.html\">Xe khách trên 29 chỗ, xe giường nằm</a><a href=\"../giai-phap-xe-khach-8-den-29-cho-nghi-dinh-319/trang_bai_viet.html\">Xe khách 8–29 chỗ, limousine</a><a href=\"../giai-phap-xe-duoi-8-cho-taxi-nghi-dinh-319/trang_bai_viet.html\">Taxi, xe công nghệ dưới 8 chỗ</a><a href=\"../giai-phap-xe-tai-hang-hoa-nghi-dinh-319/trang_bai_viet.html\">Xe tải hàng hoá</a><a href=\"../giai-phap-xe-dau-keo-container-nghi-dinh-319/trang_bai_viet.html\">Xe đầu kéo, container</a>",
+"html"
+],
+[
+83,
+"<a href=\"../giai-phap-xe-khach-tren-29-cho-nghi-dinh-319/trang_bai_viet.html\">Xe khách trên 29 chỗ, xe giường nằm</a><a href=\"../giai-phap-xe-khach-8-den-29-cho-nghi-dinh-319/trang_bai_viet.html\">Xe khách 8–29 chỗ, limousine</a><a href=\"../giai-phap-xe-duoi-8-cho-taxi-nghi-dinh-319/trang_bai_viet.html\">Taxi, xe công nghệ dưới 8 chỗ</a><a href=\"../giai-phap-xe-tai-hang-hoa-nghi-dinh-319/trang_bai_viet.html\">Xe tải hàng hoá</a><a href=\"../giai-phap-xe-noi-bo-cuu-thuong-cuu-ho-nghi-dinh-319/trang_bai_viet.html\">Xe nội bộ, cứu thương, cứu hộ</a>",
+"html"
+],
+[
+84,
+"<a href=\"../giai-phap-xe-khach-tren-29-cho-nghi-dinh-319/trang_bai_viet.html\">Xe khách trên 29 chỗ, xe giường nằm</a><a href=\"../giai-phap-xe-khach-8-den-29-cho-nghi-dinh-319/trang_bai_viet.html\">Xe khách 8–29 chỗ, limousine</a><a href=\"../giai-phap-xe-tai-hang-hoa-nghi-dinh-319/trang_bai_viet.html\">Xe tải hàng hoá</a><a href=\"../giai-phap-xe-dau-keo-container-nghi-dinh-319/trang_bai_viet.html\">Xe đầu kéo, container</a><a href=\"../giai-phap-xe-noi-bo-cuu-thuong-cuu-ho-nghi-dinh-319/trang_bai_viet.html\">Xe nội bộ, cứu thương, cứu hộ</a>",
+"html"
+],
+[
+85,
+"<a href=\"giai-phap-xe-dau-keo-container-nghi-dinh-319/trang_bai_viet.html\">Xe đầu kéo, container</a>",
+"html"
+],
+[
+86,
+"<a href=\"giai-phap-xe-duoi-8-cho-taxi-nghi-dinh-319/trang_bai_viet.html\">Taxi, xe công nghệ dưới 8 chỗ</a>",
+"html"
+],
+[
+87,
+"<a href=\"giai-phap-xe-khach-8-den-29-cho-nghi-dinh-319/trang_bai_viet.html\">Xe khách 8–29 chỗ, limousine</a>",
+"html"
+],
+[
+88,
+"<a href=\"giai-phap-xe-khach-tren-29-cho-nghi-dinh-319/trang_bai_viet.html\">Xe khách trên 29 chỗ, xe giường nằm</a>",
+"html"
+],
+[
+89,
+"<a href=\"giai-phap-xe-noi-bo-cuu-thuong-cuu-ho-nghi-dinh-319/trang_bai_viet.html\">Xe nội bộ, cứu thương, cứu hộ</a>",
+"html"
+],
+[
+90,
+"<a href=\"giai-phap-xe-tai-hang-hoa-nghi-dinh-319/trang_bai_viet.html\">Xe tải hàng hoá</a>",
+"html"
+],
+[
+91,
+"<b class=\"num\" id=\"days\">207</b><span>ngày nữa đến khi Nghị định 319 có hiệu lực, vào 01/7/2027</span>",
+"html"
+],
+[
+92,
+"<b>Camera khoang chở khách</b>",
+"html"
+],
+[
+93,
+"<b>Camera khoang</b><small>Báo khi bị che hoặc lệch từ 30 giây</small>",
+"html"
+],
+[
+94,
+"<b>Camera người lái</b>",
+"html"
+],
+[
+95,
+"<b>Camera</b><small>Báo khi bị che hoặc lệch từ 30 giây</small>",
+"html"
+],
+[
+96,
+"<b>Cửa lên xuống</b><small>Báo khi cửa hở quá 5 giây, xe trên 5 km/h</small>",
+"html"
+],
+[
+97,
+"<b>Cửa trượt</b><small>Báo khi cửa hở quá 5 giây, xe trên 5 km/h</small>",
+"html"
+],
+[
+98,
+"<b>Giám sát hành trình</b>",
+"html"
+],
+[
+99,
+"<b>Lối đi cuối xe</b>",
+"html"
+],
+[
+100,
+"<b>Lối đi giữa</b>",
+"html"
+],
+[
+101,
+"<b>Lối đi</b>",
+"html"
+],
+[
+102,
+"<b>Lối đi</b><small>Báo khi có người ngồi, nằm quá 10 giây lúc xe chạy</small>",
+"html"
+],
+[
+103,
+"<b>Nếu xe đang dùng thiết bị chuẩn cũ:</b> được chạy tiếp đến hết 31/12/2029. Nhưng khi lắp camera khoang khách trước 2029, nên thay luôn đầu ghi đạt chuẩn mới để chỉ phải làm một lần.",
+"html"
+],
+[
+104,
+"<b>Thiết bị đang dùng theo chuẩn cũ</b>",
+"html"
+],
+[
+105,
+"<b>Xe cứu thương, xe cứu hộ</b>",
+"html"
+],
+[
+106,
+"<b>Xe vận tải nội bộ: camera người lái</b>",
+"html"
+],
+[
+107,
+"<em>Căn cứ: Nghị định 319/2026/NĐ-CP ngày 13/8/2026 của Chính phủ; Dự thảo QCVN …:2026/BCA về thiết bị giám sát hành trình, thiết bị ghi nhận hình ảnh người lái xe và khoang chở khách (Bộ Công an lấy ý kiến tháng 11/2026). Các thông số kỹ thuật lấy theo bản dự thảo và có thể thay đổi khi quy chuẩn được ban hành chính thức. Mọi thiết bị lắp đặt phải được chứng nhận hợp quy theo QCVN chính thức.</em>",
+"html"
+],
+[
+108,
+"<i>1</i>Thiết bị trên xe",
+"html"
+],
+[
+109,
+"<i>2</i>Nền tảng Magiwan",
+"html"
+],
+[
+110,
+"<i>3</i>Cơ quan quản lý",
+"html"
+],
+[
+111,
+"<i></i><span>1 · Camera người lái</span>",
+"html"
+],
+[
+112,
+"<i></i><span>3 · Camera khoang trước</span>",
+"html"
+],
+[
+113,
+"<i></i><span>4 · Camera khoang sau (xe 2 tầng)</span>",
+"html"
+],
+[
+114,
+"<i></i><span>4G về nền tảng Magiwan</span>",
+"html"
+],
+[
+115,
+"<i></i><span>5 · Camera cửa</span>",
+"html"
+],
+[
+116,
+"<i></i><span>6 · Đầu ghi AI MDVR</span>",
+"html"
+],
+[
+117,
+"<i></i><span>AI Dashcam hai mắt</span>",
+"html"
+],
+[
+118,
+"<i></i><span>Camera ADAS phía trước</span>",
+"html"
+],
+[
+119,
+"<i></i><span>Camera ADAS sau kính lái</span>",
+"html"
+],
+[
+120,
+"<i></i><span>Camera cửa lùa</span>",
+"html"
+],
+[
+121,
+"<i></i><span>Camera khoang khách</span>",
+"html"
+],
+[
+122,
+"<i></i><span>Camera người lái</span>",
+"html"
+],
+[
+123,
+"<i></i><span>Camera phía trước</span>",
+"html"
+],
+[
+124,
+"<i></i><span>Camera trước</span>",
+"html"
+],
+[
+125,
+"<i></i><span>Camera điểm mù bên phải</span>",
+"html"
+],
+[
+126,
+"<i></i><span>Cuối xe</span>",
+"html"
+],
+[
+127,
+"<i></i><span>Cảm biến cửa thùng</span>",
+"html"
+],
+[
+128,
+"<i></i><span>Cảm biến nhiên liệu (thùng dầu)</span>",
+"html"
+],
+[
+129,
+"<i></i><span>Cảm biến nhiên liệu</span>",
+"html"
+],
+[
+130,
+"<i></i><span>Cảm biến nhiệt độ, độ ẩm (cuối thùng hàng)</span>",
+"html"
+],
+[
+131,
+"<i></i><span>Giám sát hành trình 4G</span>",
+"html"
+],
+[
+132,
+"<i></i><span>Góc nhìn camera khoang (trần, sau ghế lái)</span>",
+"html"
+],
+[
+133,
+"<i></i><span>Vùng cảnh báo va chạm phía trước</span>",
+"html"
+],
+[
+134,
+"<i></i><span>Đầu ghi AI MDVR</span>",
+"html"
+],
+[
+135,
+"<span style=\"color:#9AA0A6\">Theo quy chuẩn</span>",
+"html"
+],
+[
+136,
+"<span><i style=\"background:var(--charcoal)\"></i>Trên thiết bị</span><span><i style=\"background:var(--tint);box-shadow:inset 0 0 0 1.5px var(--orange)\"></i>Máy chủ dịch vụ</span><span><i style=\"background:var(--grad)\"></i>Máy chủ Cục CSGT</span>",
+"html"
+],
+[
+137,
+"<strong>AI Dashcam 2 camera:</strong> một thiết bị gồm định vị, 4G, camera phía trước và camera người lái, có bộ xử lý AI giám sát lái xe. Phù hợp xe tải, xe đầu kéo, xe khách dưới 8 chỗ.",
+"html"
+],
+[
+138,
+"<strong>AI MDVR 4–8 kênh:</strong> đầu ghi nhiều camera cho người lái, khoang khách và cửa lên xuống, ghi hình liên tục, nhận tín hiệu cảm biến cửa và động cơ. Dành cho xe khách, xe buýt, xe giường nằm.",
+"html"
+],
+[
+139,
+"<strong>AI trở thành yêu cầu bắt buộc.</strong> Thiết bị phải tự động phát hiện và cảnh báo hành vi vi phạm, hành vi gây mất an toàn của người lái và người trong khoang khách (Điều 5). Dự thảo QCVN liệt kê 10 hành vi cụ thể và yêu cầu tỉ lệ nhận diện đúng từ 90% trở lên.",
+"html"
+],
+[
+140,
+"<strong>Bảo vệ dữ liệu cá nhân:</strong> hình ảnh khuôn mặt và hành trình gắn với từng lái xe là dữ liệu cá nhân, trong đó có dữ liệu sinh trắc học. Magiwan áp dụng thông báo và lấy đồng ý của lái xe, phân quyền truy cập, ghi nhật ký, mã hoá và xoá dữ liệu khi hết thời hạn lưu, theo Điều 6 khoản 4 Nghị định 319 và Luật Bảo vệ dữ liệu cá nhân.",
+"html"
+],
+[
+141,
+"<strong>Camera AI chuyên dụng:</strong> camera DSM (giám sát lái xe), ADAS (cảnh báo va chạm, lệch làn), BSD (điểm mù) và camera khoang khách, lắp thêm theo nhu cầu từng loại xe.",
+"html"
+],
+[
+142,
+"<strong>Chuẩn bị quy trình:</strong> hướng dẫn lái xe đăng nhập và đăng xuất, giao người theo dõi cảnh báo, chuẩn bị tài khoản cấp cho CSGT và hồ sơ bảo vệ dữ liệu cá nhân.",
+"html"
+],
+[
+143,
+"<strong>Chọn thiết bị nâng cấp được:</strong> có bộ xử lý AI, cập nhật mô hình từ xa và còn kênh trống để lắp thêm camera khoang khách khi đến hạn.",
+"html"
+],
+[
+144,
+"<strong>Cách tính số chỗ:</strong> không kể chỗ người lái. Xe 7 chỗ (6 khách) thuộc nhóm này. Xe 9 chỗ (8 khách) thuộc nhóm 8–29 chỗ, xem <a href=\"../giai-phap-xe-khach-8-den-29-cho-nghi-dinh-319/trang_bai_viet.html\">bài dành cho xe 8–29 chỗ</a>.",
+"html"
+],
+[
+145,
+"<strong>Cần tư vấn cấu hình cho đội xe?</strong> Liên hệ Magiwan để được khảo sát và lập lộ trình chuyển đổi theo Nghị định 319/2026/NĐ-CP.<br/> Hotline: <a href=\"tel:19006061\"><strong>1900 6061</strong></a> · Email: <a href=\"mailto:contact@magiwan.com\">contact@magiwan.com</a>",
+"html"
+],
+[
+146,
+"<strong>Dữ liệu về thẳng cơ quan quản lý.</strong> Dữ liệu hành trình đi từ thiết bị qua máy chủ dịch vụ rồi về máy chủ Cục CSGT theo thời gian thực. Hình ảnh chỉ gửi khi có vi phạm, nhưng phải gửi ngay (Điều 6).",
+"html"
+],
+[
+147,
+"<strong>Gộp ba thiết bị vào một hệ thống.</strong> Các nhóm xe thuộc diện quản lý phải có giám sát hành trình (GSHT), camera người lái và camera khoang khách. Ba chức năng này có thể nằm chung trong một bộ thiết bị tích hợp (Điều 4).",
+"html"
+],
+[
+148,
+"<strong>Không mua thêm thiết bị chỉ đạt chuẩn cũ:</strong> thiết bị theo QCVN 06:2024/BCA chỉ dùng được đến hết 31/12/2029.",
+"html"
+],
+[
+149,
+"<strong>Lưu ý khi mua thiết bị:</strong> thiết bị lắp trước ngày 01/7/2027 theo QCVN 06:2024/BCA chỉ được dùng đến hết <strong>31/12/2029</strong>. Nếu doanh nghiệp mua thêm thiết bị chuẩn cũ lúc này, nhiều khả năng sẽ phải thay lại sau ba năm.",
+"html"
+],
+[
+150,
+"<strong>Rà soát đội xe:</strong> xếp từng xe vào nhóm và mốc thời gian áp dụng (2027, 2028, 2029, 2030).",
+"html"
+],
+[
+151,
+"<strong>Tuỳ biến cho Việt Nam:</strong> cảnh báo bằng giọng nói tiếng Việt theo Phụ lục D, bản tin dữ liệu theo Phụ lục E, đăng nhập bằng thẻ hoặc khuôn mặt. Các hành vi đặc thù của QCVN như buông hai tay, dùng chân điều khiển vô lăng, ngồi trên lối đi được tuỳ biến mô hình AI và kiểm thử đạt ngưỡng ≥ 90% trước khi chứng nhận hợp quy.",
+"html"
+],
+[
+152,
+"<strong>Từ ngày 01/7/2027, Nghị định 319/2026/NĐ-CP có hiệu lực. Xe kinh doanh vận tải, xe đầu kéo, xe cứu thương, xe cứu hộ và xe vận tải nội bộ phải lắp đủ ba loại thiết bị: giám sát hành trình, camera ghi hình người lái và camera khoang chở khách. Thiết bị không chỉ ghi hình mà còn phải dùng AI để tự phát hiện vi phạm, cảnh báo ngay tại xe và gửi dữ liệu về Cục Cảnh sát giao thông theo thời gian thực. Bài viết tóm tắt yêu cầu mới và cách Magiwan kết hợp thiết bị AI trên xe với nền tảng quản lý của mình để doanh nghiệp đầu tư một lần mà vẫn đáp ứng quy định.</strong>",
+"html"
+],
+[
+153,
+"<strong>Xe 9 chỗ thuộc nhóm nào?</strong> Nghị định tính số chỗ <em>không kể chỗ người lái</em>. Xe limousine 9 chỗ (8 khách và 1 lái) thuộc nhóm 8–29 chỗ. Xe 7 chỗ (6 khách và 1 lái) thuộc nhóm dưới 8 chỗ, xem <a href=\"../giai-phap-xe-duoi-8-cho-taxi-nghi-dinh-319/trang_bai_viet.html\">bài dành cho xe dưới 8 chỗ</a>.",
+"html"
+],
+[
+154,
+"<strong>Xe đưa đón công nhân có phải lắp camera khoang khách?</strong> Điều 12 chỉ nêu mốc camera khoang khách cho xe kinh doanh vận tải hành khách. Với xe đưa đón nội bộ, cần chờ quy chuẩn và hướng dẫn chính thức. Cách an toàn là chọn đầu ghi còn kênh trống để bổ sung khi có yêu cầu.",
+"html"
+],
+[
+155,
+"<strong>Xem bản tương tác:</strong> chọn loại xe để biết mốc áp dụng và cấu hình gợi ý, xem 10 hành vi AI cùng câu cảnh báo tiếng Việt. <a href=\"{{R}}giai-phap-quan-ly-phuong-tien-nghi-dinh-319-2026/tuong-tac/\">Mở bản tương tác</a>",
+"html"
+],
+[
+156,
+"<strong>Đừng mua thêm thiết bị chuẩn cũ.</strong> Thiết bị theo QCVN 06:2024/BCA chỉ được dùng đến hết 31/12/2029. Đầu tư bây giờ nên chọn thiết bị có bộ xử lý AI, cập nhật được từ xa và còn kênh trống cho camera khoang khách.",
+"html"
+],
+[
+157,
+"<strong>“Lái xe buồn ngủ, mệt mỏi”</strong><small>Phát lại mỗi 5 giây · gửi ảnh và video 10 giây về máy chủ</small>",
+"html"
+],
+[
+158,
+"<time datetime=\"2026-08-13\">13/8/2026</time><span class=\"what\">Chính phủ ban hành Nghị định 319/2026/NĐ-CP.</span>",
+"html"
+],
+[
+159,
+"<time datetime=\"2027-07-01\">01/7/2027</time><span class=\"what\">Nghị định có hiệu lực. Thiết bị lắp mới hoặc thay thế phải theo quy định và QCVN mới.</span><span class=\"tag\">Áp dụng cho xe này</span>",
+"html"
+],
+[
+160,
+"<time datetime=\"2028-01-01\">01/01/2028</time><span class=\"what\">Bắt buộc camera người lái cho xe khách dưới 8 chỗ, xe tải (trừ đầu kéo) và xe vận tải nội bộ.</span><span class=\"tag\">Áp dụng cho xe này</span>",
+"html"
+],
+[
+161,
+"<time datetime=\"2029-01-01\">01/01/2029</time><span class=\"what\">Bắt buộc camera khoang khách cho xe khách trên 29 chỗ.</span><span class=\"tag\">Áp dụng cho xe này</span>",
+"html"
+],
+[
+162,
+"<time datetime=\"2029-12-31\">31/12/2029</time><span class=\"what\">Thiết bị lắp trước 01/7/2027 theo QCVN 06:2024/BCA hết hạn sử dụng.</span><span class=\"tag\">Thay thiết bị cũ trước mốc này</span>",
+"html"
+],
+[
+163,
+"<time datetime=\"2030-01-01\">01/01/2030</time><span class=\"what\">Bắt buộc camera khoang khách cho xe khách từ 8 đến 29 chỗ.</span><span class=\"tag\">Áp dụng cho xe này</span>",
+"html"
+],
+[
+164,
+"AI Dashcam 2 camera cho xe tải và xe khách nhỏ. AI MDVR 4–8 kênh cho xe khách, xe buýt. Có thêm camera ADAS, BSD và camera khoang khách khi cần.",
+"html"
+],
+[
+165,
+"AI Dashcam có làm hao bình khi đỗ lâu?",
+"html"
+],
+[
+166,
+"AI Dashcam hai mắt",
+"html"
+],
+[
+167,
+"AI Dashcam hai mắt giữa kính lái: một mắt nhìn đường, một mắt nhìn tài xế. Cảm biến nhiệt độ, độ ẩm đặt phía sau thùng hàng, xa dàn lạnh, để đo đúng nhiệt độ hàng; cảm biến nhiên liệu gắn trên thùng dầu. Vùng màu: cam là camera người lái, xanh lam là camera khoang khách, xanh nhạt là vùng nhìn đường phía trước, xanh lục là camera cửa. Mô hình 3D minh hoạ nguyên tắc bố trí. Ảnh: Magiwan.",
+"html"
+],
+[
+168,
+"AI Dashcam hoặc MDVR",
+"html"
+],
+[
+169,
+"AI Dashcam tích hợp GSHT và camera người lái. Có thể thêm camera điểm mù (BSD) cho xe container.",
+"html"
+],
+[
+170,
+"AI Dashcam tích hợp, đăng nhập lái xe bằng nhận diện khuôn mặt.",
+"html"
+],
+[
+171,
+"AI MDVR 4 kênh: người lái, khoang khách, cửa lên xuống, phía trước. Hạn lắp camera khoang khách là 01/01/2030.",
+"html"
+],
+[
+172,
+"AI MDVR 6–8 kênh có cảm biến cửa, ADAS và BSD. Hạn lắp camera khoang khách là 01/01/2029.",
+"html"
+],
+[
+173,
+"AI MDVR còn kênh trống",
+"html"
+],
+[
+174,
+"AI có thay được cảm biến cửa không?",
+"html"
+],
+[
+175,
+"AI là yêu cầu bắt buộc",
+"html"
+],
+[
+176,
+"AI nhắc tài xế ngay trong cabin",
+"html"
+],
+[
+177,
+"AI trong khoang khách",
+"html"
+],
+[
+178,
+"AI trong khoang khách thay bạn",
+"html"
+],
+[
+179,
+"An toàn dữ liệu",
+"html"
+],
+[
+180,
+"Ba nhóm xe này đều nằm trong danh sách phải lắp thiết bị giám sát theo Điều 4, nhưng mốc khác nhau. Xe cứu thương, cứu hộ áp dụng từ 01/7/2027; xe vận tải nội bộ phải có camera người lái từ 01/01/2028.",
+"html"
+],
+[
+181,
+"Ba thiết bị có thể gộp trong một đầu ghi, miễn đủ chức năng của từng loại (Điều 4).",
+"html"
+],
+[
+182,
+"Ba thiết bị trong một hệ thống",
+"html"
+],
+[
+183,
+"Ba điều thay đổi với mọi đội xe",
+"html"
+],
+[
+184,
+"Biết chính xác tiêu hao từng chuyến",
+"html"
+],
+[
+185,
+"Biết dữ liệu dùng vào việc gì",
+"html"
+],
+[
+186,
+"Buồn ngủ, buông tay lái…",
+"html"
+],
+[
+187,
+"Buồn ngủ, điện thoại, dây an toàn…",
+"html"
+],
+[
+188,
+"Buồn ngủ, điện thoại, hút thuốc…",
+"html"
+],
+[
+189,
+"Buồn ngủ, điện thoại…",
+"html"
+],
+[
+190,
+"Báo ngay khi hụt bất thường",
+"html"
+],
+[
+191,
+"Bản đồ và hành trình theo thời gian thực, trung tâm cảnh báo có video, quản lý giờ lái liên tục. Lưu dữ liệu đúng thời hạn và cấp tài khoản cho Cục CSGT.",
+"html"
+],
+[
+192,
+"Bắt buộc camera khoang khách cho xe trên 29 chỗ.",
+"html"
+],
+[
+193,
+"Bắt buộc từ",
+"html"
+],
+[
+194,
+"Bốn nhóm chức năng bắt buộc theo quy định và hai nhóm nâng cao an toàn. Trên nền tảng, AI chấm điểm lái xe và hỗ trợ xác minh sự kiện.",
+"html"
+],
+[
+195,
+"Bốn nhóm chức năng bắt buộc theo quy định, hai nhóm nâng cao an toàn, và phân tích AI trên nền tảng.",
+"html"
+],
+[
+196,
+"Bốn việc nên làm ngay",
+"html"
+],
+[
+197,
+"Bộ Công an đang lấy ý kiến dự thảo QCVN …:2026/BCA để thay thế QCVN 06:2024/BCA. Những điểm chính:",
+"html"
+],
+[
+198,
+"Camera cửa kết hợp tốc độ xe từ thiết bị giám sát hành trình cho phép AI nhận biết cửa còn mở khi xe chạy. Với xe đã có cảm biến cửa, thiết bị Magiwan vẫn đấu nối được để dùng song song.",
+"html"
+],
+[
+199,
+"Camera cửa trượt",
+"html"
+],
+[
+200,
+"Camera hồng ngoại có lọc chói và mô hình AI được huấn luyện cho điều kiện đêm tại Việt Nam. Điều kiện cảnh báo dựa trên thời gian nhắm mắt liên tục, không dựa trên một khung hình.",
+"html"
+],
+[
+201,
+"Camera khoang có quay hành khách đang ngủ không, có vi phạm quyền riêng tư?",
+"html"
+],
+[
+202,
+"Camera khoang khách",
+"html"
+],
+[
+203,
+"Camera khoang khách Full HD",
+"html"
+],
+[
+204,
+"Camera khoang khách cho xe 8–29 chỗ.",
+"html"
+],
+[
+205,
+"Camera khoang khách cho xe trên 29 chỗ.",
+"html"
+],
+[
+206,
+"Camera khoang khách không gửi video liên tục. AI trên đầu ghi theo dõi lối đi và cửa, chỉ báo khi có sự cố.",
+"html"
+],
+[
+207,
+"Camera khoang không gửi video liên tục. AI trên đầu ghi theo dõi lối đi và cửa, chỉ báo khi có sự cố. Bắt buộc từ 01/01/2030.",
+"html"
+],
+[
+208,
+"Camera lùi cho xe giao hàng nội đô; ADAS cho xe chạy cao tốc, đường dài.",
+"html"
+],
+[
+209,
+"Camera lùi, ADAS (tuỳ chọn)",
+"html"
+],
+[
+210,
+"Camera người lái",
+"html"
+],
+[
+211,
+"Camera người lái cho xe dưới 8 chỗ, xe tải, xe nội bộ.",
+"html"
+],
+[
+212,
+"Camera người lái có quay cả hành khách ngồi ghế trước?",
+"html"
+],
+[
+213,
+"Camera người lái hồng ngoại",
+"html"
+],
+[
+214,
+"Camera người lái hồng ngoại lọc chói",
+"html"
+],
+[
+215,
+"Camera người lái theo mốc này",
+"html"
+],
+[
+216,
+"Camera người lái ≥ 3 ngày",
+"html"
+],
+[
+217,
+"Camera phía trước",
+"html"
+],
+[
+218,
+"Camera quay lối đi và cửa để phục vụ an toàn giao thông theo Nghị định. Dữ liệu chỉ được dùng đúng mục đích, không được dùng để xâm phạm đời tư. Doanh nghiệp cần thông báo cho hành khách bằng biển báo trên xe.",
+"html"
+],
+[
+219,
+"Camera trên xe phải tự nhận ra lái xe buồn ngủ",
+"html"
+],
+[
+220,
+"Camera điểm mù (BSD)",
+"html"
+],
+[
+221,
+"Che hoặc làm lệch camera là một trong 7 hành vi AI phát hiện. Nghị định cấm sửa, làm sai lệch dữ liệu từ thiết bị (Điều 11).",
+"html"
+],
+[
+222,
+"Che khuất hoặc làm lệch camera khoang khách",
+"html"
+],
+[
+223,
+"Che khuất hoặc làm lệch camera người lái",
+"html"
+],
+[
+224,
+"Chung một nền tảng",
+"html"
+],
+[
+225,
+"Chuẩn bị quy trình",
+"html"
+],
+[
+226,
+"Chuẩn bị quy trình đăng nhập lái xe cho tài xế thời vụ, tài xế thay ca.",
+"html"
+],
+[
+227,
+"Chú ý thời gian lái liên tục",
+"html"
+],
+[
+228,
+"Chọn cấu hình theo số chỗ và tải trọng, dùng chung nền tảng quản lý.",
+"html"
+],
+[
+229,
+"Chọn loại xe để xem các mốc áp dụng và cấu hình thiết bị Magiwan đề xuất.",
+"html"
+],
+[
+230,
+"Chọn một hành vi để xem điều kiện phát hiện và câu cảnh báo tiếng Việt mà thiết bị phải phát.",
+"html"
+],
+[
+231,
+"Chọn thiết bị nâng cấp được",
+"html"
+],
+[
+232,
+"Chọn đầu ghi 4 kênh có AI và cập nhật phần mềm từ xa, để năm 2029 chỉ cần gắn thêm camera khoang.",
+"html"
+],
+[
+233,
+"Chủ xe: 5 việc nên làm từ bây giờ",
+"html"
+],
+[
+234,
+"Chủ xe: việc nên làm từ bây giờ",
+"html"
+],
+[
+235,
+"Chức năng AI",
+"html"
+],
+[
+236,
+"Clip mô phỏng giao diện giám sát người lái (24 giây): mô hình khuôn mặt 3D, hướng đầu, độ mở mắt và 6 trạng thái. Không dùng hình người thật. Câu cảnh báo chỉ để minh hoạ.",
+"html"
+],
+[
+237,
+"Clip mô phỏng giao diện giám sát người lái. Không dùng hình người thật. Câu cảnh báo chỉ để minh hoạ.",
+"html"
+],
+[
+238,
+"Câu hỏi thường gặp",
+"html"
+],
+[
+239,
+"Còn 1121 ngày",
+"html"
+],
+[
+240,
+"Còn 1122 ngày",
+"html"
+],
+[
+241,
+"Còn 391 ngày",
+"html"
+],
+[
+242,
+"Còn 757 ngày",
+"html"
+],
+[
+243,
+"Có bộ xử lý AI, cập nhật mô hình từ xa, còn kênh cho camera khoang khách.",
+"html"
+],
+[
+244,
+"Có cần thay luôn thiết bị giám sát hành trình đang dùng?",
+"html"
+],
+[
+245,
+"Có thể, nhưng mọi thiết bị lắp mới hoặc thay thế từ 01/7/2027 đã phải đạt chuẩn mới. Nếu xe cần thay thiết bị trong giai đoạn 2027–2029, nên chọn loại có sẵn kênh khoang khách để không tốn hai lần.",
+"html"
+],
+[
+246,
+"Có. Mỗi lần đổi lái, người cầm lái phải đăng nhập bằng thẻ hoặc khuôn mặt để thời gian lái liên tục được tính đúng người.",
+"html"
+],
+[
+247,
+"Có. Xe vận tải nội bộ nằm trong danh sách của Điều 4 và phải có camera người lái từ 01/01/2028.",
+"html"
+],
+[
+248,
+"Căn cứ: Nghị định 319/2026/NĐ-CP ngày 13/8/2026 (Điều 4, 5, 6, 11, 12, 13); dự thảo QCVN …:2026/BCA. Điều kiện nhận diện, câu cảnh báo và thông số lấy theo bản dự thảo, có thể thay đổi. Thiết bị lắp đặt phải được chứng nhận hợp quy theo QCVN chính thức.",
+"html"
+],
+[
+249,
+"Căn cứ: Nghị định 319/2026/NĐ-CP ngày 13/8/2026 của Chính phủ; dự thảo QCVN …:2026/BCA về thiết bị giám sát hành trình, thiết bị ghi nhận hình ảnh người lái xe và khoang chở khách (Bộ Công an lấy ý kiến tháng 11/2026). Thông số kỹ thuật lấy theo bản dự thảo và có thể thay đổi. Mọi thiết bị lắp đặt phải được chứng nhận hợp quy theo QCVN chính thức.",
+"html"
+],
+[
+250,
+"Cảm biến nhiên liệu",
+"html"
+],
+[
+251,
+"Cảm biến nhiên liệu cho từng thùng",
+"html"
+],
+[
+252,
+"Cảm biến nhiên liệu, cảm biến nhiệt ẩm",
+"html"
+],
+[
+253,
+"Cảm biến nhiệt độ, độ ẩm ghi liên tục suốt chuyến, kèm trạng thái cửa thùng, máy lạnh, máy phát. Vượt ngưỡng là báo ngay; khi khách khiếu nại hàng hỏng, chủ xe có lịch sử nhiệt độ để đối chiếu. Xem thêm: <a href=\"https://magiwan.com/giai-phap-giam-sat-nhiet-do-do-am/\">Giải pháp giám sát nhiệt độ, độ ẩm</a>.",
+"html"
+],
+[
+254,
+"Cảm biến nhiệt độ, độ ẩm thùng hàng",
+"html"
+],
+[
+255,
+"Cảm biến điện dung, sai số dưới 3%",
+"html"
+],
+[
+256,
+"Cảnh báo tại xe",
+"html"
+],
+[
+257,
+"Cấp tài khoản quản trị cho Cục CSGT theo quy định. Doanh nghiệp theo dõi qua web và ứng dụng di động.",
+"html"
+],
+[
+258,
+"Cấu hình đề xuất",
+"html"
+],
+[
+259,
+"Cần cho xe giường nằm hai tầng hoặc xe dài: một camera không thấy hết lối đi vì bị giường tầng che.",
+"html"
+],
+[
+260,
+"Cần lộ trình cho đội xe của bạn?",
+"html"
+],
+[
+261,
+"Dán thông báo xe có camera giám sát trong khoang và chuẩn bị nội dung thông báo xử lý dữ liệu cá nhân cho tài xế, phụ xe.",
+"html"
+],
+[
+262,
+"Dán thông báo xe có camera và giải thích cho tài xế mục đích, thời hạn lưu dữ liệu.",
+"html"
+],
+[
+263,
+"Dùng điện thoại khi lái xe",
+"html"
+],
+[
+264,
+"Dùng đến hết <strong>31/12/2029</strong>",
+"html"
+],
+[
+265,
+"Dưới 3 giây, hợp taxi chạy ca nhiều tài xế trên một xe.",
+"html"
+],
+[
+266,
+"Dầu, nhiệt độ, độ ẩm",
+"html"
+],
+[
+267,
+"Dừng mua thiết bị chuẩn cũ",
+"html"
+],
+[
+268,
+"Dữ liệu phải lưu bao lâu",
+"html"
+],
+[
+269,
+"Dữ liệu về thẳng Cục CSGT",
+"html"
+],
+[
+270,
+"Dữ liệu đi từ thiết bị trên xe, qua nền tảng Magiwan, đến máy chủ Cục CSGT và người điều hành của doanh nghiệp.",
+"html"
+],
+[
+271,
+"Dữ liệu đi đâu, ai được xem",
+"html"
+],
+[
+272,
+"Dữ liệu được chuyển tiếp về máy chủ Cục CSGT theo giao thức Bộ Công an quy định. Bộ Xây dựng và cơ quan đường bộ dùng dữ liệu này để kiểm tra.",
+"html"
+],
+[
+273,
+"GNSS và 4G trong cùng thiết bị; anten đặt dưới kính lái, không bị phim cách nhiệt kim loại che.",
+"html"
+],
+[
+274,
+"GPS/GNSS, kết nối 4G trở lên. Ghi hành trình từng giây, gửi về máy chủ tối đa <span class=\"v\">30 giây</span>/lần khi xe chạy và <span class=\"v\">15 phút</span>/lần khi đỗ. Tự gửi bù khi mất sóng.",
+"html"
+],
+[
+275,
+"GSHT ≥ 30 ngày, camera ≥ 03 ngày",
+"html"
+],
+[
+276,
+"Giao người theo dõi cảnh báo trên nền tảng và quy định cách xử lý: gọi nhắc tài xế, đổi lái, ghi nhận vi phạm.",
+"html"
+],
+[
+277,
+"Giám sát hành trình tích hợp",
+"html"
+],
+[
+278,
+"Giám sát hành trình, 4G",
+"html"
+],
+[
+279,
+"Giám sát mở rộng",
+"html"
+],
+[
+280,
+"Giám sát mở rộng: nhiên liệu",
+"html"
+],
+[
+281,
+"Giám sát mở rộng: nhiên liệu, nhiệt độ và độ ẩm",
+"html"
+],
+[
+282,
+"Giải pháp Magiwan: AI trên xe, nền tảng tại Việt Nam",
+"html"
+],
+[
+283,
+"Giải pháp cho nhóm xe khác",
+"html"
+],
+[
+284,
+"Giải pháp theo Nghị định 319/2026",
+"html"
+],
+[
+285,
+"Giải pháp theo loại xe: Nghị định 319/2026 | Magiwan",
+"html"
+],
+[
+286,
+"Giọng nói tiếng Việt <span class=\"v\">65–90 dB</span>, xếp theo 13 mức ưu tiên. Báo trước 5 phút khi gần đủ 4 giờ lái liên tục.",
+"html"
+],
+[
+287,
+"Giữa kính lái, sau gương chiếu hậu, trong vùng gạt mưa. Nhìn thẳng mặt đường, cân chỉnh theo chiều rộng xe để cảnh báo va chạm, lệch làn đúng.",
+"html"
+],
+[
+288,
+"Giữa kính lái, sau gương chiếu hậu: nhìn đường và nhìn tài xế. Cabin rộng thì tách camera người lái lên trụ A bên lái.",
+"html"
+],
+[
+289,
+"Giữa kính lái, sau gương chiếu hậu; cân chỉnh theo chiều rộng cabin để cảnh báo va chạm, lệch làn.",
+"html"
+],
+[
+290,
+"Giữa kính lái, sau gương chiếu hậu; ghi hình làn đường làm bằng chứng khi va chạm.",
+"html"
+],
+[
+291,
+"Góc camera hướng vào tài xế và có thể thấy một phần ghế phụ. Nghị định cấm dùng dữ liệu để xâm phạm đời tư; doanh nghiệp nên dán thông báo trên xe.",
+"html"
+],
+[
+292,
+"Gắn trên thùng dầu, sai số dưới 3%; báo đổ dầu và hụt bất thường.",
+"html"
+],
+[
+293,
+"Gắn trực tiếp vào thùng, gửi mức dầu về qua thiết bị giám sát hành trình theo thời gian thực.",
+"html"
+],
+[
+294,
+"Gắn trực tiếp vào thùng, đo mức dầu và gửi về qua thiết bị giám sát hành trình theo thời gian thực.",
+"html"
+],
+[
+295,
+"Gắn ở gương hoặc hông cabin, nhìn dọc thân xe. Ưu tiên bên phải: xe tay lái thuận có điểm mù lớn nhất khi rẽ phải.",
+"html"
+],
+[
+296,
+"Gọi 1900 6061",
+"html"
+],
+[
+297,
+"Gửi về máy chủ",
+"html"
+],
+[
+298,
+"Hiển thị bản đồ và hành trình theo thời gian thực. Có trung tâm cảnh báo AI để xem lại video của từng sự kiện.",
+"html"
+],
+[
+299,
+"Hoạt động từ −10 đến 70°C, vỏ đạt IP51 và IK07, dùng được nguồn xe 12/24/36 V. Không mất video khi xe mất điện đột ngột.",
+"html"
+],
+[
+300,
+"Hành trình gửi tối đa 30 giây một lần khi xe chạy. Ảnh và video vi phạm gửi ngay khi phát hiện, qua máy chủ dịch vụ đặt tại Việt Nam.",
+"html"
+],
+[
+301,
+"Hành trình ≥ 30 ngày",
+"html"
+],
+[
+302,
+"Hành trình, camera người lái",
+"html"
+],
+[
+303,
+"Hành trình, người lái, khoang khách",
+"html"
+],
+[
+304,
+"Hành vi AI phải nhận diện",
+"html"
+],
+[
+305,
+"Hành vi AI ở ghế lái",
+"html"
+],
+[
+306,
+"Hành vi trong khoang chở khách",
+"html"
+],
+[
+307,
+"Hình 3D minh hoạ. Ảnh: Magiwan.",
+"html"
+],
+[
+308,
+"Hình mô phỏng camera chỉ mang tính minh hoạ. Biển số, tên và số giấy phép lái xe là dữ liệu mẫu.",
+"html"
+],
+[
+309,
+"Hình ảnh chỉ gửi đi khi có vi phạm hoặc hành vi mất an toàn, và là căn cứ để CSGT xử lý vi phạm. Dữ liệu không được dùng để xâm phạm đời tư. Video cũng là bằng chứng bảo vệ tài xế khi bị đổ lỗi.",
+"html"
+],
+[
+310,
+"Hình ảnh khuôn mặt và hành trình gắn với từng lái xe là dữ liệu cá nhân, trong đó có dữ liệu sinh trắc học. Magiwan thông báo và lấy đồng ý của lái xe, phân quyền truy cập, ghi nhật ký, mã hoá và xoá dữ liệu khi hết thời hạn lưu, theo Điều 6 khoản 4 Nghị định 319 và Luật Bảo vệ dữ liệu cá nhân.",
+"html"
+],
+[
+311,
+"Hình ảnh ≥ 03 ngày",
+"html"
+],
+[
+312,
+"Hình ảnh ≥ 10 ngày",
+"html"
+],
+[
+313,
+"Hướng dẫn lái xe đăng nhập, giao người theo dõi cảnh báo, chuẩn bị tài khoản cho CSGT và hồ sơ dữ liệu cá nhân.",
+"html"
+],
+[
+314,
+"Hạn 2030 còn xa, tôi có thể chờ đến 2029 mới lắp?",
+"html"
+],
+[
+315,
+"Hạn camera khoang khách",
+"html"
+],
+[
+316,
+"Hạn camera người lái",
+"html"
+],
+[
+317,
+"Hạn camera người lái xe nội bộ<b>01/01/2028</b>",
+"html"
+],
+[
+318,
+"Hạn chót của bạn",
+"html"
+],
+[
+319,
+"Hạn dùng thiết bị chuẩn cũ",
+"html"
+],
+[
+320,
+"Hạn dùng thiết bị chuẩn cũ<b>31/12/2029</b>",
+"html"
+],
+[
+321,
+"Hạn lắp camera khoang khách<b>01/01/2029</b>",
+"html"
+],
+[
+322,
+"Hạn lắp camera khoang khách<b>01/01/2030</b>",
+"html"
+],
+[
+323,
+"Hạn lắp camera người lái<b>01/01/2028</b>",
+"html"
+],
+[
+324,
+"Hạng mục",
+"html"
+],
+[
+325,
+"Hết hạn thiết bị cũ",
+"html"
+],
+[
+326,
+"Hộc kín dưới táp-lô hoặc dưới ghế phụ. Lắp trước 3 kênh, kênh khoang khách bổ sung trước 2030.",
+"html"
+],
+[
+327,
+"Hộc kín dưới táp-lô, thoáng, tránh nước. Anten 4G, GNSS đặt nơi thông thoáng; đi dây nguồn có cầu chì và khoá cổng.",
+"html"
+],
+[
+328,
+"Khi phát hiện, loa phát câu nhắc tiếng Việt và đầu ghi gửi ảnh kèm video ít nhất 10 giây về máy chủ ngay lúc đó.",
+"html"
+],
+[
+329,
+"Khu công nghiệp có nhiều xe đưa đón: gộp lịch lắp đặt với nhà xe thuê ngoài để đồng bộ thiết bị.",
+"html"
+],
+[
+330,
+"Khung hình mô phỏng góc nhìn của camera khoang khách gắn trần phía sau ghế lái: thấy trọn lối đi và hàng ghế đến cuối xe. Camera cửa lắp phía trên cửa lên xuống, nhìn xuống bậc. Ảnh nội thất xe 27 chỗ: Hoàng Gia Thịnh.",
+"html"
+],
+[
+331,
+"Khung theo dõi là mô phỏng trên ảnh thật. Điều kiện kích hoạt theo dự thảo QCVN, có thể thay đổi khi ban hành.",
+"html"
+],
+[
+332,
+"Không che, xoay hay rút nguồn camera",
+"html"
+],
+[
+333,
+"Không mua thêm thiết bị chỉ đạt chuẩn cũ: lắp hôm nay thì chậm nhất 31/12/2029 phải thay.",
+"html"
+],
+[
+334,
+"Không phải thay ngay. Theo Điều 13, thiết bị lắp trước 01/7/2027 theo QCVN 06:2024/BCA được dùng tiếp đến hết 31/12/2029. Tuy nhiên, khi lắp camera khoang khách trước 01/01/2029, nên thay luôn đầu ghi đạt chuẩn mới để chỉ phải làm một lần.",
+"html"
+],
+[
+335,
+"Không áp dụng cho xe chở hàng",
+"html"
+],
+[
+336,
+"Không áp dụng cho xe dưới 8 chỗ",
+"html"
+],
+[
+337,
+"Không đóng cửa khi xe đang chạy",
+"html"
+],
+[
+338,
+"Không. Nghị định không áp dụng cho phương tiện của quân đội, công an làm nhiệm vụ quốc phòng, an ninh.",
+"html"
+],
+[
+339,
+"Kiến trúc mô hình Edge AI và vòng đời cập nhật mô hình an toàn.",
+"html"
+],
+[
+340,
+"Kiểm kê từng xe: đầu ghi đang dùng còn bao nhiêu kênh trống, có bộ xử lý AI không. Thiết bị chỉ đạt QCVN 06:2024/BCA phải thay trước 31/12/2029.",
+"html"
+],
+[
+341,
+"Kiểm tra cảm biến nhiên liệu, nhiệt độ hiện có để chọn thiết bị đấu nối được, tránh bỏ phí đầu tư cũ.",
+"html"
+],
+[
+342,
+"Limousine, xe hợp đồng, xe du lịch",
+"html"
+],
+[
+343,
+"Limousine, xe hợp đồng, xe du lịch và xe trung chuyển có thời gian chuẩn bị dài nhất. Nhưng mọi thiết bị lắp mới hoặc thay từ 01/7/2027 đã phải theo chuẩn mới, nên chọn đúng đầu ghi ngay từ bây giờ để không phải mua hai lần.",
+"html"
+],
+[
+344,
+"Liệt kê xe dưới 8 chỗ đang kinh doanh vận tải, kể cả xe hợp đồng chạy qua ứng dụng nếu đăng ký kinh doanh vận tải.",
+"html"
+],
+[
+345,
+"Loa phát câu nhắc tiếng Việt khi phát hiện vi phạm. Thắt dây, cất điện thoại, hoặc tìm chỗ dừng nghỉ nếu đang buồn ngủ.",
+"html"
+],
+[
+346,
+"Loại xe",
+"html"
+],
+[
+347,
+"LÁI XE: NGUYỄN VĂN A",
+"html"
+],
+[
+348,
+"Lái xe buồn ngủ, mệt mỏi",
+"html"
+],
+[
+349,
+"Lên kế hoạch lắp camera khoang khách theo lịch bảo dưỡng của từng xe, xong trước quý IV/2028 để không dồn việc sát hạn 01/01/2029.",
+"html"
+],
+[
+350,
+"Lưu hành trình trên xe",
+"html"
+],
+[
+351,
+"Lưu hành trình ít nhất 1 năm và dữ liệu vi phạm ít nhất 3 tháng. Tự báo cho doanh nghiệp khi thiết bị ngừng truyền dữ liệu (Điều 11).",
+"html"
+],
+[
+352,
+"Lưu tối thiểu trên xe",
+"html"
+],
+[
+353,
+"Lưu video khoang trên xe",
+"html"
+],
+[
+354,
+"Lưu video người lái trên xe",
+"html"
+],
+[
+355,
+"Lập danh sách xe đang dùng thiết bị chuẩn cũ và năm hết hạn 31/12/2029, chia lịch thay dần theo kỳ bảo dưỡng.",
+"html"
+],
+[
+356,
+"Lập lộ trình chuyển đổi cho đội xe của bạn",
+"html"
+],
+[
+357,
+"Lắp gì, ở đâu trên xe",
+"html"
+],
+[
+358,
+"Lắp mới hoặc thay thiết bị phải theo chuẩn mới.",
+"html"
+],
+[
+359,
+"Lắp mới hoặc thay thiết bị phải theo chuẩn mới. Camera người lái theo mốc này.",
+"html"
+],
+[
+360,
+"Lắp mới theo chuẩn mới từ",
+"html"
+],
+[
+361,
+"Lắp trước hạn 01/01/2028 vài tháng để tài xế quen cảnh báo, tránh dồn lịch lắp đặt cuối năm 2027.",
+"html"
+],
+[
+362,
+"Lộ trình áp dụng theo Điều 12 và Điều 13 Nghị định 319/2026/NĐ-CP.",
+"html"
+],
+[
+363,
+"Lớp 1 – Thiết bị trên xe (Edge AI)",
+"html"
+],
+[
+364,
+"Lớp 2 – Nền tảng Magiwan (máy chủ dịch vụ tại Việt Nam)",
+"html"
+],
+[
+365,
+"Lớp 3 – Kết nối cơ quan quản lý",
+"html"
+],
+[
+366,
+"Magiwan khảo sát đội xe, đề xuất cấu hình theo từng loại xe và lộ trình đáp ứng Nghị định 319/2026/NĐ-CP.",
+"html"
+],
+[
+367,
+"Magiwan kiểm tra thiết bị đang lắp, xếp từng xe vào đúng mốc của Nghị định 319 và đề xuất cấu hình nâng cấp.",
+"html"
+],
+[
+368,
+"Mã hoá đường truyền <span class=\"v\">TLS 1.2+</span>, máy chủ đặt tại Việt Nam, đổi mật khẩu mặc định, khoá cổng kết nối. Mô hình AI chỉ cập nhật khi có chữ ký số và mã băm SHA-256.",
+"html"
+],
+[
+369,
+"Mã hoá đường truyền TLS 1.2 trở lên, máy chủ đặt tại Việt Nam, bắt buộc đổi mật khẩu mặc định, khoá cổng kết nối. Mô hình AI chỉ được cập nhật khi có chữ ký số và kiểm tra SHA-256.",
+"html"
+],
+[
+370,
+"Mô hình 3D minh hoạ. Vị trí thực tế do kỹ thuật viên khảo sát theo từng dòng xe. Ảnh: Magiwan.",
+"html"
+],
+[
+371,
+"Mô hình AI chạy ngay trên thiết bị (Edge AI), không cần gửi video liên tục lên máy chủ. Nhờ vậy, cảnh báo phát ra tại xe gần như tức thì và chi phí truyền dữ liệu thấp. Quá trình xử lý gồm ba bước. Đầu tiên, ảnh được tiền xử lý để quan sát rõ cả ngày lẫn đêm. Tiếp theo, các mô hình nhận dạng khuôn mặt, vật thể và tư thế. Cuối cùng, bộ luật sự kiện đối chiếu kết quả với tốc độ xe và ngưỡng thời gian trong QCVN, nhằm hạn chế cảnh báo sai.",
+"html"
+],
+[
+372,
+"Mô hình AI trên thiết bị",
+"html"
+],
+[
+373,
+"Mô phỏng: AI phát hiện lái xe nhắm mắt quá 2 giây khi xe đang chạy, lập tức phát cảnh báo bằng giọng nói tiếng Việt. Dòng chữ góc trên được chèn vào video theo yêu cầu của dự thảo QCVN.",
+"html"
+],
+[
+374,
+"Mốc thời gian cho taxi, xe công nghệ dưới 8 chỗ",
+"html"
+],
+[
+375,
+"Mốc thời gian cho xe khách 8–29 chỗ, limousine",
+"html"
+],
+[
+376,
+"Mốc thời gian cho xe nội bộ, cứu thương, cứu hộ",
+"html"
+],
+[
+377,
+"Mốc thời gian cho xe trên 29 chỗ",
+"html"
+],
+[
+378,
+"Mốc thời gian cho xe tải hàng hoá",
+"html"
+],
+[
+379,
+"Mốc thời gian cho xe đầu kéo, container",
+"html"
+],
+[
+380,
+"Mỗi lần đổi lái, người cầm lái đăng nhập để tính đúng thời gian lái liên tục.",
+"html"
+],
+[
+381,
+"Mỗi phiên bản mô hình mới phải đạt ngưỡng ≥ 90% về độ chính xác và tỉ lệ phát hiện, được ký số và kiểm tra mã băm SHA-256 trước khi cập nhật từ xa. Thiết bị cũng chặn việc hạ cấp về phiên bản cũ, đúng yêu cầu mục 2.1.7 của dự thảo QCVN.",
+"html"
+],
+[
+382,
+"Mỗi thùng một cảm biến nhiên liệu",
+"html"
+],
+[
+383,
+"Mỗi xe thuộc diện quản lý cần giám sát hành trình, camera người lái và camera khoang khách. Ba chức năng có thể gộp chung một bộ thiết bị.",
+"html"
+],
+[
+384,
+"Một AI Dashcam hai mắt giữa kính lái, sau gương chiếu hậu: mắt trước ghi đường, mắt trong nhìn tài xế và hàng ghế khách. Vùng màu: cam là camera người lái, xanh lam là camera khoang khách, xanh nhạt là vùng nhìn đường phía trước, xanh lục là camera cửa. Mô hình 3D minh hoạ nguyên tắc bố trí. Ảnh: Magiwan.",
+"html"
+],
+[
+385,
+"Một vụ tai nạn xe container thường kéo theo thiệt hại lớn về người, hàng và thời gian xe nằm bãi. Cảnh báo buồn ngủ, điểm mù và va chạm phía trước nhắm thẳng vào các nguyên nhân phổ biến này. Video sự kiện còn giúp chứng minh lỗi khi xảy ra va chạm với phương tiện khác.",
+"html"
+],
+[
+386,
+"Mức ưu tiên",
+"html"
+],
+[
+387,
+"Nghe cảnh báo và xử lý ngay",
+"html"
+],
+[
+388,
+"Nghị định 319 áp dụng cho xe kinh doanh vận tải, xe đầu kéo, xe cứu thương, xe cứu hộ và xe vận tải nội bộ, nhưng mỗi nhóm xe có mốc riêng. Chọn đúng loại xe để xem hạn chót, thiết bị cần lắp và những gì tài xế cần biết.",
+"html"
+],
+[
+389,
+"Nghị định 319/2026 · Taxi, xe công nghệ dưới 8 chỗ",
+"html"
+],
+[
+390,
+"Nghị định 319/2026 · Xe khách 8–29 chỗ, limousine",
+"html"
+],
+[
+391,
+"Nghị định 319/2026 · Xe khách trên 29 chỗ, xe giường nằm",
+"html"
+],
+[
+392,
+"Nghị định 319/2026 · Xe nội bộ, cứu thương, cứu hộ",
+"html"
+],
+[
+393,
+"Nghị định 319/2026 · Xe tải hàng hoá",
+"html"
+],
+[
+394,
+"Nghị định 319/2026 · Xe đầu kéo, container",
+"html"
+],
+[
+395,
+"Nghị định 319/2026/NĐ-CP và dự thảo QCVN của Bộ Công an",
+"html"
+],
+[
+396,
+"Nghị định 319/2026/NĐ-CP · Bản xem trước",
+"html"
+],
+[
+397,
+"Nghị định 319/2026: giải pháp quản lý phương tiện có AI | Magiwan",
+"html"
+],
+[
+398,
+"Nghị định có hiệu lực",
+"html"
+],
+[
+399,
+"Nghị định không phân biệt tải trọng với xe kinh doanh vận tải hàng hoá. Nếu xe đăng ký kinh doanh vận tải thì thuộc diện.",
+"html"
+],
+[
+400,
+"Nghị định yêu cầu ghi nhận được hình ảnh trong khoang và người lên, xuống xe. Với xe giường nằm hai tầng, một camera thường không thấy hết lối đi, nên cần khảo sát thực tế; thường phải tính 2 camera khoang cùng camera cửa.",
+"html"
+],
+[
+401,
+"Ngoài tuân thủ, chủ xe có thêm bằng chứng video khi va chạm, giảm tranh cãi với bảo hiểm và bên thứ ba. Dữ liệu nhiên liệu đi kèm hành trình giúp phát hiện hút trộm dầu; nhiệt độ thùng lạnh có lịch sử để đối chiếu khi khách hàng khiếu nại hàng hỏng.",
+"html"
+],
+[
+402,
+"Nguồn thường và tín hiệu khoá điện, có cầu chì; xe đỗ thiết bị vẫn gửi vị trí nên cần kiểm tra ắc quy.",
+"html"
+],
+[
+403,
+"Nguồn ảnh ghi dưới từng thẻ: ảnh của Magiwan, ảnh sản phẩm của hãng xe, ảnh Wikimedia Commons theo giấy phép. Ảnh dùng để minh hoạ loại xe, không thể hiện quan hệ giữa Magiwan và các hãng xe, nhà xe trong ảnh.",
+"html"
+],
+[
+404,
+"Nguồn ảnh ghi dưới từng ảnh. Ảnh chỉ để minh hoạ loại xe, không thể hiện quan hệ giữa Magiwan và hãng xe trong ảnh. Số liệu trong biểu đồ là minh hoạ.",
+"html"
+],
+[
+405,
+"Nguồn: Phụ lục C và Phụ lục D, dự thảo QCVN …:2026/BCA. Mỗi hành vi phải đạt tỉ lệ chính xác và tỉ lệ phát hiện từ 90% trở lên (mục 2.1.4).",
+"html"
+],
+[
+406,
+"Nhanh hơn với xe trực cấp cứu nhiều tài xế thay phiên.",
+"html"
+],
+[
+407,
+"Nhiệt độ, độ ẩm thùng hàng",
+"html"
+],
+[
+408,
+"Nhóm xe khác",
+"html"
+],
+[
+409,
+"Nhận diện lái xe",
+"html"
+],
+[
+410,
+"Nhắm mắt 0,0 s",
+"html"
+],
+[
+411,
+"Nếu là xe kinh doanh vận tải hành khách thì thuộc diện áp dụng, không phân biệt mùa vụ.",
+"html"
+],
+[
+412,
+"Nếu xe được dùng để kinh doanh vận tải hành khách thì thuộc diện. Xe chỉ dùng cá nhân thì không.",
+"html"
+],
+[
+413,
+"Nền tảng 5 tầng",
+"html"
+],
+[
+414,
+"Nền tảng chia 5 tầng, từ kết nối thiết bị đến người dùng. Bảo mật và bảo vệ dữ liệu cá nhân áp dụng ở mọi tầng.",
+"html"
+],
+[
+415,
+"Nền tảng chuyển tiếp dữ liệu về máy chủ Cục CSGT theo giao thức do Bộ Công an quy định. Dữ liệu tại đây được chia sẻ với Bộ Xây dựng và cơ quan quản lý đường bộ để kiểm tra, xử lý.",
+"html"
+],
+[
+416,
+"Nền tảng gồm 5 tầng, từ kết nối thiết bị đến người dùng. Bảo mật và bảo vệ dữ liệu cá nhân áp dụng ở mọi tầng.",
+"html"
+],
+[
+417,
+"Phát giọng nói tiếng Việt ở mức 65–90 dB, sắp theo 13 mức ưu tiên. Có cảnh báo quá tốc độ và cảnh báo trước 5 phút khi gần đủ 4 giờ lái liên tục.",
+"html"
+],
+[
+418,
+"Phát hiện khi",
+"html"
+],
+[
+419,
+"Phát lại mỗi 5 giây cho đến khi hành vi dừng",
+"html"
+],
+[
+420,
+"Phân biệt xe kinh doanh vận tải hàng hoá với xe chở hàng nội bộ của doanh nghiệp vì hai nhóm này khác nhóm quản lý (cùng mốc 01/01/2028 cho camera người lái).",
+"html"
+],
+[
+421,
+"Phân loại",
+"html"
+],
+[
+422,
+"Phân loại đội xe theo số chỗ không kể người lái, tách riêng xe dưới 8 chỗ vì mốc khác nhau.",
+"html"
+],
+[
+423,
+"Phía trên cửa trượt, nhìn xuống bậc lên xuống; kết hợp tốc độ xe để báo cửa mở khi đang chạy.",
+"html"
+],
+[
+424,
+"Phía trên cửa, nhìn xuống bậc lên xuống. Kết hợp tốc độ xe để biết cửa còn mở khi xe đã chạy.",
+"html"
+],
+[
+425,
+"Phần cứng",
+"html"
+],
+[
+426,
+"Quy định rõ việc đổi lái giữa đường: ai cầm lái người đó đăng nhập, để thời gian lái liên tục không bị tính sai.",
+"html"
+],
+[
+427,
+"Quản lý lái xe theo phiên đăng nhập, tính giờ lái liên tục và thời gian làm việc trong ngày.",
+"html"
+],
+[
+428,
+"Quản lý xe nội bộ, xe chuyên dùng và xe kinh doanh trên cùng tài khoản.",
+"html"
+],
+[
+429,
+"Quẹt thẻ RFID hoặc nhận diện khuôn mặt. Khuôn mặt phải chống giả mạo bằng ảnh, video, mặt nạ; nhận nhầm dưới <span class=\"v\">1%</span>, xử lý dưới <span class=\"v\">3 giây</span>.",
+"html"
+],
+[
+430,
+"Quẹt thẻ hoặc nhìn vào camera để nhận diện khuôn mặt. Thời gian lái liên tục và mọi sự kiện được tính cho đúng người đang cầm lái.",
+"html"
+],
+[
+431,
+"Rà soát đội xe",
+"html"
+],
+[
+432,
+"Rõ nét",
+"html"
+],
+[
+433,
+"Rơ moóc, sơ mi rơ moóc có phải lắp thiết bị?",
+"html"
+],
+[
+434,
+"Sau gương chiếu hậu, giữa kính lái: mắt trước nhìn đường, mắt hồng ngoại nhìn tài xế. Không che tầm nhìn người lái.",
+"html"
+],
+[
+435,
+"So với định mức theo tuyến; ghi lượng, giờ và vị trí mỗi lần đổ dầu.",
+"html"
+],
+[
+436,
+"So với định mức; ghi lượng, giờ và vị trí mỗi lần đổ dầu.",
+"html"
+],
+[
+437,
+"Số liệu minh hoạ.",
+"html"
+],
+[
+438,
+"Taxi truyền thống, taxi công nghệ và xe hợp đồng dưới 8 chỗ đặt qua ứng dụng như Grab đều là xe kinh doanh vận tải, nên chung một nghĩa vụ: không phải lắp camera khoang khách, nhưng phải có camera ghi hình người lái có AI. Với xe nhỏ, một AI Dashcam hai mắt gắn sau gương chiếu hậu là đủ, nếu chọn đúng loại.",
+"html"
+],
+[
+439,
+"Taxi và xe dưới 8 chỗ: bắt buộc camera người lái từ 01/01/2028 | Magiwan",
+"html"
+],
+[
+440,
+"Taxi, xe công nghệ dưới 8 chỗ phải có camera người lái từ <em>01/01/2028</em>",
+"html"
+],
+[
+441,
+"Taxi, xe hợp đồng dưới 8 chỗ",
+"html"
+],
+[
+442,
+"Theo dự thảo quy chuẩn, khi xe đỗ thiết bị vẫn gửi vị trí khoảng 15 phút một lần nên luôn cần nguồn điện. Đấu nguồn đúng kỹ thuật và kiểm tra ắc quy khi lắp để tránh hao bình.",
+"html"
+],
+[
+443,
+"Theo dự thảo quy chuẩn, thiết bị nhắc trước khi đủ 4 giờ lái liên tục và cảnh báo khi quá tốc độ quá 10 giây.",
+"html"
+],
+[
+444,
+"Theo mốc chung của Nghị định",
+"html"
+],
+[
+445,
+"Theo Điều 12 và Điều 13 Nghị định 319/2026/NĐ-CP. Thẻ tô cam là hạn chót của nhóm xe này.",
+"html"
+],
+[
+446,
+"Thiết bị",
+"html"
+],
+[
+447,
+"Thiết bị bắt buộc",
+"html"
+],
+[
+448,
+"Thiết bị cũ còn tốt, có nên chờ đến 2029 mới thay?",
+"html"
+],
+[
+449,
+"Thiết bị hiện có được dùng đến 31/12/2029. Nhưng nếu lắp camera người lái mới, nên dùng AI Dashcam tích hợp sẵn hành trình để gọn và chỉ phải làm một lần.",
+"html"
+],
+[
+450,
+"Thiết bị lắp mới, thay thế từ 01/7/2027 phải theo chuẩn mới",
+"html"
+],
+[
+451,
+"Thiết bị lắp theo QCVN 06:2024/BCA hết hạn sử dụng.",
+"html"
+],
+[
+452,
+"Thiết bị lắp trên xe đầu kéo, là phương tiện có người lái và động cơ. Rơ moóc không có người lái nên không lắp camera người lái.",
+"html"
+],
+[
+453,
+"Thiết bị phải tự phát hiện 10 hành vi nguy hiểm hoặc vi phạm, với tỉ lệ nhận diện đúng từ 90% trở lên, và cảnh báo ngay tại xe.",
+"html"
+],
+[
+454,
+"Thiết bị theo QCVN 06:2024/BCA chỉ dùng được đến hết 31/12/2029.",
+"html"
+],
+[
+455,
+"Thiết bị vẫn ghi nhận đầy đủ. Quyền ưu tiên của xe làm nhiệm vụ cấp cứu được xử lý theo luật giao thông, không phải theo thiết bị. Dữ liệu hành trình còn là bằng chứng xe đang làm nhiệm vụ.",
+"html"
+],
+[
+456,
+"Thiết bị đạt chuẩn còn mang lại lợi ích vượt ra ngoài việc tuân thủ. Cảnh báo buồn ngủ, mất tập trung, quá tốc độ và điểm mù giúp giảm nguy cơ tai nạn. Dữ liệu hành trình giúp tối ưu tuyến đường và nhiên liệu. Chấm điểm lái xe giúp doanh nghiệp đào tạo và giữ chân tài xế tốt.",
+"html"
+],
+[
+457,
+"Thiết bị đạt chuẩn mới cần làm được gì",
+"html"
+],
+[
+458,
+"Thu GPS/GNSS, kết nối 4G trở lên. Ghi hành trình từng giây, gửi về máy chủ không quá 30 giây/lần khi xe chạy và không quá 15 phút/lần khi xe đỗ. Khi mất sóng phải tự gửi bù dữ liệu.",
+"html"
+],
+[
+459,
+"Thành lập từ năm 2003, Magiwan chuyên cung cấp giải pháp giám sát và điều phối phương tiện. Giải pháp mới gồm ba lớp: thiết bị AI xử lý ngay trên xe, nền tảng quản lý do Magiwan vận hành tại Việt Nam, và kết nối dữ liệu về cơ quan quản lý.",
+"html"
+],
+[
+460,
+"Thành lập từ năm 2003, Magiwan chuyên cung cấp giải pháp giám sát và điều phối phương tiện. Giải pháp mới đặt AI ngay trên thiết bị. Thiết bị không cần gửi video liên tục, nên cảnh báo phát ra gần như tức thì và chi phí dữ liệu thấp. Phần quản lý, lưu trữ và kết nối với cơ quan chức năng do nền tảng Magiwan đảm nhận.",
+"html"
+],
+[
+461,
+"Thẻ RFID hoặc khuôn mặt",
+"html"
+],
+[
+462,
+"Thẻ RFID hoặc nhận diện khuôn mặt, hợp với tài xế thời vụ, đổi ca.",
+"html"
+],
+[
+463,
+"Thẻ RFID tại điểm xuất xe",
+"html"
+],
+[
+464,
+"Thống nhất quy định nội bộ về hút thuốc, dùng điện thoại trong cabin vì AI sẽ ghi nhận các hành vi này.",
+"html"
+],
+[
+465,
+"Thời hạn lưu trữ tối thiểu trên thiết bị, máy chủ dịch vụ và máy chủ Cục CSGT.",
+"html"
+],
+[
+466,
+"Thời hạn tối thiểu theo Điều 6 Nghị định 319. Thang thời gian dạng logarit để thấy được cả mốc 3 ngày lẫn 3 năm.",
+"html"
+],
+[
+467,
+"Tiêu hao thực tế từng chuyến",
+"html"
+],
+[
+468,
+"Toàn hệ thống",
+"html"
+],
+[
+469,
+"Trần xe phía sau ghế lái, nhìn dọc lối đi về cuối xe. Với limousine, khảo sát trước khi bọc trần.",
+"html"
+],
+[
+470,
+"Trần xe phía đầu, nhìn dọc lối đi về cuối xe. Thấy được lối đi và người lên xuống ở cửa trước.",
+"html"
+],
+[
+471,
+"Trống",
+"html"
+],
+[
+472,
+"Trụ A bên lái hoặc táp-lô, nhìn thẳng mặt tài xế; thấy rõ mắt, miệng và hai tay trên vô lăng.",
+"html"
+],
+[
+473,
+"Trụ A bên lái hoặc táp-lô, nhìn thẳng vào mặt. Phải thấy rõ mắt, miệng và cả hai tay trên vô lăng, không bị vô lăng hay tấm che nắng che khuất.",
+"html"
+],
+[
+474,
+"Trụ A bên lái, nhìn thẳng mặt tài xế; lọc chói đèn pha xe ngược chiều khi chạy đêm.",
+"html"
+],
+[
+475,
+"Tuỳ chọn thêm trên cùng đầu ghi. Không bắt buộc theo Nghị định 319, nhưng là chi phí lớn nhất của xe chạy tuyến dài.",
+"html"
+],
+[
+476,
+"Tuỳ chọn thêm trên cùng đầu ghi. Không bắt buộc theo Nghị định 319, nhưng thường là khoản chi lớn nhất của đội xe.",
+"html"
+],
+[
+477,
+"Tài xế chạy đêm hay bị cảnh báo sai khi nheo mắt vì đèn pha?",
+"html"
+],
+[
+478,
+"Tài xế ngồi bên trái (phía khuất), camera người lái đặt trên táp-lô trước mặt tài xế; camera khoang gắn trần sau ghế lái, nhìn dọc lối đi. Vùng màu: cam là camera người lái, xanh lam là camera khoang khách, xanh nhạt là vùng nhìn đường phía trước, xanh lục là camera cửa. Mô hình 3D minh hoạ nguyên tắc bố trí. Ảnh: Magiwan.",
+"html"
+],
+[
+479,
+"Tài xế phụ có cần đăng nhập?",
+"html"
+],
+[
+480,
+"Tài xế quẹt thẻ khi nhận xe; đổi lái giữa đường phải đăng nhập lại.",
+"html"
+],
+[
+481,
+"Tài xế: 5 điều cần biết",
+"html"
+],
+[
+482,
+"Tách danh sách xe theo ba nhóm: cứu thương, cứu hộ, xe vận tải nội bộ, vì mốc khác nhau.",
+"html"
+],
+[
+483,
+"Tích hợp trong đầu ghi; đấu qua RS232/CAN/IO để giữ cảm biến đang có.",
+"html"
+],
+[
+484,
+"Tóm tắt từ dự thảo QCVN …:2026/BCA, văn bản sẽ thay thế QCVN 06:2024/BCA. Thông số có thể thay đổi khi ban hành chính thức.",
+"html"
+],
+[
+485,
+"Tối thiểu 1080p, 15 khung hình/giây, quan sát được khoang khách và cửa lên xuống. Mỗi sự kiện gồm 01 ảnh 1920×1080 và video ít nhất 10 giây.",
+"html"
+],
+[
+486,
+"Tối thiểu 720p, 10 khung hình/giây, quay được cả ngày và đêm. Mỗi sự kiện gồm 01 ảnh 1280×720 và đoạn video dài ít nhất 10 giây.",
+"html"
+],
+[
+487,
+"Tối thiểu <span class=\"v\">1080p</span>, <span class=\"v\">15 hình/giây</span>, thấy rõ lối đi và cửa lên xuống.",
+"html"
+],
+[
+488,
+"Tối thiểu <span class=\"v\">720p</span>, <span class=\"v\">10 hình/giây</span>, quan sát được ngày và đêm. Mỗi sự kiện gồm 1 ảnh và video dài ít nhất <span class=\"v\">10 giây</span>.",
+"html"
+],
+[
+489,
+"Từ 01/7/2027 (Điều 12 không lùi hạn cho nhóm này)",
+"html"
+],
+[
+490,
+"Ví dụ câu cảnh báo",
+"html"
+],
+[
+491,
+"Ví dụ câu loa phát khi phát hiện khách ở lối đi",
+"html"
+],
+[
+492,
+"Vị trí lắp minh hoạ, ảnh không phải xe đã lắp thiết bị Magiwan. Ảnh ghép. Xe 16 chỗ: EurovisionNim, <a href=\"https://commons.wikimedia.org/wiki/File:2006-2012_Ford_Transit_(VM)_LX_van_(2015-12-23)_01.jpg\" rel=\"noopener\" target=\"_blank\">Wikimedia Commons</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0\" rel=\"noopener\" target=\"_blank\">CC BY-SA 4.0</a> (đã chỉnh sửa: cắt khung, thêm logo Magiwan). Xe 27 chỗ: tư liệu Magiwan (đã thêm logo)",
+"html"
+],
+[
+493,
+"Vị trí lắp minh hoạ, ảnh không phải xe đã lắp thiết bị Magiwan. Ảnh ghép. Ảnh GrabCar Hyundai Ioniq điện, sử dụng với sự đồng ý của Grab (đã thêm logo Magiwan). Taxi: tư liệu Magiwan (đã thêm logo)",
+"html"
+],
+[
+494,
+"Vị trí lắp minh hoạ, ảnh không phải xe đã lắp thiết bị Magiwan. Ảnh: Ilya Plekhanov, <a href=\"https://commons.wikimedia.org/wiki/File:Howo_A7_in_Vietnam_01.JPG\" rel=\"noopener\" target=\"_blank\">Wikimedia Commons</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0\" rel=\"noopener\" target=\"_blank\">CC BY-SA 4.0</a> (đã chỉnh sửa: cắt khung, thêm logo Magiwan)",
+"html"
+],
+[
+495,
+"Vị trí lắp minh hoạ, ảnh không phải xe đã lắp thiết bị Magiwan. Ảnh: Ilya Plekhanov, <a href=\"https://commons.wikimedia.org/wiki/File:Thaco_Ollin_250_in_Vietnam.jpg\" rel=\"noopener\" target=\"_blank\">Wikimedia Commons</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0\" rel=\"noopener\" target=\"_blank\">CC BY-SA 4.0</a> (đã chỉnh sửa: cắt khung, thêm logo Magiwan)",
+"html"
+],
+[
+496,
+"Vị trí lắp minh hoạ, ảnh không phải xe đã lắp thiết bị Magiwan. Ảnh: Syced, <a href=\"https://commons.wikimedia.org/wiki/File:Ambulance_in_Saigon_near_district_4_hospital.jpg\" rel=\"noopener\" target=\"_blank\">Wikimedia Commons</a>, <a href=\"https://creativecommons.org/publicdomain/zero/1.0/deed.vi\" rel=\"noopener\" target=\"_blank\">CC0</a> (đã chỉnh sửa: cắt khung, thay chữ trên cửa bằng logo Magiwan)",
+"html"
+],
+[
+497,
+"Vị trí lắp quyết định AI nhận diện đúng hay sai. Kỹ thuật viên khảo sát theo từng dòng xe trước khi lắp.",
+"html"
+],
+[
+498,
+"Với bệnh viện, đơn vị cứu hộ: phân công người nhận cảnh báo và người cấp tài khoản truy cập cho CSGT khi được yêu cầu.",
+"html"
+],
+[
+499,
+"Với taxi chạy ca, đăng ký khuôn mặt cho mọi tài xế để dữ liệu ghi đúng người lái từng ca.",
+"html"
+],
+[
+500,
+"Với taxi và xe hợp đồng, tranh chấp với hành khách và va quẹt nhỏ là chuyện hằng ngày. Camera phía trước ghi lại diễn biến, camera người lái chứng minh tài xế tập trung, thắt dây an toàn. Chấm điểm lái xe hằng tuần giúp hãng thưởng đúng người và giảm chi phí sửa chữa.",
+"html"
+],
+[
+501,
+"Với xe limousine nội thất cao cấp, khảo sát vị trí camera trần trước khi bọc trần, tránh phải tháo nội thất.",
+"html"
+],
+[
+502,
+"Xe 8–29 chỗ phải có camera khoang khách trước <em>01/01/2030</em>",
+"html"
+],
+[
+503,
+"Xe chạy đêm đường dài là nơi rủi ro buồn ngủ cao nhất. Cảnh báo giọng nói ngay khi tài xế nhắm mắt quá 2 giây cho cơ hội can thiệp sớm hơn nhiều so với xem lại camera sau chuyến. Camera khoang khách cũng là bằng chứng khi có tranh chấp hành lý, va chạm với hành khách hay khiếu nại về nhân viên.",
+"html"
+],
+[
+504,
+"Xe con, xe cứu thương, cứu hộ: sau gương chiếu hậu, nhìn đường và nhìn tài xế.",
+"html"
+],
+[
+505,
+"Xe cá nhân của tài xế chạy hợp đồng có phải lắp không?",
+"html"
+],
+[
+506,
+"Xe cấp cứu và cứu hộ thường chạy nhanh, đường đông, tài xế làm ca dài. Cảnh báo thời gian lái liên tục và buồn ngủ giúp người quản lý sắp ca hợp lý. Với xe đưa đón công nhân, dữ liệu hành trình còn giúp kiểm soát đúng tuyến, đúng giờ và chi phí nhiên liệu.",
+"html"
+],
+[
+507,
+"Xe của bạn phải lắp gì, và khi nào?",
+"html"
+],
+[
+508,
+"Xe của bạn phải lắp gì, và trước ngày nào?",
+"html"
+],
+[
+509,
+"Xe của lực lượng vũ trang có áp dụng?",
+"html"
+],
+[
+510,
+"Xe của tôi đã có camera người lái theo quy định cũ, có phải thay ngay không?",
+"html"
+],
+[
+511,
+"Xe cứu thương đang làm nhiệm vụ chạy quá tốc độ thì sao?",
+"html"
+],
+[
+512,
+"Xe cứu thương, cứu hộ",
+"html"
+],
+[
+513,
+"Xe cứu thương, cứu hộ cần chuẩn bị xong trước 01/7/2027 nếu lắp mới hoặc thay thiết bị.",
+"html"
+],
+[
+514,
+"Xe cứu thương, cứu hộ, xe nội bộ",
+"html"
+],
+[
+515,
+"Xe du lịch chỉ chạy mùa cao điểm có phải lắp không?",
+"html"
+],
+[
+516,
+"Xe giường nằm cần bao nhiêu camera khoang khách?",
+"html"
+],
+[
+517,
+"Xe giường nằm, xe khách tuyến, xe buýt lớn",
+"html"
+],
+[
+518,
+"Xe hai thùng dầu cần hai cảm biến nhiên liệu; hệ thống cộng tổng và báo hụt từng thùng.",
+"html"
+],
+[
+519,
+"Xe hợp đồng và limousine thường chạy theo lịch khách, nhiều chuyến ngắn trong ngày. Cảnh báo thắt dây an toàn, mở cửa khi xe chạy và quá tốc độ giúp giảm sự cố nhỏ nhưng dễ thành khiếu nại. Video sự kiện 10 giây gửi ngay về điện thoại chủ xe giúp xử lý tranh chấp với khách nhanh hơn.",
+"html"
+],
+[
+520,
+"Xe khách 8–29 chỗ",
+"html"
+],
+[
+521,
+"Xe khách 8–29 chỗ và limousine: lộ trình camera AI đến 01/01/2030 | Magiwan",
+"html"
+],
+[
+522,
+"Xe khách dưới 8 chỗ",
+"html"
+],
+[
+523,
+"Xe khách dưới 8 chỗ, xe hợp đồng nhỏ",
+"html"
+],
+[
+524,
+"Xe khách trên 29 chỗ",
+"html"
+],
+[
+525,
+"Xe khách trên 29 chỗ và xe giường nằm: lắp camera khoang khách AI trước 01/01/2029 | Magiwan",
+"html"
+],
+[
+526,
+"Xe khách trên 29 chỗ, giường nằm, xe buýt",
+"html"
+],
+[
+527,
+"Xe khách tuyến cố định, xe giường nằm và xe buýt lớn là nhóm phải lắp nhiều thiết bị nhất. Ngoài giám sát hành trình và camera người lái, xe cần thêm camera trong khoang có AI để biết cửa mở khi xe chạy hay có khách nằm ở lối đi.",
+"html"
+],
+[
+528,
+"Xe mới mua hoặc thiết bị hỏng cần thay từ 01/7/2027 thì lắp luôn loại đạt chuẩn mới.",
+"html"
+],
+[
+529,
+"Xe nào đến kỳ thay thiết bị trong năm 2027–2028 thì chọn luôn đầu ghi có sẵn kênh khoang khách, tránh phải đi dây và lắp lại hai lần.",
+"html"
+],
+[
+530,
+"Xe nội bộ của doanh nghiệp không kinh doanh vận tải có phải lắp?",
+"html"
+],
+[
+531,
+"Xe nội bộ, cứu thương, cứu hộ: <em>hai mốc</em> cần nhớ",
+"html"
+],
+[
+532,
+"Xe nội bộ: camera người lái",
+"html"
+],
+[
+533,
+"Xe trên 29 chỗ phải có camera khoang khách trước <em>01/01/2029</em>",
+"html"
+],
+[
+534,
+"Xe tải hàng hoá: lắp camera người lái AI trước 01/01/2028 | Magiwan",
+"html"
+],
+[
+535,
+"Xe tải kinh doanh",
+"html"
+],
+[
+536,
+"Xe tải kinh doanh vận tải hàng hoá (trừ đầu kéo) phải lắp thiết bị ghi hình người lái từ 01/01/2028. Đây là dịp nâng cấp cả hệ thống: một đầu ghi vừa đáp ứng quy định, vừa giữ được cảm biến nhiên liệu, nhiệt độ đang dùng.",
+"html"
+],
+[
+537,
+"Xe tải nhỏ dưới 1 tấn có phải lắp không?",
+"html"
+],
+[
+538,
+"Xe tải phải có camera người lái AI từ <em>01/01/2028</em>",
+"html"
+],
+[
+539,
+"Xe tải thùng, xe tải lạnh, xe giao hàng",
+"html"
+],
+[
+540,
+"Xe tải, xe đầu kéo",
+"html"
+],
+[
+541,
+"Xe vận tải nội bộ",
+"html"
+],
+[
+542,
+"Xe vận tải nội bộ, xe cứu thương, xe cứu hộ: những mốc cần nhớ theo Nghị định 319 | Magiwan",
+"html"
+],
+[
+543,
+"Xe đang đỗ, máy tắt mà mức dầu giảm: chủ xe nhận cảnh báo trên điện thoại.",
+"html"
+],
+[
+544,
+"Xe đưa đón công nhân cỡ lớn: chừa kênh camera khoang khi có hướng dẫn chính thức.",
+"html"
+],
+[
+545,
+"Xe đưa đón, xe cứu thương, cứu hộ",
+"html"
+],
+[
+546,
+"Xe đầu kéo",
+"html"
+],
+[
+547,
+"Xe đầu kéo, container không có mốc lùi riêng trong Điều 12. Lắp mới hoặc thay thiết bị từ 01/7/2027 phải theo chuẩn mới; thiết bị đang dùng theo chuẩn cũ chạy tiếp đến hết 31/12/2029. Nên chuyển sớm vì đây là nhóm xe chạy đêm, đường dài và có điểm mù lớn.",
+"html"
+],
+[
+548,
+"Xe đầu kéo, container: chuẩn mới từ 01/07/2027, thiết bị cũ dùng đến hết 2029 | Magiwan",
+"html"
+],
+[
+549,
+"Xe đầu kéo: lắp mới theo chuẩn từ <em>01/07/2027</em>, thiết bị cũ dùng đến 31/12/2029",
+"html"
+],
+[
+550,
+"Xem thêm: <a href=\"https://magiwan.com/giam-sat-nhien-lieu-bang-cam-bien-dien-dung/\">Giám sát nhiên liệu bằng cảm biến điện dung</a>",
+"html"
+],
+[
+551,
+"Xếp từng xe vào nhóm và mốc áp dụng 2027, 2028, 2029, 2030.",
+"html"
+],
+[
+552,
+"Yêu cầu chính (dự thảo)",
+"html"
+],
+[
+553,
+"Áp dụng",
+"html"
+],
+[
+554,
+"Điều 4, Nghị định 319",
+"html"
+],
+[
+555,
+"Điều 5, Nghị định 319 và Phụ lục C dự thảo QCVN",
+"html"
+],
+[
+556,
+"Điều 6, Nghị định 319 và mục 2.1.6 dự thảo QCVN",
+"html"
+],
+[
+557,
+"Điều kiện kích hoạt theo dự thảo QCVN, có thể thay đổi khi ban hành.",
+"html"
+],
+[
+558,
+"Đã đóng",
+"html"
+],
+[
+559,
+"Đó là một trong những yêu cầu mới. Từ 01/7/2027, xe kinh doanh vận tải phải có thiết bị giám sát hành trình, camera người lái và camera khoang khách. Thiết bị phải dùng AI để tự phát hiện vi phạm, cảnh báo bằng tiếng Việt và gửi dữ liệu về Cục Cảnh sát giao thông.",
+"html"
+],
+[
+560,
+"Đăng nhập bằng khuôn mặt",
+"html"
+],
+[
+561,
+"Đăng nhập bằng thẻ RFID hoặc nhận diện khuôn mặt. Nhận diện khuôn mặt phải chống giả mạo, nhận nhầm người dưới 1%, xử lý dưới 3 giây.",
+"html"
+],
+[
+562,
+"Đăng nhập lái xe",
+"html"
+],
+[
+563,
+"Đăng nhập trước khi chạy, đăng xuất khi giao xe",
+"html"
+],
+[
+564,
+"Được phép chờ. Nhưng thay dần từ 2027–2028 giúp chia nhỏ chi phí, tránh thiếu thiết bị và lịch lắp đặt dồn vào cuối năm 2029.",
+"html"
+],
+[
+565,
+"Đấu nguồn đúng kỹ thuật",
+"html"
+],
+[
+566,
+"Đầu ghi AI MDVR 4 kênh",
+"html"
+],
+[
+567,
+"Đầu kéo, container, sơ mi rơ moóc",
+"html"
+],
+[
+568,
+"Đầu đọc thẻ RFID",
+"html"
+],
+[
+569,
+"Đặt phía sau thùng hàng, sát vách sau, tránh luồng gió thổi thẳng từ dàn lạnh; kèm cảm biến cửa thùng.",
+"html"
+],
+[
+570,
+"Đặt trong cabin, thoáng, tránh nước; tích hợp hành trình và 4G.",
+"html"
+],
+[
+571,
+"Đề nghị hành khách về đúng chỗ ngồi.",
+"html"
+],
+[
+572,
+"Định danh lái xe",
+"html"
+],
+[
+573,
+"Định vị &amp; truyền dữ liệu",
+"html"
+],
+[
+574,
+"Định vị và truyền dữ liệu",
+"html"
+],
+[
+575,
+"Ưu tiên ADAS và BSD cho xe chạy nội đô, cảng, khu công nghiệp đông xe máy.",
+"html"
+],
+[
+576,
+"Ưu tiên lắp trước cho xe chạy đêm, chạy tuyến dài.",
+"html"
+],
+[
+577,
+"Ảnh ghép. Xe 16 chỗ: EurovisionNim, <a href=\"https://commons.wikimedia.org/wiki/File:2006-2012_Ford_Transit_(VM)_LX_van_(2015-12-23)_01.jpg\" rel=\"noopener\" target=\"_blank\">Wikimedia Commons</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0\" rel=\"noopener\" target=\"_blank\">CC BY-SA 4.0</a> (đã chỉnh sửa: cắt khung, thêm logo Magiwan). Xe 27 chỗ: tư liệu Magiwan (đã thêm logo)",
+"html"
+],
+[
+578,
+"Ảnh ghép. Ảnh GrabCar Hyundai Ioniq điện, sử dụng với sự đồng ý của Grab (đã thêm logo Magiwan). Taxi: tư liệu Magiwan (đã thêm logo)",
+"html"
+],
+[
+579,
+"Ảnh xe thật đang bổ sung",
+"html"
+],
+[
+580,
+"Ảnh xe từ Wikimedia Commons, dùng theo giấy phép ghi dưới ảnh, chỉ để minh hoạ loại xe. Biển số, tên lái xe trong hình mô phỏng là dữ liệu mẫu.",
+"html"
+],
+[
+581,
+"Ảnh xe đang cập nhật",
+"html"
+],
+[
+582,
+"Ảnh được tiền xử lý để rõ cả ngày lẫn đêm, rồi đưa qua các mô hình nhận dạng khuôn mặt, vật thể, tư thế. Bộ luật sự kiện đối chiếu kết quả với tốc độ xe và ngưỡng thời gian để hạn chế cảnh báo sai. Mỗi phiên bản mô hình mới phải đạt ngưỡng 90%, được ký số và không cho hạ cấp.",
+"html"
+],
+[
+583,
+"Ảnh: Ilya Plekhanov, <a href=\"https://commons.wikimedia.org/wiki/File:Howo_A7_in_Vietnam_01.JPG\" rel=\"noopener\" target=\"_blank\">Wikimedia Commons</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0\" rel=\"noopener\" target=\"_blank\">CC BY-SA 4.0</a> (đã chỉnh sửa: cắt khung, thêm logo Magiwan)",
+"html"
+],
+[
+584,
+"Ảnh: Ilya Plekhanov, <a href=\"https://commons.wikimedia.org/wiki/File:Thaco_Ollin_250_in_Vietnam.jpg\" rel=\"noopener\" target=\"_blank\">Wikimedia Commons</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0\" rel=\"noopener\" target=\"_blank\">CC BY-SA 4.0</a> (đã chỉnh sửa: cắt khung, thêm logo Magiwan)",
+"html"
+],
+[
+585,
+"Ảnh: Magiwan",
+"html"
+],
+[
+586,
+"Ảnh: Syced, <a href=\"https://commons.wikimedia.org/wiki/File:Ambulance_in_Saigon_near_district_4_hospital.jpg\" rel=\"noopener\" target=\"_blank\">Wikimedia Commons</a>, <a href=\"https://creativecommons.org/publicdomain/zero/1.0/deed.vi\" rel=\"noopener\" target=\"_blank\">CC0</a> (đã chỉnh sửa: cắt khung, thay chữ trên cửa bằng logo Magiwan)",
+"html"
+],
+[
+587,
+"Ở vị trí lái xe",
+"html"
+],
+[
+588,
+"“Bạn đang buồn ngủ. Hãy dừng xe nghỉ ngơi.”",
+"html"
+],
+[
+589,
+"“Camera đang bị che. Hãy kiểm tra camera.”",
+"html"
+],
+[
+590,
+"“Cửa xe đang mở. Đề nghị đóng cửa.”",
+"html"
+],
+[
+591,
+"“Hãy giữ hai tay trên vô lăng.”",
+"html"
+],
+[
+592,
+"“Không hút thuốc khi lái xe.”",
+"html"
+],
+[
+593,
+"“Không sử dụng điện thoại khi lái xe.”",
+"html"
+],
+[
+594,
+"“Vui lòng thắt dây an toàn.”",
+"html"
+],
+[
+595,
+"“Đề nghị hành khách về đúng chỗ ngồi.”",
+"html"
+],
+[
+596,
+"≥ 10 ngày",
+"html"
+],
+[
+597,
+"≥ 3 ngày",
+"html"
+],
+[
+598,
+"≥ 30 ngày",
+"html"
+],
+[
+599,
+"1 ngày",
+"js"
+],
+[
+600,
+"1 năm",
+"js"
+],
+[
+601,
+"1 tháng",
+"js"
+],
+[
+602,
+"1 tuần",
+"js"
+],
+[
+603,
+"10 ngày",
+"js"
+],
+[
+604,
+"3 ngày",
+"js"
+],
+[
+605,
+"3 năm",
+"js"
+],
+[
+606,
+"3 tháng",
+"js"
+],
+[
+607,
+"30 ngày",
+"js"
+],
+[
+608,
+"AI Dashcam 2 camera hoặc AI MDVR theo số chỗ",
+"js"
+],
+[
+609,
+"AI Dashcam 2 camera: phía trước và người lái",
+"js"
+],
+[
+610,
+"AI MDVR 4 kênh",
+"js"
+],
+[
+611,
+"AI MDVR 6–8 kênh",
+"js"
+],
+[
+612,
+"Buông cả hai tay khỏi vô lăng",
+"js"
+],
+[
+613,
+"Buồn ngủ, mệt mỏi, mất tập trung",
+"js"
+],
+[
+614,
+"Camera ghi hình khoang khách có vấn đề",
+"js"
+],
+[
+615,
+"Camera ghi hình lái xe có vấn đề",
+"js"
+],
+[
+616,
+"Camera khoang khách bắt buộc trước 01/01/2029",
+"js"
+],
+[
+617,
+"Camera người lái bắt buộc từ 01/01/2028.",
+"js"
+],
+[
+618,
+"Camera người lái theo mốc chung 01/7/2027 (Điều 12 khoản 1).",
+"js"
+],
+[
+619,
+"Camera người lái, khoang khách, các cửa, phía trước",
+"js"
+],
+[
+620,
+"Camera người lái, khoang khách, cửa lên xuống, phía trước",
+"js"
+],
+[
+621,
+"Camera điểm mù (BSD) hai bên cabin",
+"js"
+],
+[
+622,
+"Che, xoay lệch camera khoang khách",
+"js"
+],
+[
+623,
+"Che, xoay lệch camera người lái",
+"js"
+],
+[
+624,
+"Cảm biến cửa, ADAS và camera điểm mù (BSD)",
+"js"
+],
+[
+625,
+"Cảnh báo giọng nói tiếng Việt theo 13 mức ưu tiên",
+"js"
+],
+[
+626,
+"Cầm và sử dụng điện thoại",
+"js"
+],
+[
+627,
+"Cửa chưa đóng hoàn toàn",
+"js"
+],
+[
+628,
+"Dùng chung nền tảng quản lý với đội xe kinh doanh",
+"js"
+],
+[
+629,
+"Dùng chân điều khiển vô lăng",
+"js"
+],
+[
+630,
+"Dữ liệu vi phạm",
+"js"
+],
+[
+631,
+"Ghi liên tục, 1080p",
+"js"
+],
+[
+632,
+"Ghi liên tục, 720p",
+"js"
+],
+[
+633,
+"Giám sát hành trình tích hợp, 4G, GNSS",
+"js"
+],
+[
+634,
+"Gây mất an toàn",
+"js"
+],
+[
+635,
+"Hành khách ngồi, nằm trên lối đi",
+"js"
+],
+[
+636,
+"Hành trình",
+"js"
+],
+[
+637,
+"Hút thuốc khi lái xe",
+"js"
+],
+[
+638,
+"Khách ngồi, nằm trên lối đi",
+"js"
+],
+[
+639,
+"Không thuộc diện lắp camera khoang khách.",
+"js"
+],
+[
+640,
+"Không thắt dây an toàn",
+"js"
+],
+[
+641,
+"Không đóng cửa lên, xuống",
+"js"
+],
+[
+642,
+"Lái xe buông hai tay",
+"js"
+],
+[
+643,
+"Lái xe hút thuốc lá",
+"js"
+],
+[
+644,
+"Lái xe không thắt dây an toàn",
+"js"
+],
+[
+645,
+"Lái xe sử dụng điện thoại",
+"js"
+],
+[
+646,
+"Ngay lập tức: 1 ảnh từ 1280×720 và video từ 10 giây, kèm dữ liệu hành trình.",
+"js"
+],
+[
+647,
+"Ngay lập tức: 1 ảnh từ 1920×1080 và video từ 10 giây, kèm dữ liệu hành trình.",
+"js"
+],
+[
+648,
+"Nghị định 319 đã có hiệu lực từ 01/7/2027",
+"js"
+],
+[
+649,
+"Nhắm mắt ",
+"js"
+],
+[
+650,
+"Nhắm mắt 2,4 s",
+"js"
+],
+[
+651,
+"Phát 3 lần, mỗi lần cách nhau 5 giây",
+"js"
+],
+[
+652,
+"Sẵn kênh camera khoang khách trước hạn 01/01/2030",
+"js"
+],
+[
+653,
+"Trong khoang khách",
+"js"
+],
+[
+654,
+"Tuỳ chọn: ADAS cảnh báo va chạm, lệch làn",
+"js"
+],
+[
+655,
+"Tuỳ chọn: camera cảnh báo điểm mù (BSD)",
+"js"
+],
+[
+656,
+"Vi phạm pháp luật",
+"js"
+],
+[
+657,
+"Video khoang khách",
+"js"
+],
+[
+658,
+"Video người lái",
+"js"
+],
+[
+659,
+"Vị trí, tốc độ, dừng đỗ, giờ lái",
+"js"
+],
+[
+660,
+"Xe chạy trên 5 km/h và chân đặt lên điều khiển vô lăng.",
+"js"
+],
+[
+661,
+"Xe chạy trên 5 km/h và có người ngồi, nằm trên lối đi quá 10 giây.",
+"js"
+],
+[
+662,
+"Xe chạy trên 5 km/h và cả hai tay rời vô lăng.",
+"js"
+],
+[
+663,
+"Xe chạy trên 5 km/h và cửa không đóng hoàn toàn quá 5 giây.",
+"js"
+],
+[
+664,
+"Xe chạy trên 5 km/h và không thấy cửa, khoang khách liên tục từ 30 giây.",
+"js"
+],
+[
+665,
+"Xe chạy trên 5 km/h và không thấy dây đai an toàn.",
+"js"
+],
+[
+666,
+"Xe chạy trên 5 km/h và không thấy khuôn mặt lái xe liên tục từ 30 giây.",
+"js"
+],
+[
+667,
+"Xe chạy trên 5 km/h và nhắm mắt liên tục từ 2 giây; hoặc quay đầu quá 45°, cúi hay ngửa quá 30° từ 3 giây; hoặc ngáp kéo dài từ 3 giây.",
+"js"
+],
+[
+668,
+"Xe chạy trên 5 km/h và phát hiện hút thuốc lá.",
+"js"
+],
+[
+669,
+"Xe chạy trên 5 km/h và tay cầm, sử dụng điện thoại hoặc thiết bị điện tử.",
+"js"
+],
+[
+670,
+"trên máy chủ Cục CSGT",
+"js"
+],
+[
+671,
+"trên máy chủ dịch vụ",
+"js"
+],
+[
+672,
+"trên thiết bị",
+"js"
+],
+[
+673,
+"Điều 12 không nêu mốc riêng cho nhóm xe này, nên theo mốc chung 01/7/2027. Cần đối chiếu hướng dẫn chính thức.",
+"js"
+],
+[
+674,
+"Điều 12 không nêu mốc riêng cho xe đầu kéo, nên theo mốc chung 01/7/2027. Cần đối chiếu hướng dẫn chính thức. Không thuộc diện lắp camera khoang khách.",
+"js"
+],
+[
+675,
+"Đăng nhập lái xe bằng nhận diện khuôn mặt",
+"js"
+],
+[
+676,
+"Đăng nhập lái xe bằng thẻ RFID hoặc khuôn mặt",
+"js"
+],
+[
+677,
+"Đăng nhập lái xe nhanh bằng thẻ RFID",
+"js"
+],
+[
+678,
+"Đấu nối cảm biến cửa và tín hiệu động cơ",
+"js"
+],
+[
+679,
+"Ưu tiên cảnh báo quá tốc độ, giờ lái liên tục",
+"js"
+],
+[
+680,
+"Ảnh và video sự kiện AI",
+"js"
+],
+[
+681,
+"15C-246.80 · Mức nhiên liệu 24 giờ (lít)",
+"svg"
+],
+[
+682,
+"2 thùng, tổng 700 L · mỗi thùng 1 cảm biến nhiên liệu",
+"svg"
+],
+[
+683,
+"29B-123.45 · Mức nhiên liệu 24 giờ (lít)",
+"svg"
+],
+[
+684,
+"51C-678.90 · Mức nhiên liệu 24 giờ (lít)",
+"svg"
+],
+[
+685,
+"51C-678.90 · Nhiệt độ thùng 24 giờ (°C)",
+"svg"
+],
+[
+686,
+"Camera khoang ≥ 10 ngày",
+"svg"
+],
+[
+687,
+"Chủ xe nhận cảnh báo trên app",
+"svg"
+],
+[
+688,
+"Căn cứ xử lý vi phạm",
+"svg"
+],
+[
+689,
+"Cơ quan quản lý",
+"svg"
+],
+[
+690,
+"Cảm biến",
+"svg"
+],
+[
+691,
+"Cảm biến nhiệt độ, độ ẩm trong thùng; tín hiệu cửa thùng, máy lạnh, máy phát. Vượt ngưỡng là báo ngay cho chủ xe.",
+"svg"
+],
+[
+692,
+"Cảm biến điện dung gắn trong thùng, sai số dưới 3%, đo và gửi mức nhiên liệu theo thời gian thực qua thiết bị giám sát hành trình.",
+"svg"
+],
+[
+693,
+"Cửa thùng mở lúc 09:36 · đã báo chủ xe",
+"svg"
+],
+[
+694,
+"Cửa thùng, máy lạnh",
+"svg"
+],
+[
+695,
+"Dữ liệu từ xe đi đâu?",
+"svg"
+],
+[
+696,
+"Dữ liệu vi phạm ≥ 3 tháng",
+"svg"
+],
+[
+697,
+"Ghi giờ và vị trí cây xăng",
+"svg"
+],
+[
+698,
+"Giám sát nhiên liệu: xe khách giường nằm",
+"svg"
+],
+[
+699,
+"Giám sát nhiên liệu: xe tải hàng hoá",
+"svg"
+],
+[
+700,
+"Giám sát nhiên liệu: xe đầu kéo",
+"svg"
+],
+[
+701,
+"Giám sát nhiệt độ thùng hàng: xe tải lạnh",
+"svg"
+],
+[
+702,
+"Gắn trực tiếp vào thùng, dùng được",
+"svg"
+],
+[
+703,
+"Hành trình gửi liên tục. Ảnh và video chỉ gửi khi có vi phạm hoặc hành vi mất an toàn, và gửi ngay.",
+"svg"
+],
+[
+704,
+"Hành trình ≥ 1 năm",
+"svg"
+],
+[
+705,
+"Hụt bất thường",
+"svg"
+],
+[
+706,
+"Hụt bất thường −28 L khi xe đang đỗ",
+"svg"
+],
+[
+707,
+"Hụt bất thường −34 L khi xe đang đỗ",
+"svg"
+],
+[
+708,
+"Hụt bất thường −50 L khi xe đang đỗ",
+"svg"
+],
+[
+709,
+"Kiểm tra toàn vẹn từng bản tin",
+"svg"
+],
+[
+710,
+"Lưu dữ liệu ≥ 3 năm",
+"svg"
+],
+[
+711,
+"Lưu tại xe, tự gửi bù khi có sóng",
+"svg"
+],
+[
+712,
+"Magiwan tại Việt Nam",
+"svg"
+],
+[
+713,
+"Máy chủ Cục CSGT",
+"svg"
+],
+[
+714,
+"Máy chủ dịch vụ",
+"svg"
+],
+[
+715,
+"Mã hoá TLS 1.2+",
+"svg"
+],
+[
+716,
+"Mất sóng vẫn không mất dữ liệu",
+"svg"
+],
+[
+717,
+"Mặt cắt thùng nhiên liệu",
+"svg"
+],
+[
+718,
+"Ngưỡng cài đặt: −15 °C",
+"svg"
+],
+[
+719,
+"Ngưỡng −15 °C",
+"svg"
+],
+[
+720,
+"Nhiệt độ −11 °C, vượt ngưỡng 14 phút",
+"svg"
+],
+[
+721,
+"Nhiệt độ, độ ẩm",
+"svg"
+],
+[
+722,
+"Nhận theo thời gian thực",
+"svg"
+],
+[
+723,
+"Số liệu minh hoạ",
+"svg"
+],
+[
+724,
+"Theo dõi thiết bị mất kết nối",
+"svg"
+],
+[
+725,
+"Thiết bị Edge AI",
+"svg"
+],
+[
+726,
+"Thùng 200 L",
+"svg"
+],
+[
+727,
+"Thùng 300 L",
+"svg"
+],
+[
+728,
+"Thùng hàng lạnh",
+"svg"
+],
+[
+729,
+"Tiêu hao trên 100 km",
+"svg"
+],
+[
+730,
+"Trên xe",
+"svg"
+],
+[
+731,
+"Tức thời",
+"svg"
+],
+[
+732,
+"Vượt ngưỡng",
+"svg"
+],
+[
+733,
+"Xem video sự kiện, chấm điểm lái xe",
+"svg"
+],
+[
+734,
+"báo ngay qua app",
+"svg"
+],
+[
+735,
+"cho xe một hoặc nhiều thùng.",
+"svg"
+],
+[
+736,
+"cửa thùng",
+"svg"
+],
+[
+737,
+"ghi liên tục cả chuyến",
+"svg"
+],
+[
+738,
+"một màn hình.",
+"svg"
+],
+[
+739,
+"mở, tắt lúc nào, ở đâu",
+"svg"
+],
+[
+740,
+"nhiên liệu",
+"svg"
+],
+[
+741,
+"nhiên liệu và hành trình trên cùng",
+"svg"
+],
+[
+742,
+"nhiệt độ, độ ẩm",
+"svg"
+],
+[
+743,
+"so với định mức",
+"svg"
+],
+[
+744,
+"theo giờ, vị trí",
+"svg"
+],
+[
+745,
+"Đi kèm: trạng thái máy lạnh, máy phát,",
+"svg"
+],
+[
+746,
+"Đổ dầu +160 L",
+"svg"
+],
+[
+747,
+"Đổ dầu +270 L",
+"svg"
+],
+[
+748,
+"Đổ dầu +78 L",
+"svg"
+],
+[
+749,
+"Đổ vào trong ngày",
+"svg"
+],
+[
+750,
+"Động cơ tắt · cảnh báo gửi chủ xe ngay",
+"svg"
+],
+[
+751,
+"đối chiếu hoá đơn",
+"svg"
+]
+]

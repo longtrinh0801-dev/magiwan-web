@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#EDEFF1}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const P = new URLSearchParams(location.search);
+const KIND = P.get('v') || 'van';
+const W = 1376, H = 768, DPR = 2;
+
+const renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true});
+renderer.setPixelRatio(DPR); renderer.setSize(W, H);
+renderer.localClippingEnabled = true;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#EDEFF1');
+scene.add(new THREE.HemisphereLight('#ffffff', '#b9bec4', 1.6));
+const sun = new THREE.DirectionalLight('#ffffff', 2.2);
+sun.position.set(4, 12, 6); sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, {left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 40});
+sun.shadow.radius = 6; sun.shadow.bias = -0.0005;
+scene.add(sun);
+const fill = new THREE.DirectionalLight('#ffffff', .8); fill.position.set(-6, 5, 8); scene.add(fill);
+
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.ShadowMaterial({opacity: .22}));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+// ---------- vật liệu ----------
+const C = {orange: '#EB7F2F', blue: '#1E7FA6', road: '#3FA9D6', teal: '#22A06B', dark: '#2B2D30'};
+const yPlane = (y, keepBelow) => new THREE.Plane(new THREE.Vector3(0, keepBelow ? -1 : 1, 0), keepBelow ? y : -y);
+function shellMat(op, y, below, color = '#C9CDD2') {
+  return new THREE.MeshPhysicalMaterial({color, metalness: .35, roughness: .35, transparent: true, opacity: op,
+    depthWrite: false, side: THREE.DoubleSide, clippingPlanes: y == null ? [] : [yPlane(y, below)], clearcoat: .6});
+}
+const lineMat = (op = .55, col = '#5E646B') => new THREE.LineBasicMaterial({color: col, transparent: true, opacity: op});
+const solid = (color, rough = .6, metal = .1) => new THREE.MeshStandardMaterial({color, roughness: rough, metalness: metal});
+
+function profileShape(pts, r = .14) {
+  const n = pts.length, V = p => new THREE.Vector2(p[0], p[1]);
+  const s = new THREE.Shape();
+  for (let i = 0; i < n; i++) {
+    const p = V(pts[i]), a = V(pts[(i - 1 + n) % n]), b = V(pts[(i + 1) % n]);
+    const da = a.clone().sub(p), db = b.clone().sub(p);
+    const ra = Math.min(r, da.length() / 2.2), rb = Math.min(r, db.length() / 2.2);
+    const p1 = p.clone().add(da.normalize().multiplyScalar(ra)), p2 = p.clone().add(db.normalize().multiplyScalar(rb));
+    if (i === 0) s.moveTo(p1.x, p1.y); else s.lineTo(p1.x, p1.y);
+    s.quadraticCurveTo(p.x, p.y, p2.x, p2.y);
+  }
+  s.closePath(); return s;
+}
+// thân xe: đùn biên dạng hông theo bề rộng; phần dưới đậm hơn, phần kính trong
+function body(pts, width, belt, opts = {}) {
+  const g = new THREE.ExtrudeGeometry(profileShape(pts), {depth: width, bevelEnabled: true, bevelThickness: .08, bevelSize: .08, bevelSegments: 5, curveSegments: 10});
+  g.translate(0, 0, -width / 2);
+  const grp = new THREE.Group();
+  const lower = new THREE.Mesh(g, shellMat(opts.lowerOp ?? .8, belt, true, opts.color));
+  const upper = new THREE.Mesh(g, shellMat(opts.upperOp ?? .2, belt, false, '#AFC3D2'));
+  lower.renderOrder = 5; upper.renderOrder = 6;
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(g, 28), lineMat(.6));
+  grp.add(lower, upper, e);
+  // bóng đổ từ khối thân
+  const sh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({colorWrite: false, depthWrite: false}));
+  sh.castShadow = true; grp.add(sh);
+  return grp;
+}
+function line(pts, op = .7, col = '#4A4F55') {
+  const g = new THREE.BufferGeometry().setFromPoints(pts.map(p => new THREE.Vector3(...p)));
+  return new THREE.Line(g, lineMat(op, col));
+}
+function wheel(x, z, r = .38, w = .26, dual = false) {
+  const grp = new THREE.Group();
+  const n = dual ? 2 : 1;
+  for (let i = 0; i < n; i++) {
+    const t = new THREE.Mesh(new THREE.CylinderGeometry(r, r, w, 40), solid('#26282B', .85));
+    t.rotation.x = Math.PI / 2; t.position.set(x, r, z + (i ? -Math.sign(z) * (w + .03) : 0)); t.castShadow = true;
+    const rim = new THREE.Mesh(new THREE.CylinderGeometry(r * .55, r * .55, w + .01, 32), solid('#AEB3B9', .3, .8));
+    rim.rotation.x = Math.PI / 2; rim.position.copy(t.position);
+    grp.add(t, rim);
+  }
+  return grp;
+}
+function seat(x, z, col = '#8D939A', scale = 1, driver = false) {
+  const g = new THREE.Group(); const m = solid(col, .7);
+  const cush = new THREE.Mesh(new RoundedBoxGeometry(.5, .14, .46, 3, .05), m); cush.position.set(0, .42, 0);
+  const back = new THREE.Mesh(new RoundedBoxGeometry(.13, .64, .46, 3, .05), m); back.position.set(-.24, .77, 0); back.rotation.z = -.12;
+  const head = new THREE.Mesh(new RoundedBoxGeometry(.1, .18, .3, 3, .04), m); head.position.set(-.3, 1.18, 0); head.rotation.z = -.12;
+  const leg = new THREE.Mesh(new THREE.BoxGeometry(.3, .36, .3), solid('#5B6066', .6)); leg.position.set(0, .18, 0);
+  g.add(cush, back, head, leg);
+  g.children.forEach(c => c.castShadow = false);
+  g.position.set(x, 0, z); g.scale.setScalar(scale);
+  return g;
+}
+function device(pos, size = [.16, .1, .12], col = C.dark) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(...size), solid(col, .35, .3)); m.position.set(...pos); return m;
+}
+function lens(pos, dir) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(.035, .035, .03, 20), solid('#101114', .1, .5));
+  m.position.set(...pos); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(...dir).normalize()); return m;
+}
+// vùng quan sát của camera: hình chóp từ ống kính tới mục tiêu
+function fov(from, to, w, h, color, op = .26) {
+  const a = new THREE.Vector3(...from), b = new THREE.Vector3(...to);
+  const d = b.clone().sub(a); const len = d.length();
+  const g = new THREE.ConeGeometry(1, len, 4, 1, true); g.rotateY(Math.PI / 4);
+  g.translate(0, -len / 2, 0); g.rotateX(-Math.PI / 2);   // đỉnh ở gốc, mở theo +z
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({color, transparent: true, opacity: op, side: THREE.DoubleSide, depthWrite: false}));
+  m.scale.set(w / Math.SQRT2 * 1.0, h / Math.SQRT2 * 1.0, 1);
+  m.position.copy(a); m.lookAt(b); m.renderOrder = 10;
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({color, transparent: true, opacity: .7}));
+  e.scale.copy(m.scale); e.position.copy(a); e.quaternion.copy(m.quaternion); e.renderOrder = 11;
+  const grp = new THREE.Group(); grp.add(m, e); return grp;
+}
+// decal logo trên sườn phải (+z)
+const logoTex = await new THREE.TextureLoader().loadAsync('logo.png');
+logoTex.colorSpace = THREE.SRGBColorSpace; logoTex.anisotropy = 8;
+function logo(x, y, z, w, tiltY = 0) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w * 112 / 580),
+    new THREE.MeshBasicMaterial({map: logoTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4}));
+  m.position.set(x, y, z); m.rotation.y = tiltY; m.renderOrder = 20; return m;
+}
+function steering(x, y, z) {
+  const t = new THREE.Mesh(new THREE.TorusGeometry(.19, .025, 10, 32), solid('#2B2D30', .5));
+  t.position.set(x, y, z); t.rotation.y = Math.PI / 2; t.rotation.x = .5; return t;
+}
+
+const LAB = {};   // điểm cần gắn nhãn (toạ độ 3D)
+const car = new THREE.Group(); scene.add(car);
+let camPos, look, fovDeg = 26;
+
+const ANIM = [];   // các vùng quét cần chuyển động: {grp, from, to, w, h, color}
+function scanFov(from, to, w, h, color, op) {
+  const g = fov(from, to, w, h, color, op);
+  const a = new THREE.Vector3(...from), b = new THREE.Vector3(...to);
+  // lát quét: hình chữ nhật trượt từ ống kính ra mép vùng nhìn
+  const slices = [];
+  for (let i = 0; i < 2; i++) {
+    const sg = new THREE.PlaneGeometry(1, 1);
+    const sm = new THREE.Mesh(sg, new THREE.MeshBasicMaterial({color, transparent: true, opacity: .0, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending}));
+    sm.renderOrder = 12; scene.add(sm);
+    const fr = new THREE.LineSegments(new THREE.EdgesGeometry(sg), new THREE.LineBasicMaterial({color, transparent: true, opacity: 0}));
+    fr.renderOrder = 13; scene.add(fr);
+    slices.push([sm, fr]);
+  }
+  ANIM.push({cone: g.children[0], edge: g.children[1], a, b, w, h, op, slices});
+  return g;
+}
+function animate(t) {   // t: 0..1 vòng lặp
+  for (const [k, A] of ANIM.entries()) {
+    const ph = (t + k * .37) % 1;
+    A.cone.material.opacity = A.op * (.75 + .45 * (.5 + .5 * Math.sin(ph * Math.PI * 4)));
+    A.edge.material.opacity = .45 + .35 * (.5 + .5 * Math.sin(ph * Math.PI * 4));
+    A.slices.forEach(([sm, fr], i) => {
+      const u = (ph + i * .5) % 1;              // vị trí lát dọc trục vùng nhìn
+      const p = A.a.clone().lerp(A.b, u);
+      sm.position.copy(p); fr.position.copy(p);
+      sm.lookAt(A.b); fr.quaternion.copy(sm.quaternion);
+      const sx = Math.max(.001, A.w * u), sy = Math.max(.001, A.h * u);
+      sm.scale.set(sx, sy, 1); fr.scale.set(sx, sy, 1);
+      const f = Math.sin(Math.PI * u);           // mờ dần ở hai đầu
+      sm.material.opacity = .32 * f; fr.material.opacity = .95 * f;
+    });
+  }
+  if (window.__rec) window.__rec.material.color.set((t * 4) % 1 < .5 ? '#FF5A2A' : '#5A1A10');
+}
+function textTex(txt, w, h, bg, fg) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+  x.fillStyle = bg; x.fillRect(0, 0, w, h); x.fillStyle = fg; x.font = `800 ${h * .62}px Montserrat, Arial, sans-serif`;
+  x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, w / 2, h / 2 + 2);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+
+
+if (KIND === 'transit') {
+  // Ford Transit 16 chỗ mui cao: dài ~6,0 m, mũi xe dốc, kính lái lớn, cửa lùa bên phải
+  const Wd = 2.0, belt = 1.34;
+  car.add(body([[-3.0, .44], [2.78, .44], [3.0, .56], [3.06, .9], [2.98, 1.08], [2.42, 1.3], [2.12, 1.42],
+                [1.5, 2.32], [1.22, 2.6], [.9, 2.7], [-2.86, 2.7], [-3.02, 2.58], [-3.04, .6]], Wd, belt, {lowerOp: .78}));
+  [[-1.85, .92], [-1.85, -.92], [2.12, .92], [2.12, -.92]].forEach(([x, z]) => car.add(wheel(x, z, .37, .24)));
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(5.7, .04, 1.86), solid('#6E747B', .9)); floor.position.set(-.1, .6, 0); car.add(floor);
+  // hàng trước: ghế lái (trái, -z) + băng ghế phụ 2 chỗ
+  car.add(seat(1.42, -.52, '#7C838B', 1, true), seat(1.42, .1, '#9AA0A6', .9), seat(1.42, .58, '#9AA0A6', .9));
+  // khoang khách: 3 hàng 2+1 (lối đi phía cửa lùa) + hàng cuối 4 ghế = 13 chỗ
+  const rows = [[.42, [-.62, -.16, .62]], [-.46, [-.62, -.16, .62]], [-1.34, [-.62, -.16, .62]], [-2.3, [-.66, -.22, .22, .66]]];
+  let n = 0;
+  for (const [x, zs] of rows) for (const z of zs) { car.add(seat(x, z, '#A3A9AF', .9)); n++; }
+  car.children.slice(-(n + 3)).forEach(s => s.position.y = .58);
+  car.add(steering(1.88, 1.45, -.52));
+  const dash = new THREE.Mesh(new RoundedBoxGeometry(.42, .2, 1.84, 3, .05), solid('#5E646B', .75)); dash.position.set(2.25, 1.2, 0); car.add(dash);
+  // sườn phải (+z): cửa phụ, cửa lùa, dải cửa sổ khoang khách, cửa sau
+  const z = 1.085;
+  car.add(line([[2.1, .5, z], [2.1, 1.4, z], [1.48, 2.3, z], [1.3, 2.3, z], [1.3, .5, z]], .85));            // cửa phụ
+  car.add(line([[1.22, .5, z], [1.22, 2.38, z], [.02, 2.38, z], [.02, .5, z]], .85));                         // cửa lùa
+  car.add(line([[1.15, 2.27, z], [.1, 2.27, z]], .6, '#2B2D30'));                                              // ray cửa lùa
+  for (const [a, b] of [[1.12, .12], [-.05, -1.15], [-1.25, -2.3], [-2.4, -2.88]]) {
+    car.add(line([[a, 1.48, z], [b, 1.48, z], [b, 2.32, z], [a, 2.32, z], [a, 1.48, z]], .55, '#2E4A5C'));   // khung kính
+  }
+  // cản trước, lưới tản nhiệt, đèn, gương
+  const blk = solid('#2B2D30', .55);
+  const bump = new THREE.Mesh(new RoundedBoxGeometry(.24, .26, 2.06, 3, .06), blk); bump.position.set(3.0, .62, 0); car.add(bump);
+  const grille = new THREE.Mesh(new RoundedBoxGeometry(.1, .3, 1.0, 3, .05), blk); grille.position.set(3.04, .96, 0); car.add(grille);
+  for (const y of [.88, .96, 1.04]) { const b = new THREE.Mesh(new THREE.BoxGeometry(.02, .02, .9), solid('#8E949A', .4, .6)); b.position.set(3.1, y, 0); car.add(b); }
+  const side = new THREE.Mesh(new THREE.BoxGeometry(5.2, .1, .02), blk); side.position.set(-.1, .66, 1.09); car.add(side);   // nẹp sườn đen
+  [-1, 1].forEach(sg => {
+    const hl = new THREE.Mesh(new RoundedBoxGeometry(.3, .16, .36, 2, .05), new THREE.MeshStandardMaterial({color: '#FFFFFF', emissive: '#FFF4D6', emissiveIntensity: .85}));
+    hl.position.set(2.88, 1.12, sg * .76); hl.rotation.z = -.35; car.add(hl);
+    const tl = new THREE.Mesh(new RoundedBoxGeometry(.05, .55, .14, 2, .03), new THREE.MeshStandardMaterial({color: '#C8322E', emissive: '#A11E1A', emissiveIntensity: .6}));
+    tl.position.set(-3.06, 1.2, sg * .9); car.add(tl);
+  });
+  car.add(line([[-3.05, .55, 0], [-3.05, 2.6, 0]], .5));   // khe cửa sau hai cánh
+  car.add(logo(-1.55, 1.0, 1.095, 1.75));
+  // thiết bị + vùng quét động
+  car.add(device([2.12, 1.52, -.52], [.08, .08, .1]), lens([2.07, 1.54, -.52], [-1, .1, 0]));
+  car.add(scanFov([2.07, 1.54, -.52], [1.3, 1.8, -.52], .55, .55, C.orange, .3));
+  car.add(device([1.8, 2.26, 0], [.1, .08, .12]), lens([1.86, 2.26, 0], [1, 0, 0]));
+  car.add(scanFov([1.86, 2.26, 0], [4.0, 1.45, 0], 1.5, .7, C.road, .13));
+  car.add(device([1.05, 2.6, -.1], [.12, .1, .12]), lens([.98, 2.56, -.1], [-1, -.35, 0]));
+  car.add(scanFov([.98, 2.56, -.1], [-2.8, 1.0, 0], 1.7, 1.2, C.blue, .2));
+  car.add(device([.62, 2.5, .88], [.1, .08, .1]), lens([.62, 2.45, .88], [0, -1, .1]));
+  car.add(scanFov([.62, 2.45, .88], [.62, .64, 1.0], 1.0, .55, C.teal, .22));
+  car.add(device([1.6, .8, .45], [.4, .12, .3], '#1F2124'));
+  const rec = new THREE.Mesh(new THREE.SphereGeometry(.02, 12, 12), new THREE.MeshBasicMaterial({color: '#FF5A2A'})); rec.position.set(1.82, .87, .62); car.add(rec); window.__rec = rec;
+  Object.assign(LAB, {drv: [2.1, 1.52, -.52], front: [1.8, 2.26, 0], cabin: [1.05, 2.6, -.1], door: [.62, 2.5, .88], mdvr: [1.6, .8, .45]});
+  camPos = [10.5, 5.6, 12.5]; look = [0, 1.2, 0];
+}
+
+if (KIND === 'van') {
+  // Ford Transit 16 chỗ: dài 6 m, rộng 2 m, mui cao
+  const Wd = 2.0, belt = 1.32;
+  car.add(body([[-3, .42], [2.72, .42], [2.98, .58], [3.02, .98], [2.35, 1.27], [1.62, 2.3], [1.35, 2.62], [-2.86, 2.62], [-3.02, 2.48]], Wd, belt));
+  [[-1.95, .9], [-1.95, -.9], [1.95, .9], [1.95, -.9]].forEach(([x, z]) => car.add(wheel(x, z, .37, .24)));
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(5.6, .04, 1.85), solid('#6E747B', .9)); floor.position.set(-.1, .58, 0); car.add(floor);
+  // ghế: lái bên trái (-z), phụ bên phải; khoang 4 hàng, lối đi bên phải
+  car.add(seat(1.45, -.5, '#7C838B', 1, true), seat(1.45, .45, '#9AA0A6'));
+  for (const x of [.45, -.45, -1.35, -2.25]) for (const z of [-.62, -.14, .6]) car.add(seat(x, z, '#A3A9AF', .95));
+  car.children.slice(-18).forEach(s => s.position.y = .58 - .02);
+  car.add(steering(1.85, 1.42, -.5));
+  const dash = new THREE.Mesh(new RoundedBoxGeometry(.4, .18, 1.8, 3, .05), solid('#6A7077', .7)); dash.position.set(2.22, 1.15, 0); car.add(dash);
+  // cửa lùa bên phải
+  car.add(line([[.15, .55, 1.09], [.15, 2.35, 1.09], [1.15, 2.35, 1.09], [1.15, .55, 1.09]], .8));
+  car.add(logo(-1.6, .98, 1.095, 1.85));
+  // thiết bị
+  car.add(device([2.12, 1.5, -.5], [.08, .08, .1]), lens([2.07, 1.52, -.5], [-1, .1, 0]));
+  car.add(fov([2.07, 1.52, -.5], [1.35, 1.78, -.5], .55, .55, C.orange, .3));
+  car.add(device([1.78, 2.22, 0], [.1, .08, .12]), lens([1.84, 2.22, 0], [1, 0, 0]));
+  car.add(fov([1.84, 2.22, 0], [3.9, 1.45, 0], 1.5, .7, C.road, .13));
+  car.add(device([1.05, 2.52, -.1], [.12, .1, .12]), lens([.98, 2.48, -.1], [-1, -.35, 0]));
+  car.add(fov([.98, 2.48, -.1], [-2.8, 1.0, 0], 1.7, 1.2, C.blue, .2));
+  car.add(device([.65, 2.4, .9], [.1, .08, .1]), lens([.65, 2.35, .9], [0, -1, .1]));
+  car.add(fov([.65, 2.35, .9], [.65, .62, 1.0], .9, .55, C.teal, .22));
+  car.add(device([1.6, .78, .45], [.4, .12, .3], '#1F2124'));
+  Object.assign(LAB, {drv: [2.1, 1.5, -.5], front: [1.8, 2.22, 0], cabin: [1.05, 2.52, -.1], door: [.65, 2.4, .9], mdvr: [1.6, .78, .45]});
+  camPos = [10.5, 5.6, 12.5]; look = [0, 1.2, 0];
+}
+
+if (KIND === 'truck') {
+  // xe tải nhẹ 2,5 tấn cabin lật, thùng kín
+  car.add(body([[2.0, .78], [3.55, .78], [3.68, 1.05], [3.66, 1.55], [3.52, 2.5], [3.3, 2.62], [2.0, 2.62]], 1.9, 1.62));
+  const box = new THREE.Group();
+  const bg = new THREE.BoxGeometry(5.1, 2.1, 2.08);
+  const bm = new THREE.Mesh(bg, new THREE.MeshPhysicalMaterial({color: '#F1F2F4', roughness: .5, transparent: true, opacity: .42, depthWrite: false, side: THREE.DoubleSide}));
+  const be = new THREE.LineSegments(new THREE.EdgesGeometry(bg), lineMat(.7));
+  const bs = new THREE.Mesh(bg, new THREE.MeshBasicMaterial({colorWrite: false, depthWrite: false})); bs.castShadow = true;
+  box.add(bm, be, bs); box.position.set(-.75, 2.08, 0); car.add(box);
+  const chassis = new THREE.Mesh(new THREE.BoxGeometry(6.4, .16, 1.0), solid('#3A3E43', .7)); chassis.position.set(-.1, .78, 0); car.add(chassis);
+  car.add(wheel(2.85, .82, .4, .24), wheel(2.85, -.82, .4, .24), wheel(-1.75, .8, .4, .22, true), wheel(-1.75, -.8, .4, .22, true));
+  // thùng nhiên liệu bên phải, có que đo
+  const tank = new THREE.Mesh(new THREE.BoxGeometry(.75, .42, .4), solid('#7D848C', .35, .6)); tank.position.set(.65, .68, .78); car.add(tank);
+  const probe = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .5, 12), solid(C.blue, .4)); probe.position.set(.65, .75, .78); car.add(probe);
+  const head = new THREE.Mesh(new THREE.CylinderGeometry(.08, .08, .07, 20), solid(C.blue, .35, .2)); head.position.set(.65, .93, .78); car.add(head);
+  car.add(seat(2.65, -.45, '#7C838B', 1), seat(2.65, .4, '#9AA0A6'));
+  car.children.slice(-2).forEach(s => s.position.y = .86);
+  car.add(steering(3.1, 1.95, -.45));
+  const dash = new THREE.Mesh(new RoundedBoxGeometry(.3, .16, 1.7, 3, .05), solid('#6A7077', .7)); dash.position.set(3.42, 1.62, 0); car.add(dash);
+  car.add(logo(-.75, 2.2, 1.06, 2.9));
+  // AI Dashcam hai mắt giữa kính
+  car.add(device([3.38, 2.35, 0], [.1, .09, .14]), lens([3.44, 2.35, 0], [1, 0, 0]), lens([3.33, 2.33, 0], [-1, -.2, 0]));
+  car.add(fov([3.44, 2.35, 0], [5.2, 1.6, 0], 1.4, .65, C.road, .13));
+  car.add(fov([3.33, 2.33, 0], [2.6, 2.05, -.45], .6, .55, C.orange, .3));
+  // cảm biến nhiệt độ trong thùng + cảm biến cửa thùng
+  // cảm biến nhiệt độ, độ ẩm đặt phía sau thùng hàng (vách sau, sát trần)
+  const ts = new THREE.Mesh(new RoundedBoxGeometry(.1, .16, .12, 3, .02), solid('#FFFFFF', .4)); ts.position.set(-3.12, 2.78, .6); car.add(ts);
+  const tr = new THREE.Mesh(new THREE.TorusGeometry(.11, .015, 8, 24), solid(C.blue, .4)); tr.position.set(-3.06, 2.78, .6); tr.rotation.y = Math.PI / 2; car.add(tr);
+  const tc = new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, 2.9, 6), solid('#9AA0A6', .6)); tc.rotation.z = Math.PI / 2; tc.position.set(-1.7, 3.08, .6); car.add(tc);
+  car.add(device([-3.27, 2.5, .95], [.04, .1, .06], '#FFFFFF'));
+  car.add(device([3.0, 1.0, .35], [.3, .1, .22], '#1F2124'));
+  Object.assign(LAB, {cam: [3.38, 2.35, 0], fuel: [.65, .93, .78], temp: [-3.12, 2.78, .6], doors: [-3.27, 2.5, .95], gsht: [3.0, 1.0, .35]});
+  camPos = [12, 6.4, 13.8]; look = [0, 1.45, 0];
+}
+
+if (KIND === 'sedan') {
+  // xe 5 chỗ dài 4,6 m
+  const Wd = 1.8, belt = .98;
+  car.add(body([[-2.3, .36], [2.18, .36], [2.32, .55], [2.3, .82], [1.12, 1.0], [.3, 1.44], [-.85, 1.47], [-1.95, 1.08], [-2.32, 1.0]], Wd, belt));
+  [[-1.38, .8], [-1.38, -.8], [1.35, .8], [1.35, -.8]].forEach(([x, z]) => car.add(wheel(x, z, .33, .22)));
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(3.6, .04, 1.62), solid('#6E747B', .9)); floor.position.set(-.1, .42, 0); car.add(floor);
+  car.add(seat(.25, -.42, '#7C838B', .9), seat(.25, .42, '#9AA0A6', .9), seat(-.85, -.42, '#A3A9AF', .9), seat(-.85, .42, '#A3A9AF', .9));
+  car.children.slice(-4).forEach(s => s.position.y = .3);
+  car.add(steering(.72, 1.0, -.42));
+  const dash = new THREE.Mesh(new RoundedBoxGeometry(.32, .12, 1.5, 3, .04), solid('#6A7077', .7)); dash.position.set(1.02, .86, 0); car.add(dash);
+  car.add(line([[-.25, .45, .99], [-.25, 1.0, .99]], .7), line([[.95, .45, .99], [.95, .98, .99]], .7));
+  car.add(logo(-.75, .72, .995, 1.05));
+  // AI Dashcam hai mắt giữa kính, sau gương chiếu hậu
+  car.add(device([.78, 1.3, 0], [.09, .08, .14]), lens([.83, 1.3, 0], [1, -.1, 0]), lens([.73, 1.29, 0], [-1, -.25, 0]));
+  car.add(fov([.83, 1.3, 0], [2.9, .95, 0], 1.3, .5, C.road, .13));
+  car.add(fov([.73, 1.29, 0], [-1.0, .85, 0], 1.6, .8, C.orange, .26));
+  Object.assign(LAB, {cam: [.78, 1.3, 0]});
+  camPos = [8.4, 4.2, 9.8]; look = [0, .72, 0]; fovDeg = 24;
+}
+
+
+if (KIND === 'taxi') {
+  // taxi sedan 4,6 m: mui dài, kính lái nghiêng, cốp sau
+  const Wd = 1.78, belt = .99;
+  car.add(body([[-2.34, .4], [2.2, .4], [2.36, .52], [2.38, .72], [2.26, .84], [1.12, .97], [.98, 1.0],
+                [.28, 1.41], [-.12, 1.46], [-.72, 1.43], [-1.66, 1.05], [-2.22, 1.0], [-2.38, .9], [-2.38, .52]], Wd, belt, {lowerOp: .78}));
+  [[-1.4, .8], [-1.4, -.8], [1.38, .8], [1.38, -.8]].forEach(([x, z]) => car.add(wheel(x, z, .33, .22)));
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(3.4, .04, 1.6), solid('#6E747B', .9)); floor.position.set(-.15, .45, 0); car.add(floor);
+  car.add(seat(.22, -.42, '#7C838B', .9), seat(.22, .42, '#9AA0A6', .9), seat(-.88, -.42, '#A3A9AF', .9), seat(-.88, .42, '#A3A9AF', .9));
+  car.children.slice(-4).forEach(s => s.position.y = .33);
+  const bench = new THREE.Mesh(new RoundedBoxGeometry(.5, .12, 1.45, 3, .05), solid('#A3A9AF', .7)); bench.position.set(-.88, .72, 0); car.add(bench);
+  car.add(steering(.7, 1.02, -.42));
+  const dash = new THREE.Mesh(new RoundedBoxGeometry(.34, .12, 1.52, 3, .04), solid('#6A7077', .7)); dash.position.set(1.0, .88, 0); car.add(dash);
+  // cửa, kính, trụ trên sườn phải (+z)
+  const z = .985;
+  car.add(line([[1.0, .48, z], [1.0, .99, z], [.42, 1.36, z]], .75), line([[-.3, .48, z], [-.3, 1.42, z]], .75),
+          line([[-1.42, .52, z], [-1.42, .99, z], [-1.6, 1.06, z]], .75), line([[.95, .99, z], [-1.55, .99, z]], .5));
+  // gương, đèn
+  [[-1, 1], [1, 1]].forEach(([_, s], i) => { const m = new THREE.Mesh(new RoundedBoxGeometry(.14, .09, .1, 2, .03), solid('#B8BDC3', .4, .5)); m.position.set(1.02, 1.03, (i ? 1 : -1) * 1.0); car.add(m); });
+  [-1, 1].forEach(s => {
+    const hl = new THREE.Mesh(new RoundedBoxGeometry(.06, .09, .34, 2, .03), new THREE.MeshStandardMaterial({color: '#FFFFFF', emissive: '#FFF6D8', emissiveIntensity: .9})); hl.position.set(2.33, .76, s * .58); car.add(hl);
+    const tl = new THREE.Mesh(new RoundedBoxGeometry(.05, .08, .32, 2, .03), new THREE.MeshStandardMaterial({color: '#C8322E', emissive: '#A11E1A', emissiveIntensity: .7})); tl.position.set(-2.37, .86, s * .58); car.add(tl);
+  });
+  // hộp đèn TAXI trên nóc
+  const sign = new THREE.Mesh(new RoundedBoxGeometry(.56, .16, .24, 3, .04), [
+    new THREE.MeshStandardMaterial({color: '#F6B500'}), new THREE.MeshStandardMaterial({color: '#F6B500'}),
+    new THREE.MeshStandardMaterial({color: '#F6B500'}), new THREE.MeshStandardMaterial({color: '#F6B500'}),
+    new THREE.MeshStandardMaterial({map: textTex('TAXI', 512, 140, '#F6B500', '#2B2D30'), emissive: '#3A2A00', emissiveIntensity: .2}),
+    new THREE.MeshStandardMaterial({map: textTex('TAXI', 512, 140, '#F6B500', '#2B2D30')})]);
+  sign.position.set(-.38, 1.61, 0); sign.castShadow = true; car.add(sign);
+  const base = new THREE.Mesh(new THREE.BoxGeometry(.44, .04, .2), solid('#2B2D30', .6)); base.position.set(-.38, 1.51, 0); car.add(base);
+  car.add(logo(-.86, .74, .995, 1.0));
+  // AI Dashcam hai mắt giữa kính lái
+  car.add(device([.8, 1.28, 0], [.09, .08, .15]), lens([.85, 1.28, 0], [1, -.1, 0]), lens([.75, 1.27, 0], [-1, -.25, 0]));
+  const rec = new THREE.Mesh(new THREE.SphereGeometry(.018, 12, 12), new THREE.MeshBasicMaterial({color: '#FF5A2A'})); rec.position.set(.8, 1.33, .06); car.add(rec); window.__rec = rec;
+  car.add(scanFov([.85, 1.28, 0], [3.0, .98, 0], 1.3, .5, C.road, .14));
+  car.add(scanFov([.75, 1.27, 0], [-1.15, .86, 0], 1.6, .82, C.orange, .24));
+  Object.assign(LAB, {cam: [.8, 1.28, 0]});
+  camPos = [8.4, 4.2, 9.8]; look = [0, .74, 0]; fovDeg = 24;
+}
+
+const cam = new THREE.PerspectiveCamera(fovDeg, W / H, .1, 100);
+cam.position.set(...camPos); cam.lookAt(...look); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+
+window.renderAt = t => { animate(t); renderer.render(scene, cam); return true };
+if (typeof animate === 'function') animate(0);
+renderer.render(scene, cam);
+setTimeout(() => {
+  renderer.render(scene, cam);
+  const out = {};
+  for (const [k, v] of Object.entries(LAB)) {
+    const p = new THREE.Vector3(...v).project(cam);
+    out[k] = [+((p.x + 1) / 2 * 100).toFixed(1), +((1 - p.y) / 2 * 100).toFixed(1)];
+  }
+  window.__labels = out; window.__done = true;
+}, 600);
+</script></body></html>
