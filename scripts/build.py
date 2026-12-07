@@ -524,7 +524,14 @@ body = f'''<section class="dark lines phero"><div class="wrap">{crumbs([('Giới
 <div class="wrap layout"><article class="prose">{gt_html}</article>{sidebar(cid=107)}</div>
 <section class="sec bg-soft"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Câu chuyện Magiwan</span><h2>Tổng quan, văn hóa & sự kiện</h2></div></div>
 <div class="cards">{''.join(card(p) for p in intro_posts[:9])}</div></div></section>'''
-page('gioi-thieu/', 'Giới thiệu – Magiwan | Công ty TNHH A.D.A', body, 'Giới thiệu', txt(gt_html)[:180] if gt_html else '')
+_gd = os.path.join(ROOT, 'content', 'gioi-thieu')
+if os.path.isfile(os.path.join(_gd, 'body.html')):  # trang Giới thiệu soạn trong repo (theo Hồ sơ năng lực 12/2026)
+    body = f'<div class="lang-vi">{open(os.path.join(_gd, "body.html")).read()}</div><div class="lang-en" hidden>{open(os.path.join(_gd, "body_en.html")).read()}</div>'
+    EN_EXTRA.update({'Giới thiệu – Magiwan | Công ty TNHH A.D.A': 'About – Magiwan | A.D.A Company Limited'})
+    page('gioi-thieu/', 'Giới thiệu – Magiwan | Công ty TNHH A.D.A', body, 'Giới thiệu',
+         'Công ty TNHH A.D.A (A.D.A Company Limited), thương hiệu Magiwan, thành lập 28/10/2003: giải pháp giám sát phương tiện, định vị và IoT không dây.')
+else:
+    page('gioi-thieu/', 'Giới thiệu – Magiwan | Công ty TNHH A.D.A', body, 'Giới thiệu', txt(gt_html)[:180] if gt_html else '')
 
 # ---------------- Trang page có nội dung riêng (ngoài gioi-thieu) ----------------
 for sl, pg in pages_by_slug.items():
