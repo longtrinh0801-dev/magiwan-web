@@ -2,14 +2,14 @@
  "id": 9000005,
  "slug": "thiet-bi-giam-sat-hanh-trinh-camera-ai-nghi-dinh-319",
  "date": "2026-12-07T10:00:00",
- "title": "Thiết bị giám sát hành trình tích hợp camera AI theo Nghị định 319/2026",
+ "title": "Thiết bị giám sát hành trình MDVR tích hợp camera AI theo Nghị định 319/2026",
  "excerpt": "Một đầu ghi AI gộp giám sát hành trình, camera người lái, camera khoang khách và cảnh báo tại xe. Yêu cầu của Nghị định 319/2026, các kênh kết nối, lưu trữ, thông số và cấu hình theo loại xe.",
  "categories": [
   336
  ],
- "featured": "img/hero.jpg",
+ "featured": "img/hero_mdvr.jpg",
  "interactive": "tuong-tac.html",
- "title_en": "Journey monitoring device with integrated AI cameras under Decree No. 319/2026/ND-CP",
+ "title_en": "MDVR journey monitoring device with integrated AI cameras under Decree No. 319/2026/ND-CP",
  "excerpt_en": "One AI recorder combines journey monitoring, the driver camera, the passenger cabin camera and in-vehicle alerts. What Decree No. 319/2026/ND-CP requires, connections, storage, specifications and configurations by vehicle type.",
  "interactive_en": "tuong-tac-en.html"
 }
