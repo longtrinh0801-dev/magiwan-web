@@ -10,6 +10,7 @@ os.makedirs(OUT, exist_ok=True)
 shutil.copytree(os.path.join(ROOT, 'assets'), os.path.join(OUT, 'assets'), dirs_exist_ok=True)
 posts = json.load(open(f'{D}/posts.json')); pages = json.load(open(f'{D}/pages.json'))
 cats = {c['id']: c for c in json.load(open(f'{D}/categories.json'))}
+HIDDEN_CATS = {107}  # chuyên mục gỡ khỏi website (Tổng quan công ty → trang Giới thiệu)
 media = {m['id']: m for m in json.load(open(f'{D}/media.json'))}
 
 # ---------------- Bài viết bổ sung (content/posts/<slug>/) ----------------
@@ -263,7 +264,7 @@ ND319_GROUPS = [('Giải pháp đáp ứng Nghị định 319/2026', ND319),
  ('Xe khách trên 29 chỗ, xe giường nằm', 'camera-hanh-trinh-cho-xe-khach-nghi-dinh-10-2020-nd-cp'),
  ('Xe đầu kéo, container', 'camera-hanh-trinh-xe-container-dau-keo-nghi-dinh-10-2020-nd-cp')]
 NAV = [
- ('Giới thiệu', 'gioi-thieu/', [None, ('Về Magiwan', 'gioi-thieu/'), ('Tổng quan công ty', cat_url(107)), ('Văn hóa', cat_url(110)), ('Sự kiện', cat_url(109)), ('Tuyển dụng', cat_url(91))]),
+ ('Giới thiệu', 'gioi-thieu/', [None, ('Về Magiwan', 'gioi-thieu/'), ('Văn hóa', cat_url(110)), ('Sự kiện', cat_url(109)), ('Tuyển dụng', cat_url(91))]),
  ('Giải pháp', cat_url(93), [None, ('Giải pháp đáp ứng NĐ 319/2026', ND319 + '/'), ('Giải pháp theo loại phương tiện', HUB + '/')]
    + [(t, U(sl), 'ind') for t, sl in ND319_GROUPS if U(sl)] + [('Giải pháp theo chức năng', cat_url(98))]),
  ('Sản phẩm', cat_url(94), [None] + [(cn(c), cat_url(c)) for c in (336, 345, 344, 100, 101, 102, 103) if c in cats]),
@@ -394,7 +395,7 @@ def sidebar(p=None, cid=None):
     if sec == 'Tin tức': group = [60, 69, 332, 92, 1]
     elif sec == 'Sản phẩm': group = [336, 345, 344, 100, 101, 102, 103]
     elif sec == 'Giải pháp': group = [98, 99]
-    elif sec == 'Giới thiệu': group = [107, 110, 109, 91]
+    elif sec == 'Giới thiệu': group = [110, 109, 91]
     else: group = [95, 42, 93, 94]
     cnt = lambda c: sum(1 for q in posts if set(q['categories']) & descendants(c))
     lis = ''.join(f'<li><a href="{{{{R}}}}{cat_url(c)}">{esc(cn(c))}<em>{cnt(c)}</em></a></li>' for c in group if c in cats)
@@ -507,6 +508,7 @@ for cid, c in cats.items():
         sub = '<div class="subcats">' + ''.join(f'<a class="lk" href="{{{{R}}}}{cat_url(k["id"])}">{esc(cn(k["id"]))}<small>{sum(1 for q in posts if set(q["categories"]) & descendants(k["id"]))} bài viết</small></a>' for k in kids) + '</div>'
     ch = cat_chain(cid)
     cr = [(cn(x['id']), cat_url(x['id'])) for x in ch[:-1]] + [(cn(cid), None)]
+    if cid in HIDDEN_CATS: continue
     listing(cat_url(cid), cn(cid), pl, top_section(cid), cr, INTRO.get(cid, ''), chips_for(cid), sub)
 
 # Tin tức hub (tất cả tin + chuyên mục khác)
@@ -520,7 +522,7 @@ gt_html = clean(gt['content']['rendered']) if gt else ''
 intro_posts = [p for p in posts if set(p['categories']) & descendants(106)]
 body = f'''<section class="dark lines phero"><div class="wrap">{crumbs([('Giới thiệu', None)])}<span class="eyebrow" style="margin-top:18px">Về chúng tôi</span>
 <h1>Magiwan – Wireless World</h1><p class="muted" style="max-width:680px;margin:0">Công ty TNHH A.D.A (Asian Dragon Company Limited) – đơn vị cung cấp giải pháp giám sát, điều phối phương tiện và thiết bị không dây từ năm 2003.</p>
-<div class="chips"><a href="{{{{R}}}}{cat_url(107)}">Tổng quan công ty</a><a href="{{{{R}}}}{cat_url(110)}">Văn hóa</a><a href="{{{{R}}}}{cat_url(109)}">Sự kiện</a><a href="{{{{R}}}}{cat_url(91)}">Tuyển dụng</a></div></div></section>
+<div class="chips"><a href="{{{{R}}}}{cat_url(110)}">Văn hóa</a><a href="{{{{R}}}}{cat_url(109)}">Sự kiện</a><a href="{{{{R}}}}{cat_url(91)}">Tuyển dụng</a></div></div></section>
 <div class="wrap layout"><article class="prose">{gt_html}</article>{sidebar(cid=107)}</div>
 <section class="sec bg-soft"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Câu chuyện Magiwan</span><h2>Tổng quan, văn hóa & sự kiện</h2></div></div>
 <div class="cards">{''.join(card(p) for p in intro_posts[:9])}</div></div></section>'''
@@ -559,6 +561,8 @@ for sl, dst in REDIRECTS.items():
 for sl, dst in PAGE_MAP.items():
     if sl and '#' not in sl and dst and dst.rstrip('/') != sl:
         alias(sl + '/', dst, sl)
+for _c in HIDDEN_CATS:  # URL chuyên mục cũ chuyển về trang Giới thiệu
+    if _c in cats: alias(cat_url(_c), 'gioi-thieu/', 'Giới thiệu')
 
 # ---------------- Liên hệ ----------------
 MAIL_I = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
@@ -668,10 +672,10 @@ h4 = h4.replace('<meta charset="utf-8">', '<meta charset="utf-8"><script>(functi
 open(f4, 'w').write(h4)
 open(os.path.join(OUT, '.nojekyll'), 'w').write('')
 idx = [{'t': p['title_t'], 'u': p['url'], 'c': cn(p['pcat']), 'd': vdate(p['date']), 'x': txt(p['clean'])[:400]} for p in posts]
-idx += [{'t': cn(c), 'u': cat_url(c), 'c': 'Chuyên mục', 'd': '', 'x': ''} for c in cats if any(set(q['categories']) & descendants(c) for q in posts)]
+idx += [{'t': cn(c), 'u': cat_url(c), 'c': 'Chuyên mục', 'd': '', 'x': ''} for c in cats if c not in HIDDEN_CATS and any(set(q['categories']) & descendants(c) for q in posts)]
 idx += [{'t': t, 'u': u, 'c': 'Trang', 'd': '', 'x': ''} for t, u in (('Giới thiệu', 'gioi-thieu/'), ('Liên hệ', 'lien-he/'), ('Dịch vụ', 'dich-vu/'), ('Tin tức', 'tin-tuc/'))]
 open(f'{OUT}/assets/js/search-index.js', 'w').write('window.MGW_IDX=' + json.dumps(idx, ensure_ascii=False, separators=(',', ':')) + ';')
-urls = [''] + [p['url'] for p in posts] + [cat_url(c) for c in cats] + ['gioi-thieu/', 'lien-he/', 'dich-vu/', 'tin-tuc/']
+urls = [''] + [p['url'] for p in posts] + [cat_url(c) for c in cats if c not in HIDDEN_CATS] + ['gioi-thieu/', 'lien-he/', 'dich-vu/', 'tin-tuc/']
 open(f'{OUT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>https://www.magiwan.vn/{u}</loc></url>' for u in urls) + '</urlset>')
 open(f'{OUT}/robots.txt', 'w').write('User-agent: *\nAllow: /\nSitemap: https://www.magiwan.vn/sitemap.xml\n')
 print('built', len(posts), 'posts', len(cats), 'cats')
