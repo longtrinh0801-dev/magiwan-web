@@ -59,11 +59,12 @@
     if(dict[k])return s.replace(s.trim(),dict[k]);
     for(var i=0;i<NUM.length;i++)if(NUM[i][0].test(k))return s.replace(s.trim(),k.replace(NUM[i][0],NUM[i][1]));return null}
   function walk(n){if(n.nodeType===3){var t=tr(n.nodeValue);if(t!==null){orig.push([n,n.nodeValue]);n.nodeValue=t}return}
-    if(n.nodeType!==1||/^(SCRIPT|STYLE)$/.test(n.tagName)||n.classList.contains('prose')||n===tb||n===lb)return;
+    if(n.nodeType!==1||/^(SCRIPT|STYLE)$/.test(n.tagName)||n.classList.contains('prose')||n.classList.contains('lang-vi')||n.classList.contains('lang-en')||n===tb||n===lb)return;
     ['placeholder','aria-label','title','alt'].forEach(function(a){var v=n.getAttribute(a);if(v){var t=tr(v);if(t!==null){origAttr.push([n,a,v]);n.setAttribute(a,t)}}});
     for(var c=n.firstChild;c;c=c.nextSibling)walk(c)}
-  function apply(){if(lang==='en'){walk(document.body);var t=tr(document.title);if(t)document.title=t;d.lang='en';
-      var pr=document.querySelector('.prose');if(pr&&!note){note=document.createElement('p');note.className='lang-note';
+  function both(){document.querySelectorAll('.lang-vi').forEach(function(e){e.hidden=lang==='en'});document.querySelectorAll('.lang-en').forEach(function(e){e.hidden=lang!=='en'})}
+  function apply(){both();if(lang==='en'){walk(document.body);var t=tr(document.title);if(t)document.title=t;d.lang='en';
+      var pr=document.querySelector('.prose');if(pr&&!note&&!pr.querySelector('.lang-en')){note=document.createElement('p');note.className='lang-note';
         note.textContent='This article is currently available in Vietnamese only. Navigation, headings and summaries are shown in English.';pr.insertBefore(note,pr.firstChild)}}
     else{orig.forEach(function(o){o[0].nodeValue=o[1]});origAttr.forEach(function(o){o[0].setAttribute(o[1],o[2])});orig=[];origAttr=[];
       document.title=origTitle;d.lang='vi';if(note){note.remove();note=null}}

@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Decree 319/2026: AI-enabled vehicle management solution | Magiwan</title>
+<meta content="Decree 319/2026 makes journey monitoring devices, driver cameras and AI passenger cabin cameras mandatory. See the roadmap by vehicle type and the 3-in-1 solution from" name="description"/>
+<meta content="Decree 319/2026: AI-enabled vehicle management solution" property="og:title"/>
+<meta content="../img/01_anh_bia.png" property="og:image"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&amp;family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap&amp;subset=vietnamese" rel="stylesheet"/>
+<style>
+:root{
+  --orange:#EB7F2F; --orange-l:#F69132; --orange-d:#E5712D; --orange-text:#B8480A; --tint:#FDEBDD;
+  --charcoal:#383B3E; --cam:#1F2225; --cam-2:#2A2E32;
+  --g600:#6B7075; --g200:#D9DCDF; --g100:#E9EBED; --g50:#F4F5F6; --data:#1E7FA6;
+  --grad:linear-gradient(135deg,var(--orange-l),var(--orange-d));
+  --f-head:'Montserrat',Arial,sans-serif; --f-body:'Open Sans',Arial,sans-serif;
+  --measure:68ch; --wide:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 18px/1.7 var(--f-body);color:var(--charcoal);background:#fff;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--orange-text);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--f-head);color:var(--charcoal);margin:0}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:var(--wide);margin:0 auto;padding:0 28px}
+.col{max-width:var(--measure)}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--g100)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.top img{height:46px;width:auto}
+.call{display:inline-flex;align-items:center;gap:10px;font:700 15px/1 var(--f-head);color:var(--charcoal);text-decoration:none;padding:11px 18px;border-radius:999px;background:var(--grad)}
+.call:hover{filter:brightness(1.05)}
+.call svg{width:16px;height:16px}
+
+/* hero */
+.hero{background:var(--g50);padding:64px 0 72px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center}
+.kicker{font:600 15px/1.4 var(--f-head);color:var(--orange-text);margin:0 0 18px}
+.hero h1{font-size:clamp(34px,4.2vw,54px);line-height:1.06;letter-spacing:-.025em;font-weight:800}
+.hero h1 .soft{display:block;color:var(--g600);font-weight:700}
+.lede{font-size:19px;line-height:1.65;margin:24px 0 0;max-width:46ch}
+.count{display:flex;align-items:baseline;gap:14px;margin-top:32px;padding-top:24px;border-top:1px solid var(--g200)}
+.count b{font:800 44px/1 var(--f-head);letter-spacing:-.02em;color:var(--charcoal)}
+.count span{font-size:15px;line-height:1.45;color:var(--g600);max-width:26ch}
+
+/* camera frame */
+.cam{position:relative;aspect-ratio:16/11;border-radius:20px;background:var(--cam);overflow:hidden;box-shadow:0 30px 60px -30px rgba(56,59,62,.55),0 0 0 1px rgba(56,59,62,.08)}
+.cam svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.osd{position:absolute;top:16px;left:18px;font:600 12.5px/1.55 var(--f-head);color:#F2F3F4;letter-spacing:.02em;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.osd .rec{display:inline-flex;align-items:center;gap:6px;color:#fff}
+.osd .rec i{width:8px;height:8px;border-radius:50%;background:#E5484D;display:inline-block;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.ir{position:absolute;top:16px;right:18px;font:600 12px/1 var(--f-head);color:#C9CDD1;padding:6px 9px;border:1px solid rgba(255,255,255,.22);border-radius:6px}
+.timer{position:absolute;font:700 13px/1 var(--f-head);color:var(--cam);background:var(--orange-l);padding:6px 9px;border-radius:6px;opacity:0}
+.alert{position:absolute;left:18px;right:18px;bottom:16px;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:var(--grad);color:var(--charcoal);transform:translateY(130%);opacity:0}
+.alert svg{width:28px;height:28px;flex:none}
+.alert strong{font:800 17px/1.2 var(--f-head);display:block}
+.alert small{font-size:13px;display:block;margin-top:3px}
+.cam.run .scan{animation:scan 1.3s ease-in-out .2s 1 both}
+@keyframes scan{from{transform:translateY(-10%)}to{transform:translateY(110%)}}
+.facebox{opacity:0;transform-origin:50% 40%}
+.cam.run .facebox{animation:lock .5s cubic-bezier(.2,.8,.2,1) 1.4s both}
+@keyframes lock{from{opacity:0;transform:scale(1.35)}to{opacity:1;transform:scale(1)}}
+.lm{opacity:0}
+.cam.run .lm{animation:fadein .4s ease 1.8s both}
+@keyframes fadein{to{opacity:1}}
+.cam.run .timer{animation:fadein .2s ease 2s both}
+.cam.alerting .alert{transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s;transform:none;opacity:1}
+.cam.alerting .facebox path{stroke:#F69132}
+.eye-open{transition:opacity .25s}
+.cam.closed .eye-open{opacity:0}
+.cam-cap{font-size:14px;color:var(--g600);margin:14px 2px 0;line-height:1.5}
+
+/* article flow */
+section{padding:88px 0}
+section.alt{background:var(--g50)}
+h2{font-size:clamp(28px,3.2vw,40px);line-height:1.15;letter-spacing:-.02em;font-weight:800;max-width:30ch}
+.sub{font-size:19px;color:var(--g600);margin:16px 0 0;max-width:60ch}
+.prose p{margin:0 0 1.1em}
+.prose{margin-top:28px}
+
+/* three changes */
+.changes{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;border-top:2px solid var(--charcoal)}
+.changes article{padding:28px 32px 8px 0}
+.changes article+article{padding-left:32px;border-left:1px solid var(--g200)}
+.changes h3{font-size:21px;line-height:1.3;margin-bottom:12px}
+.changes p{margin:0;font-size:16.5px;line-height:1.65}
+.changes .ref{display:block;margin-top:14px;font-size:14px;color:var(--g600)}
+.glyph{width:44px;height:44px;margin-bottom:18px}
+
+/* fleet selector */
+.picker{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.picker button{font:600 15px/1 var(--f-body);color:var(--charcoal);background:#fff;border:1.5px solid var(--g200);padding:12px 16px;border-radius:999px;cursor:pointer}
+.picker button:hover{border-color:var(--charcoal)}
+.picker button[aria-pressed="true"]{background:var(--charcoal);border-color:var(--charcoal);color:#fff}
+.fleet{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:40px;margin-top:40px;align-items:start}
+.track{position:relative;margin:0;padding:0;list-style:none}
+.track::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:var(--g200)}
+.track li{position:relative;display:grid;grid-template-columns:auto 1fr;gap:4px 24px;padding:0 0 26px 40px}
+.track li::before{content:"";position:absolute;left:4px;top:6px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--g200);transition:border-color .25s,background .25s}
+.track time{font:700 17px/1.3 var(--f-head);color:var(--g600);min-width:7.5em;transition:color .25s}
+.track .what{font-size:16px;line-height:1.55;color:var(--g600);transition:color .25s}
+.track .tag{grid-column:2;font:600 13px/1 var(--f-head);color:var(--orange-text);background:var(--tint);padding:6px 10px;border-radius:999px;justify-self:start;margin-top:6px;display:none;white-space:nowrap}
+.track li.hit::before{border-color:var(--orange);background:var(--orange)}
+.track li.hit time{color:var(--charcoal)}
+.track li.hit .what{color:var(--charcoal)}
+.track li.hit .tag{display:inline-block}
+.track li.mark::before{border-color:var(--charcoal)}
+.rx{background:#fff;border-radius:18px;padding:28px;border:1px solid var(--g200);position:sticky;top:96px}
+.rx h3{font-size:22px;line-height:1.25}
+.rx .lead{font-size:15px;color:var(--g600);margin:6px 0 18px}
+.rx ul{margin:0;padding:0;list-style:none}
+.rx li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--g100);font-size:16px;line-height:1.5}
+.rx li svg{flex:none;width:20px;height:20px;margin-top:3px}
+.rx .note{font-size:13.5px;color:var(--g600);margin:16px 0 0;line-height:1.5}
+.warn{margin-top:36px;display:flex;gap:16px;align-items:flex-start;padding:20px 22px;border-radius:14px;background:var(--tint);max-width:820px}
+.warn svg{flex:none;width:26px;height:26px;margin-top:2px}
+.warn p{margin:0;font-size:16.5px;line-height:1.6}
+
+/* specs */
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:44px}
+.specs div{padding:22px 0;border-top:1px solid var(--g200)}
+.specs dt{font:700 17px/1.3 var(--f-head);margin-bottom:8px}
+.specs dd{margin:0;font-size:16.5px;line-height:1.6}
+.specs .v{font:700 1em var(--f-head);color:var(--data);font-variant-numeric:tabular-nums}
+
+/* behaviours explorer */
+.bx{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;margin-top:44px;align-items:start}
+.bx-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bx-list h3{grid-column:1/-1;font-size:15px;font-weight:700;color:var(--g600);margin:14px 0 4px}
+.bx-list h3:first-child{margin-top:0}
+.bx-list button{display:flex;align-items:center;gap:12px;text-align:left;font:600 15.5px/1.3 var(--f-body);color:var(--charcoal);background:#fff;border:1.5px solid var(--g200);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:58px}
+.bx-list button:hover{border-color:var(--charcoal)}
+.bx-list button[aria-pressed="true"]{border-color:var(--orange);background:var(--tint)}
+.bx-list button svg{flex:none;width:28px;height:28px}
+.bx-card{position:sticky;top:96px;border-radius:20px;background:var(--cam);color:#E9EAEC;padding:28px;min-height:360px}
+.bx-card .say{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:14px;background:var(--grad);color:var(--charcoal)}
+.bx-card .say svg{flex:none;width:30px;height:30px}
+.bx-card .say q{font:800 22px/1.25 var(--f-head);quotes:"“" "”"}
+.bx-card .say small{display:block;font-size:13.5px;margin-top:6px}
+.bx-card dl{margin:22px 0 0;display:grid;grid-template-columns:auto 1fr;gap:12px 18px;font-size:15.5px;line-height:1.5}
+.bx-card dt{color:#A4A8AD}
+.bx-card dd{margin:0;color:#fff}
+.bx-card .kind{display:inline-block;font:700 13px/1 var(--f-head);padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.3)}
+.bx-card .kind.vi{background:#fff;color:var(--charcoal);border-color:#fff}
+.bx-foot{font-size:14px;color:var(--g600);margin-top:22px;max-width:70ch}
+
+/* architecture tabs */
+.tabs{display:flex;gap:4px;margin-top:40px;border-bottom:1px solid var(--g200);overflow-x:auto}
+.tabs button{font:700 15px/1 var(--f-head);color:var(--g600);background:none;border:0;padding:16px 18px;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--charcoal);border-bottom-color:var(--orange)}
+.panel{padding-top:28px}
+.panel[hidden]{display:none}
+.panel figure{margin:0}
+.panel img{border-radius:14px;border:1px solid var(--g100)}
+.panel figcaption{font-size:16px;line-height:1.6;margin-top:16px;max-width:72ch}
+
+/* layers prose */
+.layers{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:48px}
+.layers h3{font-size:19px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.layers h3 i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--charcoal);color:#fff;font:700 14px/1 var(--f-head)}
+.layers p{margin:0;font-size:16.5px;line-height:1.65}
+
+/* retention chart */
+.ret{margin-top:44px;max-width:980px}
+.ret-scale{display:grid;grid-template-columns:220px 1fr;font-size:13px;color:var(--g600)}
+.ret-scale .ticks{position:relative;height:22px}
+.ret-scale .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.ret-row{display:grid;grid-template-columns:220px 1fr;align-items:center;padding:16px 0;border-top:1px solid var(--g200)}
+.ret-row h3{font-size:16px;line-height:1.35}
+.ret-row h3 small{display:block;font:400 13.5px/1.4 var(--f-body);color:var(--g600);margin-top:2px}
+.bars{position:relative;display:grid;gap:6px}
+.bar{height:26px;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;font:700 13px/1 var(--f-head);white-space:nowrap;min-width:max-content}
+.bar.d{background:var(--charcoal);color:#fff}
+.bar.s{background:var(--tint);color:var(--orange-text);box-shadow:inset 0 0 0 1.5px var(--orange)}
+.bar.c{background:var(--grad);color:var(--charcoal)}
+.legend{display:flex;flex-wrap:wrap;gap:20px;margin-top:20px;font-size:14px;color:var(--g600)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+
+/* steps */
+.steps{counter-reset:s;list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.steps li{counter-increment:s;padding:0 28px 0 0;position:relative}
+.steps li+li{padding-left:28px;border-left:1px solid var(--g200)}
+.steps li::before{content:counter(s);display:block;font:800 56px/1 var(--f-head);color:transparent;-webkit-text-stroke:1.5px var(--orange);margin-bottom:14px}
+.steps h3{font-size:18px;line-height:1.3;margin-bottom:8px}
+.steps p{margin:0;font-size:16px;line-height:1.6}
+
+/* cta */
+.cta{background:var(--charcoal);color:#fff;padding:72px 0}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center}
+.cta h2{color:#fff;max-width:22ch}
+.cta p{color:#D5D8DB;margin:14px 0 0;max-width:52ch}
+.cta .acts{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.cta .call{font-size:18px;padding:16px 26px;justify-content:center}
+.cta .mail{color:#fff;text-align:center;font-size:15.5px}
+.sources{padding:40px 0 56px;font-size:14px;line-height:1.6;color:var(--g600)}
+.sources p{max-width:90ch;margin:0 0 .6em}
+
+/* responsive */
+@media (max-width:980px){
+  .hero .wrap,.fleet,.bx,.cta .wrap{grid-template-columns:1fr}
+  .changes,.layers{grid-template-columns:1fr}
+  .changes article,.changes article+article{padding:24px 0;border-left:0;border-top:1px solid var(--g200)}
+  .changes article:first-child{border-top:0}
+  .steps{grid-template-columns:1fr 1fr;gap:32px 0}
+  .steps li:nth-child(3){padding-left:0;border-left:0}
+  .rx,.bx-card{position:static}
+  section{padding:64px 0}
+}
+@media (max-width:620px){
+  .track li{grid-template-columns:1fr;padding-bottom:22px}
+  .track time{min-width:0}
+  .track .tag{grid-column:1}
+  body{font-size:17px}
+  .wrap{padding:0 20px}
+  .hero{padding:40px 0 48px}
+  .specs{grid-template-columns:1fr}
+  .bx-list{grid-template-columns:1fr}
+  .bx-card dl{grid-template-columns:1fr;gap:2px}
+  .bx-card dd{margin:0 0 12px}
+  .steps{grid-template-columns:1fr}
+  .steps li,.steps li+li{padding:0 0 24px;border-left:0}
+  .ret-scale,.ret-row{grid-template-columns:1fr}
+  .ret-scale>span{display:none}
+  .ret-row h3{margin-bottom:10px}
+  .osd{font-size:10.5px;top:10px;left:12px}
+  .alert{left:10px;right:10px;bottom:10px;padding:10px 12px}
+  .alert strong{font-size:15px}
+  .top img{height:38px}
+  .call{font-size:14px;padding:10px 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .facebox,.lm,.timer{opacity:1}
+}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="wrap">
+<a aria-label="Magiwan, home page" href="../../index.html"><img alt="Magiwan Wireless World" height="40" src="../../assets/img/logo-light.png"/></a>
+<a class="lngsw" href="../tuong-tac/" style="margin:0 12px 0 auto;font:700 13px Montserrat,Arial,sans-serif;color:#B8480A;text-decoration:none;border:1px solid #F3DCC8;border-radius:999px;padding:7px 13px;white-space:nowrap">Tiếng Việt</a><a class="call" href="tel:19006061"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>1900 6061</a>
+</div>
+</header>
+<main>
+<!-- HERO -->
+<section aria-labelledby="h1" class="hero">
+<div class="wrap">
+<div>
+<p class="kicker">Decree No. 319/2026/ND-CP and the draft National Technical Regulation of the Ministry of Public Security</p>
+<h1 id="h1">On-vehicle cameras must recognise a drowsy driver on their own</h1>
+<p class="lede">That is one of the new requirements. From 01/07/2027, commercial transport vehicles must have a journey monitoring device, a driver camera and a passenger cabin camera. The devices must use AI to detect violations automatically, alert in Vietnamese and send data to the Traffic Police Department.</p>
+<div class="count"><b class="num" id="days">207</b><span>days until Decree 319 takes effect on 01/07/2027</span></div>
+</div>
+<div>
+<div aria-label="Driver camera simulation: AI detects a driver whose eyes are closed for more than 2 seconds and plays a spoken alert in Vietnamese" class="cam" id="cam" role="img">
+<svg aria-hidden="true" class="scene" preserveaspectratio="xMidYMid slice" viewbox="0 0 640 440">
+<defs>
+<radialgradient cx="50%" cy="42%" id="vig" r="70%"><stop offset="0" stop-color="#3A3F44"></stop><stop offset="1" stop-color="#16181A"></stop></radialgradient>
+<lineargradient id="scanG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F69132" stop-opacity="0"></stop><stop offset=".85" stop-color="#F69132" stop-opacity=".22"></stop><stop offset="1" stop-color="#F69132" stop-opacity=".9"></stop></lineargradient>
+<pattern height="4" id="lines" patternunits="userSpaceOnUse" width="4"><rect fill="#fff" height="1" opacity=".035" width="4"></rect></pattern>
+</defs>
+<rect fill="url(#vig)" height="440" width="640"></rect>
+<!-- cabin: window pillar & headrest -->
+<path d="M0 0 L120 0 L60 440 L0 440 Z" fill="#26292C"></path>
+<path d="M520 0 L640 0 L640 440 L600 440 Z" fill="#232629"></path>
+<rect fill="#2B2F33" height="120" rx="40" width="140" x="250" y="70"></rect>
+<!-- driver -->
+<path d="M170 440 C 180 330, 240 300, 320 300 C 400 300, 460 330, 470 440 Z" fill="#4A4F55"></path>
+<path d="M296 262 h48 v46 h-48 z" fill="#5A6066"></path>
+<ellipse cx="320" cy="200" fill="#6D737A" rx="62" ry="76"></ellipse>
+<path d="M258 186 C 258 130, 290 112, 320 112 C 352 112, 384 132, 382 186 C 372 150, 350 140, 320 140 C 290 140, 268 150, 258 186 Z" fill="#3E4348"></path>
+<!-- eyes -->
+<g class="eye-open" fill="#2A2E32"><ellipse cx="296" cy="196" rx="9" ry="5"></ellipse><ellipse cx="344" cy="196" rx="9" ry="5"></ellipse></g>
+<g stroke="#2A2E32" stroke-linecap="round" stroke-width="3"><path d="M287 197 q9 4 18 0"></path><path d="M335 197 q9 4 18 0"></path></g>
+<path d="M318 206 q-6 18 2 22" fill="none" stroke="#575D63" stroke-linecap="round" stroke-width="3"></path>
+<path d="M302 246 q18 6 36 0" fill="none" stroke="#4A4F55" stroke-linecap="round" stroke-width="4"></path>
+<!-- seatbelt -->
+<path d="M408 318 L 250 440 L 282 440 L 430 334 Z" fill="#2E3236"></path>
+<!-- steering wheel -->
+<path d="M120 440 C 160 360, 480 360, 520 440" fill="none" stroke="#1B1D20" stroke-width="26"></path>
+<rect fill="url(#lines)" height="440" width="640"></rect>
+<!-- landmarks -->
+<g class="lm" fill="#F69132">
+<circle cx="287" cy="196" r="2.6"></circle><circle cx="305" cy="196" r="2.6"></circle><circle cx="335" cy="196" r="2.6"></circle><circle cx="353" cy="196" r="2.6"></circle>
+<circle cx="320" cy="228" r="2.6"></circle><circle cx="302" cy="246" r="2.6"></circle><circle cx="338" cy="246" r="2.6"></circle><circle cx="320" cy="250" r="2.6"></circle>
+<circle cx="268" cy="214" r="2.6"></circle><circle cx="372" cy="214" r="2.6"></circle><circle cx="320" cy="272" r="2.6"></circle>
+<path d="M268 214 L302 246 L320 272 L338 246 L372 214 M287 196 L320 228 L353 196 M305 196 L320 228 L335 196" fill="none" stroke="#F69132" stroke-opacity=".55" stroke-width="1"></path>
+</g>
+<!-- face box corners -->
+<g class="facebox" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-width="3.5">
+<path d="M244 140 v-24 h24"></path><path d="M372 116 h24 v24"></path><path d="M396 264 v24 h-24"></path><path d="M268 288 h-24 v-24"></path>
+</g>
+<!-- scan line -->
+<g class="scan"><rect fill="url(#scanG)" height="60" width="640" x="0" y="-60"></rect></g>
+</svg>
+<div aria-hidden="true" class="osd num">
+<div class="rec"><i></i>51B-123.45   GPLX 79012345xxxx</div>
+<div>DRIVER: NGUYEN VAN A</div>
+<div>10.80021N 106.66152E   <span id="spd">62</span> km/h</div>
+<div><span id="clk">06/12/2026 14:32:07</span>   CAM-LX01</div>
+</div>
+<div aria-hidden="true" class="ir">IR · AI</div>
+<div aria-hidden="true" class="timer num" id="timer" style="left:64.5%;top:34%">Eyes closed 0.0 s</div>
+<div aria-hidden="true" class="alert">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"></path></svg>
+<div><strong>“Lái xe buồn ngủ, mệt mỏi” (Driver drowsy, fatigued)</strong><small>Repeated every 5 seconds · photo and 10-second video sent to the server</small></div>
+</div>
+</div>
+<p class="cam-cap">Simulation: AI detects a driver whose eyes are closed for more than 2 seconds while moving and immediately plays a spoken alert in Vietnamese. The text in the top corner is overlaid on the video as required by the draft National Technical Regulation.</p>
+</div>
+</div>
+</section>
+<!-- WHAT CHANGES -->
+<section aria-labelledby="h-changes">
+<div class="wrap">
+<h2 id="h-changes">Three changes for every fleet</h2>
+<div class="changes">
+<article>
+<svg aria-hidden="true" class="glyph" fill="none" viewbox="0 0 44 44"><rect height="20" rx="5" stroke="#383B3E" stroke-width="2.5" width="20" x="3" y="12"></rect><rect fill="#FDEBDD" height="20" rx="5" stroke="#EB7F2F" stroke-width="2.5" width="20" x="21" y="8"></rect><rect height="20" rx="5" stroke="#383B3E" stroke-width="2.5" width="20" x="12" y="20"></rect></svg>
+<h3>Three devices in one system</h3>
+<p>Every vehicle under management needs journey monitoring, a driver camera and a passenger cabin camera. The three functions may be combined in one device set.</p>
+<span class="ref">Article 4, Decree 319</span>
+</article>
+<article>
+<svg aria-hidden="true" class="glyph" fill="none" viewbox="0 0 44 44"><path d="M4 22c5-8 11-12 18-12s13 4 18 12c-5 8-11 12-18 12S9 30 4 22z" stroke="#383B3E" stroke-width="2.5"></path><circle cx="22" cy="22" fill="#EB7F2F" r="6"></circle><path d="M6 6h7M6 6v7M38 6h-7M38 6v7M6 38h7M6 38v-7M38 38h-7M38 38v-7" stroke="#EB7F2F" stroke-linecap="round" stroke-width="2.5"></path></svg>
+<h3>AI is mandatory</h3>
+<p>Devices must automatically detect 10 dangerous or illegal behaviours, with a correct detection rate of 90% or more, and alert on the vehicle immediately.</p>
+<span class="ref">Article 5, Decree 319 and Appendix C of the draft National Technical Regulation</span>
+</article>
+<article>
+<svg aria-hidden="true" class="glyph" fill="none" viewbox="0 0 44 44"><rect height="34" rx="3" stroke="#383B3E" stroke-width="2.5" width="15" x="26" y="5"></rect><path d="M30 13h7M30 19h7" stroke="#383B3E" stroke-linecap="round" stroke-width="2.5"></path><circle cx="8" cy="30" fill="#EB7F2F" r="5"></circle><path d="M12 26c4-6 7-9 12-11" stroke="#EB7F2F" stroke-dasharray="3 4" stroke-linecap="round" stroke-width="2.5"></path></svg>
+<h3>Data goes straight to the Traffic Police Department</h3>
+<p>Journey data is sent at least every 30 seconds while moving. Violation photos and videos are sent as soon as they are detected, through a service server located in Vietnam.</p>
+<span class="ref">Article 6, Decree 319 and section 2.1.6 of the draft National Technical Regulation</span>
+</article>
+</div>
+</div>
+</section>
+<!-- FLEET PICKER -->
+<section aria-labelledby="h-fleet" class="alt">
+<div class="wrap">
+<h2 id="h-fleet">What must your vehicle install, and when?</h2>
+<p class="sub">Choose a vehicle type to see the applicable deadlines and the Magiwan device configuration we recommend.</p>
+<div aria-label="Choose a vehicle type" class="picker" role="group">
+<button aria-pressed="true" data-v="tai" type="button">Commercial trucks</button>
+<button aria-pressed="false" data-v="dauko" type="button">Tractor units</button>
+<button aria-pressed="false" data-v="k8" type="button">Passenger vehicles under 8 seats</button>
+<button aria-pressed="false" data-v="k829" type="button">8–29 seat coaches</button>
+<button aria-pressed="false" data-v="k29" type="button">Coaches over 29 seats</button>
+<button aria-pressed="false" data-v="noibo" type="button">In-house transport vehicles</button>
+<button aria-pressed="false" data-v="cuu" type="button">Ambulances, rescue vehicles</button>
+</div>
+<div class="fleet">
+<ol aria-live="polite" class="track" id="track">
+<li class="mark" data-k="m0"><time datetime="2026-08-13">13/08/2026</time><span class="what">The Government issues Decree No. 319/2026/ND-CP.</span></li>
+<li data-k="m1"><time datetime="2027-07-01">01/07/2027</time><span class="what">The Decree takes effect. Newly installed or replacement devices must comply with the Decree and the new National Technical Regulation.</span><span class="tag">Applies to this vehicle</span></li>
+<li data-k="m2"><time datetime="2028-01-01">01/01/2028</time><span class="what">Driver camera mandatory for passenger vehicles under 8 seats, trucks (except tractor units) and in-house transport vehicles.</span><span class="tag">Applies to this vehicle</span></li>
+<li data-k="m3"><time datetime="2029-01-01">01/01/2029</time><span class="what">Passenger cabin camera mandatory for coaches over 29 seats.</span><span class="tag">Applies to this vehicle</span></li>
+<li class="mark" data-k="m4"><time datetime="2029-12-31">31/12/2029</time><span class="what">Devices installed before 01/07/2027 to QCVN 06:2024/BCA reach the end of their permitted use.</span><span class="tag">Replace old devices before this date</span></li>
+<li data-k="m5"><time datetime="2030-01-01">01/01/2030</time><span class="what">Passenger cabin camera mandatory for coaches with 8 to 29 seats.</span><span class="tag">Applies to this vehicle</span></li>
+</ol>
+<aside aria-live="polite" class="rx">
+<h3 id="rx-t">Commercial trucks</h3>
+<p class="lead" id="rx-l">Recommended configuration</p>
+<ul id="rx-u"></ul>
+<p class="note" id="rx-n"></p>
+</aside>
+</div>
+<div class="warn">
+<svg aria-hidden="true" fill="none" stroke="#B8480A" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4M12 17h.01"></path></svg>
+<p><strong>Do not buy more old-standard devices.</strong> Devices meeting QCVN 06:2024/BCA may only be used until 31/12/2029. Investment now should go to devices with an AI processor, remote updates and a spare channel for the passenger cabin camera.</p>
+</div>
+</div>
+</section>
+<!-- SPECS -->
+<section aria-labelledby="h-specs">
+<div class="wrap">
+<h2 id="h-specs">What a device meeting the new standard must do</h2>
+<p class="sub">Summarised from the draft National Technical Regulation QCVN …:2026/BCA, which will replace QCVN 06:2024/BCA. Parameters may change when it is officially issued.</p>
+<dl class="specs">
+<div><dt>Positioning and data transmission</dt><dd>GPS/GNSS with 4G or better. Records the journey every second and sends it to the server at least every <span class="v">30 seconds</span> while moving and every <span class="v">15 minutes</span> when parked. Automatically back-fills after signal loss.</dd></div>
+<div><dt>Driver camera</dt><dd>At least <span class="v">720p</span>, <span class="v">10 frames/second</span>, by day and by night. Each event includes 1 image and a video of at least <span class="v">10 seconds</span>.</dd></div>
+<div><dt>Passenger cabin camera</dt><dd>At least <span class="v">1080p</span>, <span class="v">15 frames/second</span>, clearly showing the aisle and entry doors.</dd></div>
+<div><dt>Driver identification</dt><dd>RFID card swipe or face recognition. Face recognition must resist spoofing with photos, videos and masks; false matches under <span class="v">1%</span>, processing under <span class="v">3 seconds</span>.</dd></div>
+<div><dt>On-vehicle alerts</dt><dd>Spoken alerts in Vietnamese at <span class="v">65–90 dB</span>, ranked across 13 priority levels. A warning 5 minutes before reaching 4 hours of continuous driving.</dd></div>
+<div><dt>Data security</dt><dd>Transmission encrypted with <span class="v">TLS 1.2+</span>, servers in Vietnam, default passwords changed, ports locked. AI models are updated only with a digital signature and SHA-256 hash.</dd></div>
+</dl>
+</div>
+</section>
+<!-- AI BEHAVIOURS -->
+<section aria-labelledby="h-ai" class="alt">
+<div class="wrap">
+<h2 id="h-ai">10 behaviours AI must detect automatically</h2>
+<p class="sub">Choose a behaviour to see the detection condition and the Vietnamese alert phrase the device must play.</p>
+<div class="bx">
+<div aria-label="Choose a behaviour" class="bx-list" id="bxl" role="group">
+<h3>At the driver's seat</h3>
+</div>
+<div aria-live="polite" class="bx-card">
+<div class="say">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"></path></svg>
+<div><q id="bx-say">Driver drowsy, fatigued</q><small id="bx-rep">Repeated every 5 seconds until the behaviour stops</small></div>
+</div>
+<dl>
+<dt>Detected when</dt><dd id="bx-when"></dd>
+<dt>Classification</dt><dd><span class="kind" id="bx-kind"></span></dd>
+<dt>Priority</dt><dd id="bx-pri"></dd>
+<dt>Sent to the server</dt><dd id="bx-send"></dd>
+</dl>
+</div>
+</div>
+<p class="bx-foot">Source: Appendix C and Appendix D, draft National Technical Regulation QCVN …:2026/BCA. Each behaviour must reach an accuracy and detection rate of 90% or more (section 2.1.4).</p>
+</div>
+</section>
+<!-- ARCHITECTURE -->
+<section aria-labelledby="h-arch">
+<div class="wrap">
+<h2 id="h-arch">The Magiwan solution: AI on the vehicle, platform in Vietnam</h2>
+<div class="prose col">
+<p>Founded in 2003, Magiwan specialises in vehicle monitoring and dispatch solutions. The new solution puts AI directly on the device. The device does not need to stream video, so alerts are almost instant and data costs stay low. Management, storage and the connection to the authorities are handled by the Magiwan platform.</p>
+</div>
+<div class="layers">
+<div><h3><i>1</i>On-vehicle devices</h3><p>2-camera AI Dashcam for trucks and small passenger vehicles. 4–8 channel AI MDVR for coaches and buses. ADAS, BSD and passenger cabin cameras added when needed.</p></div>
+<div><h3><i>2</i>Magiwan platform</h3><p>Real-time maps and journeys, an alert centre with video, continuous driving time management. Data kept for the required periods and accounts provided to the Traffic Police Department.</p></div>
+<div><h3><i>3</i>Regulator</h3><p>Data is forwarded to the Traffic Police Department server using the protocol set by the Ministry of Public Security. The Ministry of Construction and road authorities use this data for inspections.</p></div>
+</div>
+<div aria-label="Solution diagram" class="tabs" role="tablist">
+<button aria-controls="p1" aria-selected="true" id="t1" role="tab">Whole system</button>
+<button aria-controls="p2" aria-selected="false" id="t2" role="tab" tabindex="-1">AI model on the device</button>
+<button aria-controls="p3" aria-selected="false" id="t3" role="tab" tabindex="-1">AI functions</button>
+<button aria-controls="p4" aria-selected="false" id="t4" role="tab" tabindex="-1">5-layer platform</button>
+</div>
+<div aria-labelledby="t1" class="panel" id="p1" role="tabpanel"><figure><img alt="Solution architecture: on-vehicle devices, Magiwan platform, Traffic Police Department server and transport operators" height="700" loading="lazy" src="../img/03_kien_truc_giai_phap.png" width="1200"/><figcaption>Data travels from the on-vehicle device, through the Magiwan platform, to the Traffic Police Department server and the operator's dispatchers.</figcaption></figure></div>
+<div aria-labelledby="t2" class="panel" hidden="" id="p2" role="tabpanel"><figure><img alt="Edge AI model architecture: input, pre-processing, recognition model, event rules, output and model lifecycle" height="770" loading="lazy" src="../img/06_kien_truc_mo_hinh_AI.png" width="1200"/><figcaption>Images are pre-processed to be clear by day and by night, then passed through face, object and posture recognition models. The event rules check the results against vehicle speed and time thresholds to limit false alerts. Every new model version must reach the 90% threshold, is digitally signed and cannot be downgraded.</figcaption></figure></div>
+<div aria-labelledby="t3" class="panel" hidden="" id="p3" role="tabpanel"><figure><img alt="6 AI function groups: driver monitoring, driver identification, passenger cabin monitoring, camera anti-tampering, ADAS, BSD" height="860" loading="lazy" src="../img/07_chuc_nang_AI.png" width="1200"/><figcaption>Four function groups required by regulation and two that raise safety further. On the platform, AI scores drivers and helps verify events.</figcaption></figure></div>
+<div aria-labelledby="t4" class="panel" hidden="" id="p4" role="tabpanel"><figure><img alt="5-layer architecture of the Magiwan platform, with security and personal data protection throughout" height="700" loading="lazy" src="../img/08_kien_truc_nen_tang.png" width="1200"/><figcaption>The platform has 5 layers, from device connectivity to the user. Security and personal data protection apply at every layer.</figcaption></figure></div>
+</div>
+</section>
+<!-- RETENTION -->
+<section aria-labelledby="h-ret" class="alt">
+<div class="wrap">
+<h2 id="h-ret">How long data must be kept</h2>
+<p class="sub">Minimum periods under Article 6 of Decree 319. The time axis is logarithmic so both the 3-day and 3-year marks are visible.</p>
+<div class="ret" id="ret">
+<div aria-hidden="true" class="ret-scale"><span></span><div class="ticks" id="ticks"></div></div>
+</div>
+<div class="legend"><span><i style="background:var(--charcoal)"></i>On the device</span><span><i style="background:var(--tint);box-shadow:inset 0 0 0 1.5px var(--orange)"></i>Service server</span><span><i style="background:var(--grad)"></i>Traffic Police Department server</span></div>
+<div class="prose col">
+<p style="margin-top:28px">Facial images and journeys linked to each driver are personal data, including biometric data. Magiwan gives drivers notice and obtains their consent, controls access, keeps audit logs, encrypts data and deletes it when the retention period ends, in line with Article 6(4) of Decree 319 and the Personal Data Protection Law.</p>
+</div>
+</div>
+</section>
+<!-- STEPS -->
+<section aria-labelledby="h-steps">
+<div class="wrap">
+<h2 id="h-steps">Four things to do now</h2>
+<ol class="steps">
+<li><h3>Review the fleet</h3><p>Assign each vehicle to its group and applicable deadline: 2027, 2028, 2029, 2030.</p></li>
+<li><h3>Stop buying old-standard devices</h3><p>Devices meeting QCVN 06:2024/BCA may only be used until 31/12/2029.</p></li>
+<li><h3>Choose upgradable devices</h3><p>AI processor, remote model updates, a spare channel for the passenger cabin camera.</p></li>
+<li><h3>Prepare the procedures</h3><p>Brief drivers on logging in, assign staff to follow alerts, prepare accounts for the traffic police and the personal data file.</p></li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="h-cta" class="cta">
+<div class="wrap">
+<div>
+<h2 id="h-cta">Build a transition roadmap for your fleet</h2>
+<p>Magiwan surveys your fleet and proposes a configuration for each vehicle type and a roadmap to comply with Decree No. 319/2026/ND-CP.</p>
+</div>
+<div class="acts">
+<a class="call" href="tel:19006061"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>Call 1900 6061</a>
+<a class="mail" href="mailto:contact@magiwan.com">contact@magiwan.com</a>
+</div>
+</div>
+</section>
+<div class="sources wrap">
+<p>Legal basis: Decree No. 319/2026/ND-CP of the Government dated 13/08/2026; draft National Technical Regulation QCVN …:2026/BCA on journey monitoring devices and devices recording images of the driver and the passenger compartment (public consultation by the Ministry of Public Security, November 2026). Technical parameters follow the draft and may change. All installed devices must be certified as conforming to the official National Technical Regulation.</p>
+<p>The camera simulation is for illustration only. The licence plate, name and driving licence number are sample data.</p>
+</div>
+</main>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* countdown */
+  const target = Date.UTC(2027, 6, 1, -7); // 00:00 01/7/2027 giờ Việt Nam
+  const d = Math.ceil((target - Date.now()) / 864e5);
+  document.getElementById('days').textContent = d > 0 ? d : 0;
+  if (d <= 0) document.querySelector('.count span').textContent = 'Decree 319 has been in effect since 01/07/2027';
+
+  /* camera hero: one orchestrated sequence */
+  const cam = document.getElementById('cam'), timer = document.getElementById('timer');
+  const clk = document.getElementById('clk');
+  let base = new Date(2026, 11, 6, 14, 32, 7);
+  const pad = n => String(n).padStart(2, '0');
+  const fmt = t => `${pad(t.getDate())}/${pad(t.getMonth()+1)}/${t.getFullYear()} ${pad(t.getHours())}:${pad(t.getMinutes())}:${pad(t.getSeconds())}`;
+  setInterval(() => { base = new Date(base.getTime() + 1000); clk.textContent = fmt(base); }, 1000);
+  const finalState = () => { cam.classList.add('closed', 'alerting'); timer.textContent = 'Eyes closed 2.4 s'; };
+  if (reduce) { finalState(); }
+  else {
+    cam.classList.add('run');
+    setTimeout(() => {
+      cam.classList.add('closed');
+      const t0 = performance.now();
+      const tick = now => {
+        const s = Math.min(2.4, (now - t0) / 1000);
+        timer.textContent = 'Eyes closed ' + s.toFixed(1).replace('.', ',') + ' s';
+        if (s >= 2.0) cam.classList.add('alerting');
+        if (s < 2.4) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, 2100);
+  }
+
+  /* fleet picker */
+  const V = {
+    tai:  {t:'Commercial trucks', hit:['m1','m2','m4'], cfg:['2-camera AI Dashcam: front and driver','Integrated journey monitoring, 4G, GNSS','Driver login by RFID card or face','Optional: blind-spot warning camera (BSD)'], n:'Not required to install a passenger cabin camera.'},
+    dauko:{t:'Tractor units', hit:['m1','m4'], cfg:['2-camera AI Dashcam: front and driver','Integrated journey monitoring, 4G, GNSS','Blind-spot cameras (BSD) on both sides of the cab','Optional: ADAS collision and lane-departure warning'], n:'Article 12 sets no specific deadline for tractor units, so the general deadline of 01/07/2027 applies. Check against official guidance. Not required to install a passenger cabin camera.'},
+    k8:   {t:'Passenger vehicles under 8 seats', hit:['m1','m2','m4'], cfg:['2-camera AI Dashcam: front and driver','Driver login by face recognition','Integrated journey monitoring, 4G, GNSS','Spoken alerts in Vietnamese across 13 priority levels'], n:'Not required to install a passenger cabin camera.'},
+    k829: {t:'8–29 seat coaches', hit:['m1','m4','m5'], cfg:['4-channel AI MDVR','Cameras for the driver, passenger cabin, entry doors and front','Connection to door sensors and engine signals','Passenger cabin camera channel ready before the 01/01/2030 deadline'], n:'Driver camera under the general deadline of 01/07/2027 (Article 12(1)).'},
+    k29:  {t:'Coaches over 29 seats', hit:['m1','m3','m4'], cfg:['6–8 channel AI MDVR','Cameras for the driver, passenger cabin, doors and front','Door sensors, ADAS and blind-spot camera (BSD)','Passenger cabin camera mandatory before 01/01/2029'], n:'Driver camera under the general deadline of 01/07/2027 (Article 12(1)).'},
+    noibo:{t:'In-house transport vehicles', hit:['m1','m2','m4'], cfg:['2-camera AI Dashcam or AI MDVR depending on seat count','Integrated journey monitoring, 4G, GNSS','Driver login by RFID card or face','Shares the management platform with the commercial fleet'], n:'Driver camera mandatory from 01/01/2028.'},
+    cuu:  {t:'Ambulances, rescue vehicles', hit:['m1','m4'], cfg:['2-camera AI Dashcam: front and driver','Integrated journey monitoring, 4G, GNSS','Fast driver login by RFID card','Priority on speeding and continuous driving time alerts'], n:'Article 12 sets no specific deadline for this group, so the general deadline of 01/07/2027 applies. Check against official guidance.'}
+  };
+  const tick = '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#FDEBDD"/><path d="M6 10.5l2.6 2.5L14 7.5" stroke="#B8480A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const btns = document.querySelectorAll('.picker button');
+  function pick(k){
+    const v = V[k];
+    btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === k));
+    document.querySelectorAll('#track li').forEach(li => li.classList.toggle('hit', v.hit.includes(li.dataset.k)));
+    document.getElementById('rx-t').textContent = v.t;
+    document.getElementById('rx-u').innerHTML = v.cfg.map(c => `<li>${tick}<span>${c}</span></li>`).join('');
+    document.getElementById('rx-n').textContent = v.n;
+  }
+  btns.forEach(b => b.addEventListener('click', () => pick(b.dataset.v)));
+  pick('tai');
+
+  /* behaviours explorer */
+  const I = {
+    hand:'<path d="M14 26a10 10 0 1 1 0-.1" stroke="#383B3E" stroke-width="2.4" fill="none"/><circle cx="14" cy="16" r="3" fill="#EB7F2F"/><path d="M4 4l4 4M24 4l-4 4" stroke="#EB7F2F" stroke-width="2.4" stroke-linecap="round"/>',
+    eye:'<path d="M4 13q10 9 20 0" stroke="#EB7F2F" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M8 17l-2 4M14 19v4M20 17l2 4" stroke="#EB7F2F" stroke-width="2.2" stroke-linecap="round"/>',
+    phone:'<rect x="8" y="3" width="12" height="22" rx="3" stroke="#383B3E" stroke-width="2.4" fill="none"/><path d="M12 20h4" stroke="#EB7F2F" stroke-width="2.4" stroke-linecap="round"/>',
+    foot:'<circle cx="12" cy="12" r="8" stroke="#383B3E" stroke-width="2.4" fill="none"/><path d="M15 19q6-2 9 2q0 3-4 3h-6q-2 0-1-3z" fill="#EB7F2F"/>',
+    smoke:'<rect x="3" y="17" width="18" height="5" rx="1.5" stroke="#383B3E" stroke-width="2.2" fill="none"/><rect x="21" y="17" width="4" height="5" fill="#EB7F2F"/><path d="M10 13q-3-3 0-6q3-3 0-5" stroke="#EB7F2F" stroke-width="2" fill="none" stroke-linecap="round"/>',
+    belt:'<circle cx="14" cy="7" r="4" fill="#383B3E"/><path d="M6 25q0-11 8-11q8 0 8 11z" fill="#383B3E"/><path d="M9 13l12 12" stroke="#EB7F2F" stroke-width="3" stroke-linecap="round"/>',
+    cam:'<rect x="3" y="8" width="16" height="12" rx="3" stroke="#EB7F2F" stroke-width="2.4" fill="none"/><path d="M19 12l6-3v10l-6-3" stroke="#EB7F2F" stroke-width="2.4" fill="none" stroke-linejoin="round"/><path d="M3 3l22 22" stroke="#383B3E" stroke-width="2.4" stroke-linecap="round"/>',
+    door:'<rect x="6" y="3" width="13" height="22" rx="2" stroke="#383B3E" stroke-width="2.4" fill="none"/><path d="M19 3l6 4v20l-6-2" fill="#EB7F2F" opacity=".5"/><circle cx="15" cy="14" r="1.6" fill="#EB7F2F"/>',
+    aisle:'<path d="M4 3v22M24 3v22" stroke="#383B3E" stroke-width="2.2" stroke-dasharray="3 3"/><circle cx="13" cy="10" r="3.2" fill="#EB7F2F"/><path d="M8 22q1-8 5-8q4 0 4 5h5v3z" fill="#EB7F2F"/>'
+  };
+  const B = [
+    {g:0,i:'hand',n:'Both hands off the steering wheel',say:'Driver lets go with both hands',when:'Vehicle above 5 km/h and both hands leave the steering wheel.',k:'Unsafe',p:1},
+    {g:0,i:'eye',n:'Drowsy, fatigued, distracted',say:'Driver drowsy, fatigued',when:'Vehicle above 5 km/h and eyes closed continuously for 2 seconds or more; or the head turned more than 45°, bowed or tilted back more than 30° for 3 seconds or more; or a prolonged yawn of 3 seconds or more.',k:'Unsafe',p:2},
+    {g:0,i:'phone',n:'Holding and using a phone',say:'Driver using a phone',when:'Vehicle above 5 km/h and a hand holds or uses a phone or electronic device.',k:'Violation of the law',p:3},
+    {g:0,i:'foot',n:'Steering with a foot',say:'Steering with a foot',when:'Vehicle above 5 km/h and a foot is used to control the steering wheel.',k:'Violation of the law',p:4},
+    {g:0,i:'smoke',n:'Smoking while driving',say:'Driver smoking',when:'Vehicle above 5 km/h and smoking is detected.',k:'Unsafe',p:7},
+    {g:0,i:'belt',n:'Seat belt not fastened',say:'Driver not wearing a seat belt',when:'Vehicle above 5 km/h and no seat belt is visible.',k:'Violation of the law',p:8},
+    {g:0,i:'cam',n:'Covering or turning away the driver camera',say:'Driver recording camera fault',when:'Vehicle above 5 km/h and the driver\'s face cannot be seen for 30 seconds or more.',k:'Unsafe',p:12},
+    {g:1,i:'door',n:'Entry door not closed',say:'Door not fully closed',when:'Vehicle above 5 km/h and the door is not fully closed for more than 5 seconds.',k:'Violation of the law',p:10},
+    {g:1,i:'aisle',n:'Passengers sitting or lying in the aisle',say:'Passengers sitting or lying in the aisle',when:'Vehicle above 5 km/h and someone sits or lies in the aisle for more than 10 seconds.',k:'Unsafe',p:11},
+    {g:1,i:'cam',n:'Covering or turning away the passenger cabin camera',say:'Passenger cabin recording camera fault',when:'Vehicle above 5 km/h and the doors or passenger cabin cannot be seen for 30 seconds or more.',k:'Unsafe',p:13}
+  ];
+  const list = document.getElementById('bxl');
+  B.forEach((b, idx) => {
+    if (idx === 7) { const h = document.createElement('h3'); h.textContent = 'In the passenger cabin'; list.appendChild(h); }
+    const el = document.createElement('button');
+    el.type = 'button'; el.setAttribute('aria-pressed', 'false'); el.dataset.i = idx;
+    el.innerHTML = `<svg viewBox="0 0 28 28" aria-hidden="true">${I[b.i]}</svg><span>${b.n}</span>`;
+    el.addEventListener('click', () => show(idx));
+    list.appendChild(el);
+  });
+  function show(idx){
+    const b = B[idx];
+    list.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.i == idx));
+    document.getElementById('bx-say').textContent = b.say;
+    document.getElementById('bx-rep').textContent = b.g === 0 ? 'Repeated every 5 seconds until the behaviour stops' : 'Played 3 times, 5 seconds apart';
+    document.getElementById('bx-when').textContent = b.when;
+    const k = document.getElementById('bx-kind'); k.textContent = b.k; k.className = 'kind' + (b.k.startsWith('Vi') ? ' vi' : '');
+    document.getElementById('bx-pri').textContent = `Thứ ${b.p} trên 13`;
+    document.getElementById('bx-send').textContent = b.g === 0 ? 'Immediately: 1 image at 1280×720 or more and a video of 10 seconds or more, with journey data.' : 'Immediately: 1 image at 1920×1080 or more and a video of 10 seconds or more, with journey data.';
+  }
+  show(1);
+
+  /* tabs (arrow-key support) */
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  function sel(t){
+    tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => sel(t));
+    t.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; sel(n); n.focus();
+    });
+  });
+
+  /* retention chart, log scale */
+  const R = [
+    {t:'Journey', s:'Position, speed, stops, driving time', b:[['d',30,'30 days'],['s',365,'1 year'],['c',1095,'3 years']]},
+    {t:'Driver video', s:'Continuous recording, 720p', b:[['d',3,'3 days']]},
+    {t:'Passenger cabin video', s:'Continuous recording, 1080p', b:[['d',10,'10 days']]},
+    {t:'Violation data', s:'AI event photos and videos', b:[['s',90,'3 months'],['c',1095,'3 years']]}
+  ];
+  const lo = Math.log(1), hi = Math.log(1200), pct = v => ((Math.log(v) - lo) / (hi - lo) * 100).toFixed(2);
+  document.getElementById('ticks').innerHTML = [[1,'1 day'],[7,'1 week'],[30,'1 month'],[365,'1 year'],[1095,'3 years']].map(([v,l]) => `<span style="left:${pct(v)}%">${l}</span>`).join('');
+  const ret = document.getElementById('ret');
+  R.forEach(r => {
+    const row = document.createElement('div'); row.className = 'ret-row';
+    const who = {d:'on the device', s:'on the service server', c:'on the Traffic Police Department server'};
+    row.innerHTML = `<h3>${r.t}<small>${r.s}</small></h3><div class="bars">${r.b.map(([c,v,l]) => `<div class="bar ${c} num" style="width:${pct(v)}%" title="${l} ${who[c]}"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">${who[c]}: </span>${l}</div>`).join('')}</div>`;
+    ret.appendChild(row);
+  });
+})();
+</script>
+</body>
+</html>

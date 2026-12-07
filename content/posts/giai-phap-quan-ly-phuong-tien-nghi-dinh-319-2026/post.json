@@ -8,5 +8,8 @@
   98
  ],
  "featured": "img/01_anh_bia.png",
- "interactive": "tuong-tac.html"
+ "interactive": "tuong-tac.html",
+ "title_en": "Vehicle management solution compliant with Decree No. 319/2026/ND-CP and the new National Technical Regulation of the Ministry of Public Security",
+ "excerpt_en": "Decree 319/2026 makes journey monitoring devices, driver cameras and AI passenger cabin cameras mandatory. Magiwan's 3-in-1 solution helps operators comply.",
+ "interactive_en": "tuong-tac-en.html"
 }

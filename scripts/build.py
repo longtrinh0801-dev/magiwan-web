@@ -15,6 +15,7 @@ media = {m['id']: m for m in json.load(open(f'{D}/media.json'))}
 # ---------------- Bài viết bổ sung (content/posts/<slug>/) ----------------
 # Bài mới viết trực tiếp trong repo, không qua WordPress: post.json + content.html + img/ (+ bản tương tác tuỳ chọn)
 EXTRA_MENU = []
+EN_EXTRA = {}  # chuỗi VI->EN bổ sung cho assets/js/i18n-en.js (tiêu đề, tóm tắt bài song ngữ, menu)
 CDIR = os.path.join(ROOT, 'content', 'posts')
 for _slug in sorted(os.listdir(CDIR)) if os.path.isdir(CDIR) else []:
     _d = os.path.join(CDIR, _slug); _meta = os.path.join(_d, 'post.json')
@@ -25,12 +26,17 @@ for _slug in sorted(os.listdir(CDIR)) if os.path.isdir(CDIR) else []:
                   'title': {'rendered': html.escape(_m['title'])}, 'excerpt': {'rendered': html.escape(_m.get('excerpt', ''))},
                   'content': {'rendered': open(os.path.join(_d, 'content.html')).read()},
                   'fm_local': (_m['slug'] + '/' + _m['featured']) if _m.get('featured') else None,
-                  'full': _m.get('layout', 'full') == 'full'})  # bài viết trong repo: mặc định bỏ cột phải
+                  'full': _m.get('layout', 'full') == 'full',  # bài viết trong repo: mặc định bỏ cột phải
+                  'content_en': open(os.path.join(_d, 'content_en.html')).read() if os.path.isfile(os.path.join(_d, 'content_en.html')) else None,
+                  'title_en': _m.get('title_en'), 'excerpt_en': _m.get('excerpt_en')})
     if os.path.isdir(os.path.join(_d, 'img')):
         shutil.copytree(os.path.join(_d, 'img'), os.path.join(OUT, _m['slug'], 'img'), dirs_exist_ok=True)
     if _m.get('interactive'):
         os.makedirs(os.path.join(OUT, _m['slug'], 'tuong-tac'), exist_ok=True)
         shutil.copy(os.path.join(_d, _m['interactive']), os.path.join(OUT, _m['slug'], 'tuong-tac', 'index.html'))
+    if _m.get('interactive_en'):
+        os.makedirs(os.path.join(OUT, _m['slug'], 'tuong-tac-en'), exist_ok=True)
+        shutil.copy(os.path.join(_d, _m['interactive_en']), os.path.join(OUT, _m['slug'], 'tuong-tac-en', 'index.html'))
     if _m.get('menu'): EXTRA_MENU.append((_m['menu'], _m['slug'] + '/'))
 # Bài cũ gỡ khỏi site (content/redirects.json): bỏ khỏi danh sách, URL cũ chuyển sang bài mới
 _rf = os.path.join(ROOT, 'content', 'redirects.json')
@@ -390,9 +396,25 @@ def sidebar(p=None, cid=None):
 </aside>'''
 
 ORDER = posts  # theo ngày giảm dần
+EN_EXTRA.update({'Giải pháp đáp ứng NĐ 319/2026': 'Decree 319/2026 compliance solutions',
+  'Giải pháp đáp ứng Nghị định 319/2026': 'Decree 319/2026 compliance solutions',
+  'Xe nội bộ, cứu thương, cứu hộ': 'In-house transport, ambulances, rescue vehicles', 'Xe tải hàng hoá': 'Goods trucks', 'Xe tải hàng hóa': 'Goods trucks',
+  'Taxi, xe công nghệ dưới 8 chỗ': 'Taxis and ride-hailing cars under 8 seats', 'Xe khách 8–29 chỗ, limousine': '8–29 seat coaches, limousines',
+  'Xe khách trên 29 chỗ, xe giường nằm': 'Coaches over 29 seats, sleeper buses', 'Xe đầu kéo, container': 'Tractor units, container trucks',
+  'Theo loại phương tiện': 'By vehicle type'})
+for p in posts:
+    if p.get('title_en'):
+        t, te = p['title_t'], p['title_en']
+        EN_EXTRA.update({t: te, t + ' – Magiwan': te + ' – Magiwan'})
+        if len(t) > 60: EN_EXTRA[t[:60] + '…'] = te[:60] + ('…' if len(te) > 60 else '')
+    if p.get('excerpt_en') and p['exc']:
+        ee = p['excerpt_en']
+        EN_EXTRA[p['exc']] = ee if len(ee) <= 220 else ee[:217].rsplit(' ', 1)[0] + '…'
 for i, p in enumerate(posts):
     body_html = clean(p['content']['rendered'])
     p['clean'] = body_html
+    if p.get('content_en'):  # bài song ngữ: nút VI|EN đổi nội dung bài (assets/js/magiwan.js)
+        body_html = f'<div class="lang-vi">{body_html}</div><div class="lang-en" hidden>{clean(p["content_en"])}</div>'
     lead = ''
     fu = fm_url(p, 'large')
     if fu and os.path.basename(fu).rsplit('-', 1)[0][:20] not in body_html and os.path.basename(fu).split('.')[0][:20] not in body_html:
@@ -417,7 +439,11 @@ for _slug in sorted(os.listdir(PDIR)) if os.path.isdir(PDIR) else []:
     _m = json.load(open(_meta))
     if os.path.isdir(os.path.join(_d, 'img')):
         shutil.copytree(os.path.join(_d, 'img'), os.path.join(OUT, _m['slug'], 'img'), dirs_exist_ok=True)
-    page(_m['slug'] + '/', _m['title'] + ' – Magiwan', open(os.path.join(_d, 'body.html')).read(), _m.get('active', ''), _m.get('desc', ''),
+    _b = open(os.path.join(_d, 'body.html')).read()
+    if os.path.isfile(os.path.join(_d, 'body_en.html')):
+        _b = f'<div class="lang-vi">{_b}</div><div class="lang-en" hidden>{open(os.path.join(_d, "body_en.html")).read()}</div>'
+        EN_EXTRA.update({_m['title'] + ' – Magiwan': _m.get('title_en', _m['title']) + ' – Magiwan'})
+    page(_m['slug'] + '/', _m['title'] + ' – Magiwan', _b, _m.get('active', ''), _m.get('desc', ''),
          og=(_m['slug'] + '/' + _m['og']) if _m.get('og') else None)
 
 # ---------------- Category listings ----------------
@@ -629,3 +655,10 @@ urls = [''] + [p['url'] for p in posts] + [cat_url(c) for c in cats] + ['gioi-th
 open(f'{OUT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>https://www.magiwan.vn/{u}</loc></url>' for u in urls) + '</urlset>')
 open(f'{OUT}/robots.txt', 'w').write('User-agent: *\nAllow: /\nSitemap: https://www.magiwan.vn/sitemap.xml\n')
 print('built', len(posts), 'posts', len(cats), 'cats')
+
+# ---------------- Gộp chuỗi tiếng Anh bổ sung vào i18n-en.js ----------------
+_ip = os.path.join(OUT, 'assets', 'js', 'i18n-en.js')
+if EN_EXTRA and os.path.isfile(_ip):
+    _t = open(_ip).read(); _d = json.loads(_t[_t.index('{'):_t.rindex('}') + 1])
+    _d.update({' '.join(k.split()): v for k, v in EN_EXTRA.items()})
+    open(_ip, 'w').write('window.MGW_EN=' + json.dumps(_d, ensure_ascii=False, separators=(',', ':')) + ';\n')

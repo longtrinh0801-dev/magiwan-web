@@ -8,5 +8,8 @@
   99
  ],
  "featured": "img/magiwan_dauko_r.jpg",
- "interactive": "tuong-tac.html"
+ "interactive": "tuong-tac.html",
+ "title_en": "Tractor units, container trucks",
+ "excerpt_en": "Tractor units are covered by Decree 319/2026 from 01/07/2027; devices installed to the old standard may only be used until 31/12/2029. AI Dashcam, ADAS and blind-spot warning for container trucks.",
+ "interactive_en": "tuong-tac-en.html"
 }

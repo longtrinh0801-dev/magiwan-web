@@ -1,0 +1,94 @@
+<p><strong>From 01/07/2027, Decree No. 319/2026/ND-CP takes effect. Commercial transport vehicles, tractor units, ambulances, rescue vehicles and in-house transport vehicles must be fitted with all three types of equipment: a journey monitoring device, a driver camera and a passenger cabin camera. The devices must not only record but also use AI to detect violations automatically, warn on the vehicle and send data to the Traffic Police Department in real time. This article summarises the new requirements and how Magiwan combines on-vehicle AI devices with its management platform so operators invest once and stay compliant.</strong></p>
+<blockquote><p><strong>See the interactive version:</strong> choose a vehicle type to see the applicable deadline and recommended configuration, and view the 10 AI behaviours with their Vietnamese alert phrases. <a href="{{R}}giai-phap-quan-ly-phuong-tien-nghi-dinh-319-2026/tuong-tac-en/">Open the interactive version</a></p></blockquote>
+<figure>
+<img alt="3-in-1 vehicle management solution compliant with Decree No. 319/2026/ND-CP" height="630" src="{{R}}giai-phap-quan-ly-phuong-tien-nghi-dinh-319-2026/img/01_anh_bia.png" width="1200"/>
+</figure>
+<h2>1. Three major changes transport operators need to know</h2>
+<ul>
+<li><strong>Three devices merged into one system.</strong> Vehicle groups under management must have a journey monitoring device, a driver camera and a passenger cabin camera. These three functions may sit in one integrated device (Article 4).</li>
+<li><strong>AI becomes mandatory.</strong> Devices must automatically detect and warn about violations and unsafe behaviour by the driver and by people in the passenger cabin (Article 5). The draft National Technical Regulation lists 10 specific behaviours and requires a correct detection rate of at least 90%.</li>
+<li><strong>Data goes straight to the regulator.</strong> Journey data flows from the device through the service server to the Traffic Police Department server in real time. Images are sent only when there is a violation, but they must be sent immediately (Article 6).</li>
+</ul>
+<figure>
+<img alt="Implementation roadmap of Decree No. 319/2026/ND-CP from 2026 to 2030" height="560" src="{{R}}giai-phap-quan-ly-phuong-tien-nghi-dinh-319-2026/img/02_lo_trinh.png" width="1200"/>
+<figcaption>Roadmap under Articles 12 and 13 of Decree No. 319/2026/ND-CP.</figcaption>
+</figure>
+<blockquote><strong>Note when buying devices:</strong> devices installed before 01/07/2027 to QCVN 06:2024/BCA may only be used until <strong>31/12/2029</strong>. If an operator buys more old-standard devices now, they will most likely have to be replaced again within three years.</blockquote>
+<h2>2. Core technical requirements under the new draft National Technical Regulation</h2>
+<p>The Ministry of Public Security is consulting on the draft National Technical Regulation QCVN …:2026/BCA to replace QCVN 06:2024/BCA. Key points:</p>
+<table>
+<tr><td style="min-width:170px">Item</td><td>Key requirements (draft)</td></tr>
+<tr><td style="min-width:170px">Positioning &amp; data transmission</td><td>Receives GPS/GNSS with 4G or better. Records the journey every second and sends it to the server at least every 30 seconds while moving and at least every 15 minutes when parked. After signal loss it must back-fill the data automatically.</td></tr>
+<tr><td style="min-width:170px">Driver camera</td><td>At least 720p, 10 frames per second, recording by day and by night. Each event includes 01 image at 1280×720 and a video clip of at least 10 seconds.</td></tr>
+<tr><td style="min-width:170px">Passenger cabin camera</td><td>At least 1080p, 15 frames per second, covering the passenger cabin and entry doors. Each event includes 01 image at 1920×1080 and at least 10 seconds of video.</td></tr>
+<tr><td style="min-width:170px">Driver identification</td><td>Login by RFID card or face recognition. Face recognition must resist spoofing, with false matches under 1% and processing under 3 seconds.</td></tr>
+<tr><td style="min-width:170px">On-vehicle alerts</td><td>Spoken alerts in Vietnamese at 65–90 dB, ranked across 13 priority levels. Includes speeding alerts and a warning 5 minutes before reaching 4 hours of continuous driving.</td></tr>
+<tr><td style="min-width:170px">Data security</td><td>Transmission encrypted with TLS 1.2 or higher, servers located in Vietnam, mandatory change of default passwords, locked ports. AI models may only be updated with a digital signature and SHA-256 verification.</td></tr>
+<tr><td style="min-width:170px">Hardware</td><td>Operates from −10 to 70°C, IP51 and IK07 housing, runs on 12/24/36 V vehicle power. No video is lost when the vehicle suddenly loses power.</td></tr>
+</table>
+<figure>
+<img alt="10 behaviours the device must detect automatically with AI under the draft National Technical Regulation (QCVN)" height="820" src="{{R}}giai-phap-quan-ly-phuong-tien-nghi-dinh-319-2026/img/04_hanh_vi_AI.png" width="1200"/>
+<figcaption>10 behaviours AI must detect automatically: 7 at the driver's seat and 3 in the passenger cabin.</figcaption>
+</figure>
+<figure>
+<img alt="Minimum data retention periods under Article 6 of Decree No. 319/2026/ND-CP" height="620" src="{{R}}giai-phap-quan-ly-phuong-tien-nghi-dinh-319-2026/img/05_luu_tru_du_lieu.png" width="1200"/>
+<figcaption>Minimum retention periods on the device, the service server and the Traffic Police Department server.</figcaption>
+</figure>
+<h2>3. The Magiwan solution: a 3-layer architecture</h2>
+<p>Founded in 2003, Magiwan specialises in vehicle monitoring and dispatch solutions. The new solution has three layers: AI devices that process data on the vehicle, a management platform operated by Magiwan in Vietnam, and a data connection to the regulator.</p>
+<figure>
+<img alt="Magiwan vehicle management solution architecture: devices, platform, Traffic Police Department server" height="700" src="{{R}}giai-phap-quan-ly-phuong-tien-nghi-dinh-319-2026/img/03_kien_truc_giai_phap.png" width="1200"/>
+<figcaption>Data travels from the on-vehicle device, through the Magiwan platform, to the Traffic Police Department server and the operator's dispatchers.</figcaption>
+</figure>
+<h3>Layer 1 – On-vehicle devices (Edge AI)</h3>
+<ul>
+<li><strong>2-camera AI Dashcam:</strong> a single device with positioning, 4G, a front camera and a driver camera, plus an AI processor for driver monitoring. Suited to trucks, tractor units and passenger vehicles under 8 seats.</li>
+<li><strong>4–8 channel AI MDVR:</strong> a multi-camera recorder for the driver, passenger cabin and entry doors, recording continuously and taking door and engine sensor signals. For coaches, buses and sleeper buses.</li>
+<li><strong>Dedicated AI cameras:</strong> DSM (driver monitoring), ADAS (collision and lane-departure warning), BSD (blind spot) and passenger cabin cameras, added as each vehicle type requires.</li>
+<li><strong>Customised for Vietnam:</strong> spoken alerts in Vietnamese per Appendix D, data messages per Appendix E, login by card or face. Behaviours specific to the National Technical Regulation, such as both hands off the wheel, steering with a foot or sitting in the aisle, are handled by customising the AI model and testing it to ≥ 90% before conformity certification.</li>
+</ul>
+<h3>Layer 2 – Magiwan platform (service server in Vietnam)</h3>
+<ul>
+<li>Shows maps and journeys in real time. An AI alert centre lets you review the video of each event.</li>
+<li>Driver management by login session, counting continuous driving time and daily working time.</li>
+<li>Journey data kept for at least 1 year and violation data for at least 3 months. The operator is notified automatically when a device stops transmitting data (Article 11).</li>
+<li>An administrator account is provided to the Traffic Police Department as required. Operators follow the fleet on the web and the mobile app.</li>
+</ul>
+<figure>
+<img alt="5-layer architecture of the Magiwan vehicle management platform" height="700" src="{{R}}giai-phap-quan-ly-phuong-tien-nghi-dinh-319-2026/img/08_kien_truc_nen_tang.png" width="1200"/>
+<figcaption>The platform has 5 layers, from device connectivity to the user. Security and personal data protection apply at every layer.</figcaption>
+</figure>
+<h3>Layer 3 – Connection to the regulator</h3>
+<p>The platform forwards data to the Traffic Police Department server using the protocol set by the Ministry of Public Security. Data there is shared with the Ministry of Construction and the road authorities for inspection and enforcement.</p>
+<blockquote><strong>Personal data protection:</strong> facial images and journeys linked to each driver are personal data, including biometric data. Magiwan applies driver notice and consent, access control, audit logs, encryption and deletion when the retention period ends, in line with Article 6(4) of Decree 319 and the Personal Data Protection Law.</blockquote>
+<h2>4. AI technology in the solution</h2>
+<p>The AI model runs on the device itself (Edge AI), with no need to stream video to the server. Alerts on the vehicle are therefore almost instant and data costs stay low. Processing takes three steps. First, images are pre-processed so the scene is clear by day and by night. Next, models recognise faces, objects and postures. Finally, the event rules check the results against vehicle speed and the time thresholds in the National Technical Regulation to limit false alerts.</p>
+<figure>
+<img alt="Edge AI model architecture: input, pre-processing, recognition model, event rules, output" height="770" src="{{R}}giai-phap-quan-ly-phuong-tien-nghi-dinh-319-2026/img/06_kien_truc_mo_hinh_AI.png" width="1200"/>
+<figcaption>Edge AI model architecture and secure model update lifecycle.</figcaption>
+</figure>
+<p>Every new model version must reach ≥ 90% accuracy and detection rate, and be digitally signed and checked against its SHA-256 hash before remote update. The device also blocks downgrades to older versions, as required by section 2.1.7 of the draft National Technical Regulation.</p>
+<figure>
+<img alt="6 AI function groups: DSM, driver identification, passenger cabin monitoring, camera anti-tampering, ADAS, BSD" height="860" src="{{R}}giai-phap-quan-ly-phuong-tien-nghi-dinh-319-2026/img/07_chuc_nang_AI.png" width="1200"/>
+<figcaption>Four function groups required by regulation, two that raise safety further, and AI analytics on the platform.</figcaption>
+</figure>
+<h2>5. Recommended configuration by vehicle type</h2>
+<table>
+<tr><td style="min-width:170px">Vehicle type</td><td>Recommended configuration</td></tr>
+<tr><td style="min-width:170px">Trucks, tractor units</td><td>AI Dashcam combining journey monitoring and the driver camera. A blind-spot camera (BSD) can be added for container trucks.</td></tr>
+<tr><td style="min-width:170px">Passenger vehicles under 8 seats, small contract vehicles</td><td>Integrated AI Dashcam, driver login by face recognition.</td></tr>
+<tr><td style="min-width:170px">8–29 seat coaches</td><td>4-channel AI MDVR: driver, passenger cabin, entry door, front. The passenger cabin camera deadline is 01/01/2030.</td></tr>
+<tr><td style="min-width:170px">Coaches over 29 seats, sleeper buses, buses</td><td>6–8 channel AI MDVR with door sensors, ADAS and BSD. The passenger cabin camera deadline is 01/01/2029.</td></tr>
+<tr><td style="min-width:170px">Ambulances, rescue vehicles, in-house vehicles</td><td>Choose the configuration by seat count and payload, on one shared management platform.</td></tr>
+</table>
+<h2>6. What should operators do right now?</h2>
+<ol>
+<li><strong>Review the fleet:</strong> assign each vehicle to its group and applicable deadline (2027, 2028, 2029, 2030).</li>
+<li><strong>Do not buy more old-standard devices:</strong> devices meeting QCVN 06:2024/BCA may only be used until 31/12/2029.</li>
+<li><strong>Choose upgradable devices:</strong> with an AI processor, remote model updates and a spare channel for the passenger cabin camera when it becomes due.</li>
+<li><strong>Prepare the procedures:</strong> brief drivers on logging in and out, assign staff to follow alerts, prepare the accounts for the traffic police and the personal data protection file.</li>
+</ol>
+<p>Compliant devices bring benefits well beyond compliance. Drowsiness, distraction, speeding and blind-spot alerts reduce the risk of accidents. Journey data helps optimise routes and fuel. Driver scoring helps operators train and retain good drivers.</p>
+<blockquote><strong>Need a configuration for your fleet?</strong> Contact Magiwan for a survey and a transition roadmap under Decree No. 319/2026/ND-CP.<br/> Hotline: <a href="tel:19006061"><strong>1900 6061</strong></a> · Email: <a href="mailto:contact@magiwan.com">contact@magiwan.com</a></blockquote>
+<hr/>
+<p><em>Legal basis: Decree No. 319/2026/ND-CP of the Government dated 13/08/2026; draft National Technical Regulation QCVN …:2026/BCA on journey monitoring devices and devices recording images of the driver and the passenger compartment (public consultation by the Ministry of Public Security, November 2026). Technical parameters follow the draft and may change when the regulation is officially issued. All installed devices must be certified as conforming to the official National Technical Regulation.</em></p>

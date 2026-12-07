@@ -8,5 +8,8 @@
   99
  ],
  "featured": "img/magiwan_noibo_r.jpg",
- "interactive": "tuong-tac.html"
+ "interactive": "tuong-tac.html",
+ "title_en": "In-house transport, ambulances, rescue vehicles",
+ "excerpt_en": "In-house transport vehicles must have driver cameras from 01/01/2028; ambulances and rescue vehicles are covered from 01/07/2027. Recommended configuration and operating procedures for special-purpose fleets.",
+ "interactive_en": "tuong-tac-en.html"
 }
