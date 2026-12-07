@@ -4,8 +4,11 @@
  "date": "2026-10-08T10:37:39",
  "title": "Phần mềm quản lý truy cập và sử dụng mạng Wi-Fi",
  "excerpt": "Xác thực từng người dùng bằng tài khoản nội bộ, Microsoft 365 hoặc Google Workspace, phân quyền băng thông theo nhóm và ghi nhật ký mọi phiên kết nối trên hạ tầng Wi-Fi nhiều hãng, từ một giao diện quản trị.",
- "categories": [95],
+ "categories": [
+  95
+ ],
  "featured": "img/thumb_wifi.jpg",
  "title_en": "Wi-Fi access and usage management software",
- "excerpt_en": "Authenticate every user with local, Microsoft 365 or Google Workspace accounts, set bandwidth rights per group and log every session across multi-vendor Wi-Fi, from one admin console."
+ "excerpt_en": "Authenticate every user with local, Microsoft 365 or Google Workspace accounts, set bandwidth rights per group and log every session across multi-vendor Wi-Fi, from one admin console.",
+ "lead": false
 }

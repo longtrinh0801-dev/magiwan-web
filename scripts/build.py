@@ -27,7 +27,7 @@ for _slug in sorted(os.listdir(CDIR)) if os.path.isdir(CDIR) else []:
                   'title': {'rendered': html.escape(_m['title'])}, 'excerpt': {'rendered': html.escape(_m.get('excerpt', ''))},
                   'content': {'rendered': open(os.path.join(_d, 'content.html')).read()},
                   'fm_local': (_m['slug'] + '/' + _m['featured']) if _m.get('featured') else None,
-                  'full': _m.get('layout', 'full') == 'full',  # bài viết trong repo: mặc định bỏ cột phải
+                  'full': _m.get('layout', 'full') == 'full', 'nolead': _m.get('lead') is False,  # bài viết trong repo: mặc định bỏ cột phải
                   'content_en': open(os.path.join(_d, 'content_en.html')).read() if os.path.isfile(os.path.join(_d, 'content_en.html')) else None,
                   'title_en': _m.get('title_en'), 'excerpt_en': _m.get('excerpt_en')})
     if os.path.isdir(os.path.join(_d, 'img')):
@@ -431,7 +431,7 @@ for i, p in enumerate(posts):
         body_html = f'<div class="lang-vi">{body_html}</div><div class="lang-en" hidden>{clean(p["content_en"])}</div>'
     lead = ''
     fu = fm_url(p, 'large')
-    if fu and os.path.basename(fu).rsplit('-', 1)[0][:20] not in body_html and os.path.basename(fu).split('.')[0][:20] not in body_html:
+    if fu and not p.get('nolead') and os.path.basename(fu).rsplit('-', 1)[0][:20] not in body_html and os.path.basename(fu).split('.')[0][:20] not in body_html:
         lead = f'<figure class="lead-img"><img src="{{{{R}}}}{esc(fu)}" alt="{esc(p["title_t"])}"></figure>'
     ch = cat_chain(p['pcat'])
     cr = [(cn(c['id']), cat_url(c['id'])) for c in ch] + [(p['title_t'][:60] + ('…' if len(p['title_t']) > 60 else ''), None)]
