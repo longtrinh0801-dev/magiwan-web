@@ -252,7 +252,7 @@ def body(L, symbol):
     return f'''<div class="gt">
 <section class="gt-hero"><div class="wrap"><div class="crumbs">{t['crumbs']}</div>
 <div class="grid"><div><h1>{t['h1']}</h1><p class="tag">{t['tag']}</p><p class="lead">{t['intro']}</p><p class="lead" style="margin-top:12px">{t['intro2']}</p></div>
-<div><div class="gt-stats">{st}</div><div class="gt-note">{t['stnote']}</div></div></div></div></section>
+<div><div class="gt-stats">{st}</div></div></div></div></section>
 <section style="padding-top:8px"><div class="wrap"><div class="gt-brand"><img src="{symbol}" alt="Biểu tượng Magiwan" width="150" height="150"><div><div class="eb">{t['b_eb']}</div><h2>{t['b_h']}</h2><p>{t['b1']}</p><p style="margin:0">{t['b2']}</p></div></div></div></section>
 <section style="padding-top:8px"><div class="wrap"><div class="eb">{t['v_eb']}</div><h2>{t['v_h']}</h2>
 <div class="gt-cards" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px">{vm}</div>
@@ -260,7 +260,7 @@ def body(L, symbol):
 <section class="gt-soft"><div class="wrap"><div class="eb">{t['t_eb']}</div><h2>{t['t_h']}</h2><div class="gt-tl-key"><span><i></i>{t['key'][0]}</span><span><i class="b"></i>{t['key'][1]}</span></div><ol class="gt-tl">{tl}</ol></div></section>
 <section><div class="wrap"><h2>{t['f_eb']}</h2><div class="gt-cards gt-c5" style="margin-top:16px">{fl}</div></div></section>
 <section class="gt-soft"><div class="wrap"><div class="eb">{t['c_eb']}</div><h2>{t['c_h']}</h2><div class="gt-cards gt-c3" style="margin-top:16px">{caps}</div>
-<div class="gt-hr">{hr}</div><div class="gt-note">{t['hrnote']}</div></div></section>
+<div class="gt-hr">{hr}</div></div></section>
 <section class="gt-soft"><div class="wrap"><div class="eb">{t['w_eb']}</div><h2>{t['w_h']}</h2><div class="gt-cards gt-c4" style="margin-top:16px">{why}</div></div></section>
 <section style="padding-bottom:20px"><div class="wrap"><h2>{t['i_eb']}</h2><table class="gt-tbl" style="margin-top:14px">{info}</table><div class="gt-off">{offs}</div></div></section>
 </div>'''
