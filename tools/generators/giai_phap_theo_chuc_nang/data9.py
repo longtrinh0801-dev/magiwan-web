@@ -2,8 +2,8 @@
 """Bài: Quản lý nhiên liệu xe, máy công trình bằng cảm biến lưu lượng (VI/EN)."""
 D = dict(
  slug='gian-sat-nhien-lieu-bang-cam-bien-luu-luong',
- title=('Quản lý nhiên liệu xe, máy công trình bằng cảm biến lưu lượng', 'Fuel management for construction machinery with flow meters'),
- tag=('Đo lít dầu thật theo giờ máy cho máy xúc, máy ủi, cần cẩu, xe lu, máy phát', 'Real litres per engine hour for excavators, dozers, cranes, rollers and generators'),
+ title=('Xe công trình', 'Construction machinery'),
+ tag=('Quản lý nhiên liệu bằng cảm biến lưu lượng cho máy xúc, máy ủi, cần cẩu, xe lu, máy phát', 'Fuel management with flow meters for excavators, dozers, cranes, rollers and generators'),
  eyebrow=('Giải pháp theo chức năng', 'Solutions by function'),
  lead=('Máy công trình tính nhiên liệu theo giờ máy, không theo km. Cảm biến lưu lượng lắp trên đường dầu đo đúng lượng dầu động cơ tiêu thụ; thiết bị giám sát hành trình ghi giờ làm việc, giờ nổ máy chờ và vị trí công trình, thay cho khoán định mức và sổ ghi tay.',
        'Construction machines burn fuel by the engine hour, not by the kilometre. A flow meter on the fuel line measures exactly what the engine uses, while the tracking unit logs working hours, idle time and site location, replacing fixed quotas and handwritten logs.'),

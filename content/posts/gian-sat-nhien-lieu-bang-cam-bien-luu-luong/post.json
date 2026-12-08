@@ -2,7 +2,7 @@
  "id": 865,
  "slug": "gian-sat-nhien-lieu-bang-cam-bien-luu-luong",
  "date": "2026-12-08T15:00:00",
- "title": "Quản lý nhiên liệu xe, máy công trình bằng cảm biến lưu lượng",
+ "title": "Xe công trình",
  "excerpt": "Máy công trình tính nhiên liệu theo giờ máy, không theo km. Cảm biến lưu lượng lắp trên đường dầu đo đúng lượng dầu động cơ tiêu thụ; thiết bị giám sát hành trình ghi giờ làm việc, giờ nổ máy chờ và vị trí công trình, thay cho khoán định mức và sổ ghi tay.",
  "categories": [
   98,
@@ -12,6 +12,6 @@
  "lead": false,
  "interactive": "tuong-tac.html",
  "interactive_en": "tuong-tac-en.html",
- "title_en": "Fuel management for construction machinery with flow meters",
+ "title_en": "Construction machinery",
  "excerpt_en": "Construction machines burn fuel by the engine hour, not by the kilometre. A flow meter on the fuel line measures exactly what the engine uses, while the tracking unit logs working hours, idle time and site location, replacing fixed quotas and handwritten logs."
 }
