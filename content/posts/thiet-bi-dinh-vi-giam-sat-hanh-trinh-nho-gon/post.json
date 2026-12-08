@@ -1,0 +1,16 @@
+{
+ "id": 2578,
+ "slug": "thiet-bi-dinh-vi-giam-sat-hanh-trinh-nho-gon",
+ "date": "2018-08-24T00:00:00",
+ "title": "Thiết bị định vị giám sát hành trình nhỏ gọn",
+ "excerpt": "Hộp nhôm nhỏ gọn lắp kín sau táp-lô, ghi vị trí, tốc độ, dừng đỗ, đóng mở cửa và gửi về nền tảng Magiwan qua 4G. Kèm bộ báo cáo hành trình và các công cụ quản lý đội xe: hạn đăng kiểm, bảo hiểm, định mức nhiên liệu, lượt qua trạm thu phí.",
+ "categories": [
+  100
+ ],
+ "featured": "img/gsht_mini_hero.png",
+ "lead": false,
+ "interactive": "tuong-tac.html",
+ "interactive_en": "tuong-tac-en.html",
+ "title_en": "Compact vehicle tracker",
+ "excerpt_en": "A compact aluminium unit hidden behind the dashboard records position, speed, stops and door events and sends them to the Magiwan platform over 4G, with trip reports and fleet tools for inspection and insurance deadlines, fuel norms and toll-station passes."
+}

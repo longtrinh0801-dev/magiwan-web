@@ -1,0 +1,16 @@
+{
+ "id": 826,
+ "slug": "thiet-bi-giam-sat-hanh-trinh-man-hinh-the-rfid",
+ "date": "2016-08-16T00:11:00",
+ "title": "Thiết bị giám sát hành trình có màn hình, thẻ RFID",
+ "excerpt": "Thiết bị lắp khe táp-lô có màn hình nhắn tin điều độ, đầu đọc thẻ RFID nhận dạng lái xe; kết nối tối đa 3 camera chụp ảnh, đàm thoại hai chiều với điều hành, gửi dữ liệu về nền tảng Magiwan qua 4G.",
+ "categories": [
+  100
+ ],
+ "featured": "img/gsht_box_hero.jpg",
+ "lead": false,
+ "interactive": "tuong-tac.html",
+ "interactive_en": "tuong-tac-en.html",
+ "title_en": "Display vehicle tracker with RFID driver card",
+ "excerpt_en": "A dashboard-slot unit with a dispatch message display, an RFID reader for driver identification; up to 3 snapshot cameras, two-way voice with dispatch, and data to the Magiwan platform over 4G."
+}
