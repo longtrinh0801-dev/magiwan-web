@@ -1,0 +1,16 @@
+{
+ "id": 9301,
+ "slug": "giai-phap-quan-ly-nhiet-do-chuoi-lanh",
+ "date": "2026-12-08T10:00:00",
+ "title": "Giải pháp quản lý nhiệt độ cho chuỗi lạnh",
+ "excerpt": "Giám sát nhiệt độ, độ ẩm liên tục cho kho lạnh, xe chở thực phẩm, trang trại và vắc xin trên một nền tảng; cảnh báo nhiều cấp, báo cáo GSP, HACCP.",
+ "categories": [
+  98
+ ],
+ "featured": "img/nd5_hero.png",
+ "lead": false,
+ "interactive": "tuong-tac.html",
+ "interactive_en": "tuong-tac-en.html",
+ "title_en": "Temperature management for the cold chain",
+ "excerpt_en": "Continuous temperature and humidity monitoring for cold rooms, food trucks, farms and vaccines on one platform, with escalating alerts and GSP and HACCP reports."
+}

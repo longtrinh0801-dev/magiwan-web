@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giải pháp quản lý nhiệt độ cho chuỗi lạnh – Magiwan</title>
+<meta name="description" content="Cảm biến đo nhiệt độ, độ ẩm và trạng thái cửa tại từng điểm; dữ liệu gửi liên tục về nền tảng của Magiwan qua RF, LoRa hoặc 4G. Vượt ngưỡng là cảnh báo ngay cho người phụ trách, mọi số đo được lưu làm hồ sơ cho kiểm tra GSP, HACCP và truy xuất lô hàng.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#B8480A}a:hover{color:#8f3707}
+h1,h2,h3{font-family:Montserrat,Arial,sans-serif}
+html{scroll-behavior:smooth}
+</style>
+<style>
+body{background:repeating-linear-gradient(115deg,rgba(235,127,47,.035) 0 1px,transparent 1px 90px),linear-gradient(165deg,#FFF1E5 0%,#FFF7F1 38%,#FFFCFA 75%,#fff 100%)!important}
+section[style*="background:#F4F5F6"]{background:transparent!important}
+table{border-collapse:separate!important;border-spacing:0;border:1px solid #D9DCDF;border-radius:14px;overflow:hidden;box-shadow:5px 6px 0 rgba(229,113,45,.2),10px 12px 18px -6px rgba(229,113,45,.36)}
+th{background:linear-gradient(180deg,#F9A866 0%,#F08A3A 45%,#E06A26 100%)!important;color:#fff!important;text-shadow:0 1px 1px rgba(120,45,0,.35);border:0!important}
+td{border:0!important;border-bottom:1px solid #ECEDEF!important}
+tr:nth-child(even) td{background:#FFFBF7!important}
+div[style*="border-radius:12px;padding:20px"],figure[style*="background:#F4F5F6"]{background:#fff!important;border:1px solid #F3DCC8!important;border-radius:22px!important;box-shadow:5px 6px 0 rgba(229,113,45,.14),10px 12px 22px -8px rgba(229,113,45,.3)}
+video,img[style*="border-radius:12px"]{box-shadow:6px 8px 0 rgba(229,113,45,.22),14px 18px 30px -10px rgba(150,60,10,.35)}
+</style></head>
+<body>
+<div style="font-family:'Open Sans',Arial,sans-serif;color:#383B3E;font-size:16px;line-height:1.6;width:100%">
+
+<header class="brand"></header>
+
+<section style="max-width:1120px;margin:0 auto;padding:40px 24px 24px">
+<p style="margin:0 0 12px;font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#B8480A">Giải pháp IoT</p>
+<h1 style="margin:0 0 16px;font-size:40px;line-height:1.15;font-weight:800">Giải pháp quản lý nhiệt độ cho chuỗi lạnh<br><span style="font-weight:700;font-size:28px">Kho lạnh, xe chở thực phẩm, trang trại và vắc xin trên một nền tảng</span></h1>
+<p style="margin:0 0 20px;font-size:18px;max-width:900px">Cảm biến đo nhiệt độ, độ ẩm và trạng thái cửa tại từng điểm; dữ liệu gửi liên tục về nền tảng của Magiwan qua RF, LoRa hoặc 4G. Vượt ngưỡng là cảnh báo ngay cho người phụ trách, mọi số đo được lưu làm hồ sơ cho kiểm tra GSP, HACCP và truy xuất lô hàng.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px"><span style="padding:6px 14px;border-radius:999px;background:#FDEBDD;font-size:14px;font-weight:600">Ghi liên tục 24/7</span><span style="padding:6px 14px;border-radius:999px;background:#FDEBDD;font-size:14px;font-weight:600">Cảnh báo nhiều cấp</span><span style="padding:6px 14px;border-radius:999px;background:#FDEBDD;font-size:14px;font-weight:600">Nhiệt độ + vị trí xe</span><span style="padding:6px 14px;border-radius:999px;background:#FDEBDD;font-size:14px;font-weight:600">Báo cáo GSP, HACCP</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin:0 0 28px">
+<a href="#lien-he" style="display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:6px;font-family:Montserrat,Arial,sans-serif;font-weight:700;text-decoration:none;background:#EB7F2F;color:#383B3E">Yêu cầu tư vấn và khảo sát</a>
+<a href="tel:19006061" style="display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:6px;font-family:Montserrat,Arial,sans-serif;font-weight:700;text-decoration:none;border:1px solid #383B3E;color:#383B3E">Hotline 1900 6061</a>
+</div>
+<figure style="margin:0"><img src="../../giai-phap-quan-ly-nhiet-do-chuoi-lanh/img/nd5_hero.svg" alt="Giải pháp quản lý nhiệt độ cho chuỗi lạnh" style="width:100%;height:auto;display:block;border:1px solid #D9DCDF;border-radius:12px;background:#fff"></figure>
+</section>
+
+<section style="background:#F4F5F6"><div style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<h2 style="margin:0 0 8px;font-size:30px;font-weight:700">Vì sao phải giám sát liên tục</h2>
+<p style="margin:0 0 20px;color:#6B7075;max-width:860px">Hàng lạnh hỏng thường không nhìn thấy ngay. Một lần cửa thùng mở lâu, một đêm máy lạnh ngắt hay một tủ vắc xin xuống dưới 0 °C đều có thể làm mất cả lô.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px">
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px"><div style="font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:34px;line-height:1.1;color:#B8480A;margin:0 0 8px">12 %</div><p style="margin:0 0 10px;font-size:15px">lương thực sản xuất ra trên thế giới bị tổn thất do thiếu làm lạnh, khoảng 526 triệu tấn mỗi năm</p><p style="margin:0;font-size:13px;color:#6B7075">UNEP, FAO – 2022</p></div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px"><div style="font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:34px;line-height:1.1;color:#B8480A;margin:0 0 8px">20–30 %</div><p style="margin:0 0 10px;font-size:15px">rau quả Việt Nam tổn thất sau thu hoạch, cao hơn mức 10–15 % của Thái Lan</p><p style="margin:0;font-size:13px;color:#6B7075">Ước tính của chuyên gia, hội thảo 12/2026</p></div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px"><div style="font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:34px;line-height:1.1;color:#B8480A;margin:0 0 8px">19–38 %</div><p style="margin:0 0 10px;font-size:15px">chuyến vận chuyển vắc xin có lúc xuống dưới nhiệt độ an toàn, theo tổng quan 45 nghiên cứu</p><p style="margin:0;font-size:13px;color:#6B7075">UNICEF, tạp chí Vaccine – 2017</p></div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px"><div style="font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:34px;line-height:1.1;color:#B8480A;margin:0 0 8px">1,3 triệu</div><p style="margin:0 0 10px;font-size:15px">chỗ pallet kho lạnh tại Việt Nam cuối 2024, cùng khoảng 1.500 xe lạnh chuyên dụng</p><p style="margin:0;font-size:13px;color:#6B7075">FiinGroup – 2026</p></div>
+</div>
+</div></section>
+
+<section style="max-width:1120px;margin:0 auto;padding:40px 24px;padding-bottom:24px">
+<h2 style="margin:0 0 8px;font-size:30px;font-weight:700">Một nền tảng, bốn bài toán</h2>
+<p style="margin:0 0 20px;color:#6B7075">Cùng hạ tầng cảm biến và phần mềm, cấu hình theo đặc thù từng nơi.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px"><a href="#kho-lanh" style="display:flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid #D9DCDF;border-radius:10px;background:#fff;color:#383B3E;text-decoration:none;font-weight:700"><img src="../../side-view-camera-a1wz4-series/img/ic_box.svg" alt="" width="28" height="28" style="flex:none">Chuỗi kho lạnh, kho thuốc</a><a href="#xe-lanh" style="display:flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid #D9DCDF;border-radius:10px;background:#fff;color:#383B3E;text-decoration:none;font-weight:700"><img src="../../side-view-camera-a1wz4-series/img/ic_bolt.svg" alt="" width="28" height="28" style="flex:none">Xe chở thực phẩm, xe lạnh</a><a href="#smart-farm" style="display:flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid #D9DCDF;border-radius:10px;background:#fff;color:#383B3E;text-decoration:none;font-weight:700"><img src="../../side-view-camera-a1wz4-series/img/ic_sun.svg" alt="" width="28" height="28" style="flex:none">Trang trại thông minh</a><a href="#vac-xin" style="display:flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid #D9DCDF;border-radius:10px;background:#fff;color:#383B3E;text-decoration:none;font-weight:700"><img src="../../side-view-camera-a1wz4-series/img/ic_shield.svg" alt="" width="28" height="28" style="flex:none">Vắc xin, dược phẩm, sinh phẩm</a></div>
+</section>
+
+<section id="kho-lanh" style="background:#F4F5F6"><div style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 8px"><img src="../../side-view-camera-a1wz4-series/img/ic_box.svg" alt="" width="44" height="44" style="flex:none"><h2 style="margin:0 0 8px;font-size:30px;font-weight:700;margin:0">Chuỗi kho lạnh, kho thuốc</h2></div>
+<p style="margin:0 0 20px;color:#6B7075;max-width:860px">Kho đông, kho mát và kho thường có ngưỡng riêng. Cảm biến đặt theo kết quả đo phân bố nhiệt (mapping): sát cửa, gần dàn lạnh, tầng kệ cao và thấp – nơi dễ lệch nhiệt nhất.</p>
+<figure style="margin:0"><img src="../../giai-phap-quan-ly-nhiet-do-chuoi-lanh/img/nd_kho_cell.svg" alt="Chuỗi kho lạnh, kho thuốc" style="width:100%;height:auto;display:block;border:1px solid #D9DCDF;border-radius:12px;background:#fff"></figure>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px 32px;margin-top:24px;font-size:15px">
+<div style="display:flex;gap:12px;align-items:flex-start"><img src="../../side-view-camera-a1wz4-series/img/ic_temp.svg" alt="" width="30" height="30" style="flex:none"><div><b>Ghi tự động theo chu kỳ cài đặt.</b> Đáp ứng mức tối thiểu 30 phút/lần của GSP; kho lạnh thường cài 5–10 phút.</div></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><img src="../../side-view-camera-a1wz4-series/img/ic_signal.svg" alt="" width="30" height="30" style="flex:none"><div><b>Một gateway cho cả kho.</b> RF hoặc LoRa xuyên tường, kệ hàng; gateway gửi về nền tảng qua Wi-Fi hoặc 4G.</div></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><img src="../../side-view-camera-a1wz4-series/img/ic_shield.svg" alt="" width="30" height="30" style="flex:none"><div><b>Không mất dữ liệu khi rớt mạng.</b> Thiết bị lưu đệm và gửi bù, hồ sơ nhiệt độ liền mạch.</div></div>
+</div>
+
+</div></section>
+<section id="xe-lanh" style=""><div style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 8px"><img src="../../side-view-camera-a1wz4-series/img/ic_bolt.svg" alt="" width="44" height="44" style="flex:none"><h2 style="margin:0 0 8px;font-size:30px;font-weight:700;margin:0">Xe chở thực phẩm, xe lạnh</h2></div>
+<p style="margin:0 0 20px;color:#6B7075;max-width:860px">Cảm biến trong thùng nối với thiết bị định vị 4G trong cabin: điều phối thấy cùng lúc nhiệt độ thùng, cửa thùng, máy lạnh và vị trí xe. Khi nhận hàng, xem lại cả chuyến trước khi ký nhập.</p>
+<figure style="margin:0"><img src="../../giai-phap-quan-ly-nhiet-do-chuoi-lanh/img/nd_truck.svg" alt="Xe chở thực phẩm, xe lạnh" style="width:100%;height:auto;display:block;border:1px solid #D9DCDF;border-radius:12px;background:#fff"></figure>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px 32px;margin-top:24px;font-size:15px">
+<div style="display:flex;gap:12px;align-items:flex-start"><img src="../../side-view-camera-a1wz4-series/img/ic_temp.svg" alt="" width="30" height="30" style="flex:none"><div><b>Ba điểm đo trong thùng.</b> Gần dàn lạnh, giữa lô hàng và sát cửa sau – điểm lạnh nhất, nhiệt độ hàng và điểm ấm nhất.</div></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><img src="../../side-view-camera-a1wz4-series/img/ic_eye.svg" alt="" width="30" height="30" style="flex:none"><div><b>Cửa thùng, máy lạnh.</b> Biết cửa mở lúc nào, ở đâu, bao lâu; máy lạnh tắt giữa đường là báo ngay.</div></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><img src="../../side-view-camera-a1wz4-series/img/ic_globe.svg" alt="" width="30" height="30" style="flex:none"><div><b>Gắn với hành trình.</b> Dùng chung thiết bị giám sát hành trình, nhiên liệu trên cùng một màn hình.</div></div>
+</div>
+<div style="margin-top:20px"><figure style="margin:0"><img src="../../giai-phap-quan-ly-nhiet-do-chuoi-lanh/img/09_nhiet_do.svg" alt="Xe chở thực phẩm, xe lạnh" style="width:100%;height:auto;display:block;border:1px solid #D9DCDF;border-radius:12px;background:#fff"></figure></div>
+</div></section>
+<section id="smart-farm" style="background:#F4F5F6"><div style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 8px"><img src="../../side-view-camera-a1wz4-series/img/ic_sun.svg" alt="" width="44" height="44" style="flex:none"><h2 style="margin:0 0 8px;font-size:30px;font-weight:700;margin:0">Trang trại thông minh</h2></div>
+<p style="margin:0 0 20px;color:#6B7075;max-width:860px">Nhà kính, chuồng nuôi, nhà ấp và kho sau thu hoạch cần giữ nhiệt độ, độ ẩm ổn định. Cảm biến LoRa pin dài phủ cả khu trại; nền tảng cảnh báo và có thể bật quạt, phun sương, mở van tưới qua bộ điều khiển.</p>
+<figure style="margin:0"><img src="../../giai-phap-quan-ly-nhiet-do-chuoi-lanh/img/nd5_farm.svg" alt="Trang trại thông minh" style="width:100%;height:auto;display:block;border:1px solid #D9DCDF;border-radius:12px;background:#fff"></figure>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px 32px;margin-top:24px;font-size:15px">
+<div style="display:flex;gap:12px;align-items:flex-start"><img src="../../side-view-camera-a1wz4-series/img/ic_drop.svg" alt="" width="30" height="30" style="flex:none"><div><b>Không khí và đất.</b> Nhiệt độ, độ ẩm không khí, độ ẩm đất trên cùng một hệ thống.</div></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><img src="../../side-view-camera-a1wz4-series/img/ic_fire.svg" alt="" width="30" height="30" style="flex:none"><div><b>Chống sốc nhiệt cho vật nuôi.</b> Theo dõi chỉ số nóng ẩm (THI) kết hợp nhiệt độ và độ ẩm, cảnh báo trước khi vật nuôi giảm ăn, giảm năng suất.</div></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><img src="../../side-view-camera-a1wz4-series/img/ic_power.svg" alt="" width="30" height="30" style="flex:none"><div><b>Tự động theo ngưỡng.</b> Kịch bản bật, tắt thiết bị theo ngưỡng do trang trại cài đặt.</div></div>
+</div>
+
+</div></section>
+<section id="vac-xin" style=""><div style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 8px"><img src="../../side-view-camera-a1wz4-series/img/ic_shield.svg" alt="" width="44" height="44" style="flex:none"><h2 style="margin:0 0 8px;font-size:30px;font-weight:700;margin:0">Vắc xin, dược phẩm, sinh phẩm</h2></div>
+<p style="margin:0 0 20px;color:#6B7075;max-width:860px">Vắc xin thường bảo quản 2–8 °C và nhiều loại hỏng khi bị đông băng – lỗi không nhìn thấy bằng mắt. Mỗi tủ, kho, hòm lạnh và xe vận chuyển có bộ ghi riêng; hồ sơ nhiệt độ đi theo từng lô.</p>
+<figure style="margin:0"><img src="../../giai-phap-quan-ly-nhiet-do-chuoi-lanh/img/nd5_vaccine.svg" alt="Vắc xin, dược phẩm, sinh phẩm" style="width:100%;height:auto;display:block;border:1px solid #D9DCDF;border-radius:12px;background:#fff"></figure>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px 32px;margin-top:24px;font-size:15px">
+<div style="display:flex;gap:12px;align-items:flex-start"><img src="../../side-view-camera-a1wz4-series/img/ic_bell.svg" alt="" width="30" height="30" style="flex:none"><div><b>Cảnh báo nóng và đông băng.</b> Hai ngưỡng riêng; cảnh báo đông băng ưu tiên cao nhất.</div></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><img src="../../side-view-camera-a1wz4-series/img/ic_timer.svg" alt="" width="30" height="30" style="flex:none"><div><b>Theo dõi liên tục.</b> Cả khi bảo quản và khi vận chuyển, đúng yêu cầu với vắc xin của GSP.</div></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><img src="../../side-view-camera-a1wz4-series/img/ic_check.svg" alt="" width="30" height="30" style="flex:none"><div><b>Hồ sơ cho từng lô.</b> Xuất báo cáo theo kho, tủ, chuyến xe, khoảng thời gian.</div></div>
+</div>
+
+</div></section>
+
+<section style="background:#F4F5F6"><div style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<h2 style="margin:0 0 8px;font-size:30px;font-weight:700">Nền tảng giám sát của Magiwan</h2>
+<p style="margin:0 0 20px;color:#6B7075">Theo dõi từ máy tính hoặc điện thoại; phân quyền theo kho, đội xe, chi nhánh.</p>
+<figure style="margin:0"><img src="../../giai-phap-quan-ly-nhiet-do-chuoi-lanh/img/nd5_dash.svg" alt="Nền tảng giám sát của Magiwan" style="width:100%;height:auto;display:block;border:1px solid #D9DCDF;border-radius:12px;background:#fff"></figure>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:24px">
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_globe.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Bản đồ xe lạnh và kho</h3></div>
+<p style="margin:0;font-size:15px">Vị trí xe, trạng thái nhiệt độ từng xe, từng kho theo màu.</p>
+</div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_monitor.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Ô số liệu từng điểm đo</h3></div>
+<p style="margin:0;font-size:15px">Nhiệt độ, độ ẩm, pin, sóng, lần gửi cuối – biết ngay điểm nào mất kết nối.</p>
+</div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_wave.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Biểu đồ theo ngưỡng</h3></div>
+<p style="margin:0;font-size:15px">Dải cho phép, đoạn vượt ngưỡng, thời điểm mở cửa trên cùng đồ thị.</p>
+</div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_bell.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Cảnh báo, nhật ký xử lý</h3></div>
+<p style="margin:0;font-size:15px">Ai nhận, ai xác nhận, nguyên nhân và cách khắc phục.</p>
+</div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_check.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Báo cáo kiểm tra</h3></div>
+<p style="margin:0;font-size:15px">Xuất Excel, PDF theo kho, tủ, chuyến xe; nhiệt độ min, max, trung bình, thời gian vượt ngưỡng.</p>
+</div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_chip.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Kết nối hệ thống</h3></div>
+<p style="margin:0;font-size:15px">API cho WMS, ERP, TMS; dùng chung tài khoản với giám sát hành trình.</p>
+</div>
+</div>
+</div></section>
+
+<section style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<h2 style="margin:0 0 8px;font-size:30px;font-weight:700">Quản lý trên máy tính và điện thoại</h2>
+<p style="margin:0 0 20px;color:#6B7075;max-width:860px">Cùng một tài khoản trên trình duyệt và app; phân quyền theo kho, đội xe, chi nhánh. Người quản lý xem báo cáo, cài đặt trên máy tính; người trực nhận và xử lý cảnh báo trên điện thoại.</p>
+<figure style="margin:0"><img src="../../giai-phap-quan-ly-nhiet-do-chuoi-lanh/img/nd5_web.svg" alt="Nền tảng giám sát của Magiwan" style="width:100%;height:auto;display:block;border:1px solid #D9DCDF;border-radius:12px;background:#fff"></figure>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin:24px 0 32px">
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_monitor.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Danh sách điểm đo</h3></div>
+<p style="margin:0;font-size:15px">Nhiệt độ, độ ẩm, pin, lần gửi cuối và trạng thái của mọi điểm đo; lọc theo kho, xe, khu vực.</p>
+</div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_check.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Báo cáo theo kỳ</h3></div>
+<p style="margin:0;font-size:15px">Thấp nhất, cao nhất, trung bình, tổng thời gian ngoài ngưỡng và ghi chú sự cố; xuất Excel, PDF.</p>
+</div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_bell.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Cài đặt cảnh báo</h3></div>
+<p style="margin:0;font-size:15px">Ngưỡng, thời gian trễ, chu kỳ ghi, người nhận từng cấp và lịch tạm ngưng khi xả đá.</p>
+</div>
+</div>
+<figure style="margin:0"><img src="../../giai-phap-quan-ly-nhiet-do-chuoi-lanh/img/nd5_app.svg" alt="Quản lý trên máy tính và điện thoại" style="width:100%;height:auto;display:block;border:1px solid #D9DCDF;border-radius:12px;background:#fff"></figure>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:24px">
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_signal.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Xem nhanh mọi điểm đo</h3></div>
+<p style="margin:0;font-size:15px">Điểm vượt ngưỡng, mất kết nối nổi lên đầu danh sách.</p>
+</div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_wave.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Chi tiết từng điểm</h3></div>
+<p style="margin:0;font-size:15px">Giá trị hiện tại, biểu đồ 24 giờ, trạng thái cửa, pin cảm biến.</p>
+</div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_shield.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Xác nhận cảnh báo</h3></div>
+<p style="margin:0;font-size:15px">Bấm xác nhận kèm ghi chú nguyên nhân; hệ thống dừng chuyển lên cấp tiếp theo.</p>
+</div>
+</div>
+</section>
+
+<section style="background:#F4F5F6"><div style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<h2 style="margin:0 0 8px;font-size:30px;font-weight:700">Cảnh báo đúng người, đúng lúc</h2>
+<p style="margin:0 0 20px;color:#6B7075">Cảnh báo theo ngưỡng và thời gian trễ để tránh báo nhầm khi mở cửa xếp hàng hay xả đá.</p>
+<figure style="margin:0"><img src="../../giai-phap-quan-ly-nhiet-do-chuoi-lanh/img/nd5_alert.svg" alt="Cảnh báo đúng người, đúng lúc" style="width:100%;height:auto;display:block;border:1px solid #D9DCDF;border-radius:12px;background:#fff"></figure>
+</div></section>
+
+<section style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<h2 style="margin:0 0 8px;font-size:30px;font-weight:700">Chọn công nghệ kết nối</h2>
+<p style="margin:0 0 20px;color:#6B7075">Nhiều hệ thống dùng kết hợp: LoRa hoặc RF trong kho, cảm biến kèm định vị 4G trên xe.</p>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px;background:#fff;min-width:760px"><thead><tr><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left;width:22%">Kết nối</th><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left">Phù hợp</th><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left">Ưu điểm</th><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left">Lưu ý</th></tr></thead><tbody>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_signal.svg" alt="" width="30" height="30" style="flex:none"><b>RF + gateway</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Kho, tủ, thùng xe lạnh</td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Cảm biến nhỏ, giá hợp lý, nhiều điểm đo trên một gateway</td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Phạm vi trong một kho hoặc một xe</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_wave.svg" alt="" width="30" height="30" style="flex:none"><b>LoRa + gateway</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Khu kho lớn, trang trại, nhiều nhà xưởng</td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Tầm xa đến vài km ngoài trời, pin nhiều năm</td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Cần khảo sát vị trí đặt gateway</td></tr>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_globe.svg" alt="" width="30" height="30" style="flex:none"><b>Cảm biến + định vị 4G</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Xe lạnh, xe chở thực phẩm, vận chuyển vắc xin</td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Nhiệt độ, cửa, vị trí trên cùng một luồng dữ liệu</td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Mất sóng vẫn lưu đệm, gửi bù khi có mạng</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_plug.svg" alt="" width="30" height="30" style="flex:none"><b>Bộ ghi độc lập 4G/Wi-Fi</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Tủ lẻ, nhà thuốc, điểm tiêm</td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Lắp nhanh, không cần gateway</td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Chi phí mỗi điểm cao hơn khi nhiều điểm đo</td></tr>
+</tbody></table></div>
+</section>
+
+<section style="background:#F4F5F6"><div style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<h2 style="margin:0 0 8px;font-size:30px;font-weight:700">Đáp ứng yêu cầu quản lý</h2>
+<p style="margin:0 0 20px;color:#6B7075">Tóm tắt các yêu cầu thường gặp; khi lập hồ sơ cần đối chiếu văn bản đang có hiệu lực.</p>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px;background:#fff;min-width:860px"><thead><tr><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left;width:28%">Lĩnh vực</th><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left">Yêu cầu chính</th><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left">Hệ thống hỗ trợ</th></tr></thead><tbody>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_box.svg" alt="" width="30" height="30" style="flex:none"><b>Kho thuốc, kho vắc xin – Thông tư 36/2018/TT-BYT (GSP), hợp nhất 12/VBHN-BYT năm 2025</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Ít nhất 1 thiết bị tự ghi mỗi kho, ghi tối thiểu 30 phút/lần, đặt tại điểm rủi ro nhất theo mapping; kiểm tra ít nhất 2 lần/ngày; có cảnh báo tự động; vắc xin theo dõi liên tục khi bảo quản và vận chuyển; hồ sơ lưu ít nhất 1 năm sau hạn dùng của lô.</td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Chu kỳ ghi cài được, cảnh báo SMS và app, nhật ký xử lý, lưu trữ dài hạn, xuất báo cáo theo kho và lô.</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_shield.svg" alt="" width="30" height="30" style="flex:none"><b>Thực phẩm – Luật An toàn thực phẩm 2010 (Điều 20, 21), hệ thống HACCP</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Bảo đảm nhiệt độ, độ ẩm phù hợp khi bảo quản và vận chuyển; phương tiện vận chuyển phù hợp với loại thực phẩm. HACCP yêu cầu giám sát và lưu hồ sơ tại điểm kiểm soát tới hạn.</td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Hồ sơ nhiệt độ liên tục cho kho và từng chuyến xe làm bằng chứng khi kiểm tra, khiếu nại hoặc truy xuất.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<h2 style="margin:0 0 8px;font-size:30px;font-weight:700">Triển khai trong bốn bước</h2>
+<p style="margin:0 0 20px;color:#6B7075">Kỹ thuật viên Magiwan làm việc trực tiếp tại kho, trang trại hoặc đội xe.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px">
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px"><div style="display:flex;align-items:center;gap:12px;margin:0 0 10px"><img src="../../side-view-camera-a1wz4-series/img/ic_eye.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:17px;line-height:1.3">1. Khảo sát, đo phân bố nhiệt</h3></div><p style="margin:0;font-size:15px">Xác định ngưỡng từng khu, điểm nóng, điểm lạnh, vị trí gateway.</p></div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px"><div style="display:flex;align-items:center;gap:12px;margin:0 0 10px"><img src="../../side-view-camera-a1wz4-series/img/ic_chip.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:17px;line-height:1.3">2. Lắp đặt, hiệu chuẩn</h3></div><p style="margin:0;font-size:15px">Kiểm tra, hiệu chuẩn cảm biến trước khi đưa vào sử dụng; lắp theo lịch không làm gián đoạn kho, xe.</p></div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px"><div style="display:flex;align-items:center;gap:12px;margin:0 0 10px"><img src="../../side-view-camera-a1wz4-series/img/ic_bell.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:17px;line-height:1.3">3. Cài ngưỡng, phân cấp cảnh báo</h3></div><p style="margin:0;font-size:15px">Người nhận, thời gian trễ, cấp báo theo quy trình nội bộ của khách hàng.</p></div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px"><div style="display:flex;align-items:center;gap:12px;margin:0 0 10px"><img src="../../side-view-camera-a1wz4-series/img/ic_check.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:17px;line-height:1.3">4. Vận hành, báo cáo</h3></div><p style="margin:0;font-size:15px">Đào tạo người dùng, báo cáo định kỳ, nhắc hiệu chuẩn lại theo chu kỳ.</p></div>
+</div>
+</section>
+
+<section style="background:#F4F5F6"><div style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<h2 style="margin:0 0 8px;font-size:30px;font-weight:700">Thiết bị trong giải pháp</h2>
+<p style="margin:0 0 20px;color:#6B7075">Xem chi tiết thông số, vị trí lắp đặt từng loại cảm biến.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+<a href="../../cam-bien-nhiet-do-rf-xe-tai-lanh/" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:16px 18px;color:#383B3E;text-decoration:none"><img src="../../side-view-camera-a1wz4-series/img/ic_signal.svg" alt="" width="36" height="36" style="flex:none"><span><b style="display:block;font-size:15px;line-height:1.35">Cảm biến nhiệt độ RF cho xe tải lạnh</b><span style="font-size:13px;color:#B8480A;font-weight:600">Xem bài viết →</span></span></a>
+<a href="../../cam-bien-nhiet-do-do-am-rf-gateway-wifi/" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:16px 18px;color:#383B3E;text-decoration:none"><img src="../../side-view-camera-a1wz4-series/img/ic_wave.svg" alt="" width="36" height="36" style="flex:none"><span><b style="display:block;font-size:15px;line-height:1.35">Cảm biến nhiệt độ, độ ẩm RF – gateway Wi-Fi</b><span style="font-size:13px;color:#B8480A;font-weight:600">Xem bài viết →</span></span></a>
+<a href="../../cam-bien-nhiet-do-do-am-rf-gateway-4g/" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:16px 18px;color:#383B3E;text-decoration:none"><img src="../../side-view-camera-a1wz4-series/img/ic_wave.svg" alt="" width="36" height="36" style="flex:none"><span><b style="display:block;font-size:15px;line-height:1.35">Cảm biến nhiệt độ, độ ẩm RF – gateway 4G</b><span style="font-size:13px;color:#B8480A;font-weight:600">Xem bài viết →</span></span></a>
+<a href="../../cam-bien-nhiet-do-do-am-lora-gateway-wifi/" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:16px 18px;color:#383B3E;text-decoration:none"><img src="../../side-view-camera-a1wz4-series/img/ic_globe.svg" alt="" width="36" height="36" style="flex:none"><span><b style="display:block;font-size:15px;line-height:1.35">Cảm biến nhiệt độ, độ ẩm LoRa – gateway Wi-Fi</b><span style="font-size:13px;color:#B8480A;font-weight:600">Xem bài viết →</span></span></a>
+<a href="../../cam-bien-nhiet-do-do-am-lora-gateway-4g/" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:16px 18px;color:#383B3E;text-decoration:none"><img src="../../side-view-camera-a1wz4-series/img/ic_globe.svg" alt="" width="36" height="36" style="flex:none"><span><b style="display:block;font-size:15px;line-height:1.35">Cảm biến nhiệt độ, độ ẩm LoRa – gateway 4G</b><span style="font-size:13px;color:#B8480A;font-weight:600">Xem bài viết →</span></span></a>
+</div>
+</div></section>
+
+<section id="lien-he" style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<div style="background:#FDEBDD;border-radius:12px;padding:28px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 420px;min-width:0">
+<h2 style="margin:0 0 8px;font-size:28px;font-weight:700">Cần đánh giá hệ thống chuỗi lạnh hiện tại?</h2>
+<p style="margin:0">Magiwan khảo sát, đề xuất số điểm đo, công nghệ kết nối và kế hoạch triển khai phù hợp với kho, đội xe hoặc trang trại của bạn.</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="#" style="display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:6px;font-family:Montserrat,Arial,sans-serif;font-weight:700;text-decoration:none;background:#EB7F2F;color:#383B3E">Yêu cầu tư vấn và khảo sát</a>
+<a href="tel:19006061" style="display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:6px;font-family:Montserrat,Arial,sans-serif;font-weight:700;text-decoration:none;background:#383B3E;color:#fff">1900 6061</a>
+</div>
+</div>
+<p style="margin:24px 0 0;font-size:13px;color:#6B7075">Giải pháp của Magiwan – Công ty TNHH A.D.A.</p>
+</section>
+
+</div>
+</body>
+</html>

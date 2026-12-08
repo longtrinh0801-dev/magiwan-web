@@ -263,10 +263,14 @@ ND319_GROUPS = [('Giải pháp đáp ứng Nghị định 319/2026', ND319),
  ('Xe khách 8–29 chỗ, limousine', 'giai-phap-xe-khach-8-den-29-cho-nghi-dinh-319'),
  ('Xe khách trên 29 chỗ, xe giường nằm', 'camera-hanh-trinh-cho-xe-khach-nghi-dinh-10-2020-nd-cp'),
  ('Xe đầu kéo, container', 'camera-hanh-trinh-xe-container-dau-keo-nghi-dinh-10-2020-nd-cp')]
+# Menu Giải pháp (12/2026): nhóm Giám sát hành trình (5 mục), Giám sát nhiệt độ – độ ẩm, Theo chức năng
+MENU_GSHT = [('Giải pháp đáp ứng NĐ 319/2026', ND319)] + ND319_GROUPS[1:]
+TEMP_SOL = 'giai-phap-quan-ly-nhiet-do-chuoi-lanh'
 NAV = [
  ('Giới thiệu', 'gioi-thieu/', [None, ('Về Magiwan', 'gioi-thieu/'), ('Văn hóa', cat_url(110)), ('Sự kiện', cat_url(109)), ('Tuyển dụng', cat_url(91))]),
- ('Giải pháp', cat_url(93), [None, ('Giải pháp đáp ứng NĐ 319/2026', ND319 + '/'), ('Giải pháp theo loại phương tiện', HUB + '/')]
-   + [(t, U(sl), 'ind') for t, sl in ND319_GROUPS if U(sl)] + [('Giải pháp theo chức năng', cat_url(98))]),
+ ('Giải pháp', cat_url(93), ['Giám sát hành trình']
+   + [(t, U(sl), 'ind') for t, sl in MENU_GSHT if U(sl)]
+   + [(t, U(sl)) for t, sl in (('Giám sát nhiệt độ, độ ẩm', TEMP_SOL),) if U(sl)] + [('Theo chức năng', cat_url(98))]),
  ('Sản phẩm', cat_url(94), [None] + [(cn(c), cat_url(c)) for c in (336, 345, 344, 100, 101, 102, 103) if c in cats]),
  ('Dịch vụ', 'dich-vu/', ['Phần mềm'] + [(t, U(s)) for t, s in (('Dragonfly – Quản lý đội xe', 'dragonfly'), ('Quản lý truy cập mạng WiFi', 'v4-wifi'), ('Gia công phần mềm', 'giacongphanmem')) if U(s)]
    + [('Tất cả phần mềm', cat_url(95)), 'Dịch vụ khác'] + ([('Xuất nhập khẩu', U('xuat-nhap-khau'))] if U('xuat-nhap-khau') else [])),
@@ -415,7 +419,8 @@ EN_EXTRA.update({'Giải pháp đáp ứng NĐ 319/2026': 'Decree 319/2026 compl
   'Xe nội bộ, cứu thương, cứu hộ': 'In-house transport, ambulances, rescue vehicles', 'Xe tải hàng hoá': 'Goods trucks', 'Xe tải hàng hóa': 'Goods trucks',
   'Taxi, xe công nghệ dưới 8 chỗ': 'Taxis and ride-hailing cars under 8 seats', 'Xe khách 8–29 chỗ, limousine': '8–29 seat coaches, limousines',
   'Xe khách trên 29 chỗ, xe giường nằm': 'Coaches over 29 seats, sleeper buses', 'Xe đầu kéo, container': 'Tractor units, container trucks',
-  'Theo loại phương tiện': 'By vehicle type'})
+  'Theo loại phương tiện': 'By vehicle type', 'Giám sát hành trình': 'Journey monitoring',
+  'Giám sát nhiệt độ, độ ẩm': 'Temperature and humidity monitoring', 'Theo chức năng': 'By function'})
 for p in posts:
     if p.get('title_en'):
         t, te = p['title_t'], p['title_en']
