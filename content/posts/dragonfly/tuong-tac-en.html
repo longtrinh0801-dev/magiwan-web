@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DragonFly vehicle monitoring service – Magiwan</title>
+<meta name="description" content="DragonFly is ADA’s cloud platform for vehicle owners using ADA GPS trackers, AI-camera MDVRs and sensors. Location, trips, video, alerts, fuel, documents, maintenance and costs for the whole fleet sit in one account, on the web and in the app, with no server of your own to run.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#B8480A}a:hover{color:#8f3707}
+h1,h2,h3{font-family:Montserrat,Arial,sans-serif}
+html{scroll-behavior:smooth}
+</style>
+<style>
+body{background:repeating-linear-gradient(115deg,rgba(235,127,47,.035) 0 1px,transparent 1px 90px),linear-gradient(165deg,#FFF1E5 0%,#FFF7F1 38%,#FFFCFA 75%,#fff 100%)!important}
+section[style*="background:#F4F5F6"]{background:transparent!important}
+table{border-collapse:separate!important;border-spacing:0;border:1px solid #D9DCDF;border-radius:14px;overflow:hidden;box-shadow:5px 6px 0 rgba(229,113,45,.2),10px 12px 18px -6px rgba(229,113,45,.36)}
+th{background:linear-gradient(180deg,#F9A866 0%,#F08A3A 45%,#E06A26 100%)!important;color:#fff!important;text-shadow:0 1px 1px rgba(120,45,0,.35);border:0!important}
+td{border:0!important;border-bottom:1px solid #ECEDEF!important}
+tr:nth-child(even) td{background:#FFFBF7!important}
+div[style*="border-radius:12px;padding:20px"],figure[style*="background:#F4F5F6"]{background:#fff!important;border:1px solid #F3DCC8!important;border-radius:22px!important;box-shadow:5px 6px 0 rgba(229,113,45,.14),10px 12px 22px -8px rgba(229,113,45,.3)}
+video,img[style*="border-radius:12px"]{box-shadow:6px 8px 0 rgba(229,113,45,.22),14px 18px 30px -10px rgba(150,60,10,.35)}
+</style></head>
+<body>
+<div style="font-family:'Open Sans',Arial,sans-serif;color:#383B3E;font-size:16px;line-height:1.6;width:100%">
+
+<header class="brand"></header>
+
+<section style="max-width:1120px;margin:0 auto;padding:40px 24px 32px">
+<p style="margin:0 0 12px;font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#B8480A">Software as a service (SaaS)</p>
+<h1 style="margin:0 0 16px;font-size:40px;line-height:1.15;font-weight:800">DragonFly vehicle monitoring service<br><span style="font-weight:700;font-size:28px">Track, manage and run your fleet from a computer or phone</span></h1>
+<p style="margin:0 0 20px;font-size:18px;max-width:900px">DragonFly is ADA’s cloud platform for vehicle owners using ADA GPS trackers, AI-camera MDVRs and sensors. Location, trips, video, alerts, fuel, documents, maintenance and costs for the whole fleet sit in one account, on the web and in the app, with no server of your own to run.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px"><span style="padding:6px 14px;border-radius:999px;background:#FDEBDD;font-size:14px;font-weight:600">Decree 319/2026 ready</span><span style="padding:6px 14px;border-radius:999px;background:#FDEBDD;font-size:14px;font-weight:600">Cloud 24/7</span><span style="padding:6px 14px;border-radius:999px;background:#FDEBDD;font-size:14px;font-weight:600">Web and iOS, Android app</span><span style="padding:6px 14px;border-radius:999px;background:#FDEBDD;font-size:14px;font-weight:600">Video, AI cameras</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin:0 0 28px">
+<a href="#lien-he" style="display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:6px;font-family:Montserrat,Arial,sans-serif;font-weight:700;text-decoration:none;background:#EB7F2F;color:#383B3E">Request advice and a site survey</a>
+<a href="tel:19006061" style="display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:6px;font-family:Montserrat,Arial,sans-serif;font-weight:700;text-decoration:none;border:1px solid #383B3E;color:#383B3E">Hotline 1900 6061</a>
+</div>
+<figure style="margin:0"><img src="../../dragonfly/img/df_hero_en.svg" alt="DragonFly vehicle monitoring service" style="width:100%;height:auto;display:block;border:1px solid #D9DCDF;border-radius:12px;background:#fff"></figure>
+</section>
+
+<section style="background:#F4F5F6"><div style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<h2 style="margin:0 0 8px;font-size:30px;font-weight:700">What DragonFly does for vehicle owners</h2>
+<p style="margin:0 0 20px;color:#6B7075;max-width:880px">Four groups of features on one set of data, growing with the devices and sensors on each vehicle.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:0">
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_globe.svg" alt="" width="44" height="44" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Journey monitoring</h3></div>
+<p style="margin:0;font-size:15px">Position, speed and moving, stopped or offline status of every vehicle; trip replay.</p>
+</div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_eye.svg" alt="" width="44" height="44" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Video, AI cameras</h3></div>
+<p style="margin:0;font-size:15px">Live and recorded video; alerts for drowsiness, phone use and lane departure.</p>
+</div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_check.svg" alt="" width="44" height="44" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Fleet management</h3></div>
+<p style="margin:0;font-size:15px">Documents, service, tyres, repairs and costs, with automatic reminders.</p>
+</div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_wave.svg" alt="" width="44" height="44" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Reports</h3></div>
+<p style="margin:0;font-size:15px">Km, driving hours, stops, overspeed and fuel by vehicle and period; Excel and PDF export.</p>
+</div>
+</div>
+</div></section>
+
+<section id="bang-dieu-khien" style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 8px"><img src="../../side-view-camera-a1wz4-series/img/ic_monitor.svg" alt="" width="44" height="44" style="flex:none"><h2 style="margin:0 0 8px;font-size:30px;font-weight:700;margin:0">Fleet overview dashboard</h2></div>
+<p style="margin:0 0 20px;color:#6B7075;max-width:880px">The whole fleet on one screen: filter by branch, vehicle type, 7 or 30 days; click a column header to sort.</p>
+<div style="border:1px solid #D9DCDF;border-radius:12px;overflow:hidden;background:#F4F5F6"><iframe src="../../dragonfly/img/df_dashboard.html?lang=en" title="Fleet overview dashboard" loading="lazy" style="display:block;width:100%;height:1500px;border:0"></iframe></div><script>addEventListener("message",function(e){if(e.data&&e.data.dfDash){document.querySelectorAll("iframe[src*=df_dashboard]").forEach(function(f){if(f.contentWindow===e.source)f.style.height=e.data.dfDash+"px";});}});</script>
+</section>
+
+<section id="giam-sat" style="background:#F4F5F6"><div style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 8px"><img src="../../side-view-camera-a1wz4-series/img/ic_globe.svg" alt="" width="44" height="44" style="flex:none"><h2 style="margin:0 0 8px;font-size:30px;font-weight:700;margin:0">Live monitoring of the whole fleet</h2></div>
+<p style="margin:0 0 20px;color:#6B7075;max-width:880px">A continuously updated digital map; each vehicle is coloured by status: moving, stopped, engine off, GPS lost or 4G offline. Click a vehicle for driver, speed and today’s distance.</p>
+<figure style="margin:0"><img src="../../dragonfly/img/gs_map_en.svg" alt="Live monitoring of the whole fleet" style="width:100%;height:auto;display:block;border:1px solid #D9DCDF;border-radius:12px;background:#fff"></figure>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px 32px;margin-top:24px;font-size:15px">
+<div style="display:flex;gap:12px;align-items:flex-start"><img src="../../side-view-camera-a1wz4-series/img/ic_bell.svg" alt="" width="30" height="30" style="flex:none"><div><b>Rule-based alerts.</b> Overspeed, geofence entry and exit, long stops, door opening, reefer off, signal loss.</div></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><img src="../../side-view-camera-a1wz4-series/img/ic_timer.svg" alt="" width="30" height="30" style="flex:none"><div><b>Trip replay.</b> Replay any day’s route at any speed, with stops and times.</div></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><img src="../../side-view-camera-a1wz4-series/img/ic_shield.svg" alt="" width="30" height="30" style="flex:none"><div><b>Drivers.</b> Driver ID by card, continuous driving time, violation ranking.</div></div>
+</div>
+</div></section>
+
+<section id="video" style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 8px"><img src="../../side-view-camera-a1wz4-series/img/ic_eye.svg" alt="" width="44" height="44" style="flex:none"><h2 style="margin:0 0 8px;font-size:30px;font-weight:700;margin:0">Live video and AI cameras</h2></div>
+<p style="margin:0 0 20px;color:#6B7075;max-width:880px">Vehicles with an MDVR can be viewed live across channels, with playback and download by time or event. AI cameras detect driver behaviour, warn in the cab and send the clip to DragonFly.</p>
+<figure style="margin:0"><img src="../../dragonfly/img/df_video_en.svg" alt="Live video and AI cameras" style="width:100%;height:auto;display:block;border:1px solid #D9DCDF;border-radius:12px;background:#fff"></figure>
+
+</section>
+
+<section id="quan-ly-doi-xe" style="background:#F4F5F6"><div style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 8px"><img src="../../side-view-camera-a1wz4-series/img/ic_check.svg" alt="" width="44" height="44" style="flex:none"><h2 style="margin:0 0 8px;font-size:30px;font-weight:700;margin:0">Fleet management: documents, maintenance, costs</h2></div>
+<p style="margin:0 0 20px;color:#6B7075;max-width:880px">Each vehicle file holds inspection, insurance, operating badge and driver licence; service schedules by km or time; costs for fuel, repairs, tyres, tolls and parking.</p>
+<figure style="margin:0"><img src="../../dragonfly/img/df_fms_en.svg" alt="Fleet management: documents, maintenance, costs" style="width:100%;height:auto;display:block;border:1px solid #D9DCDF;border-radius:12px;background:#fff"></figure>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:24px">
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_bell.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Automatic reminders</h3></div>
+<p style="margin:0;font-size:15px">App and email notices before inspection, insurance and service are due.</p>
+</div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_wave.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Cost per km</h3></div>
+<p style="margin:0;font-size:15px">Costs by vehicle, route and month for side-by-side comparison.</p>
+</div>
+<div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 12px"><img src="../../side-view-camera-a1wz4-series/img/ic_timer.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:18px;line-height:1.3">Vehicle life cycle</h3></div>
+<p style="margin:0;font-size:15px">Repair, parts, tyre and incident history for every vehicle.</p>
+</div>
+</div>
+</div></section>
+
+<section id="iot" style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 8px"><img src="../../side-view-camera-a1wz4-series/img/ic_chip.svg" alt="" width="44" height="44" style="flex:none"><h2 style="margin:0 0 8px;font-size:30px;font-weight:700;margin:0">Sensors and cameras by vehicle type</h2></div>
+<p style="margin:0 0 20px;color:#6B7075;max-width:880px">Each vehicle type gets the right sensors and cameras; one DragonFly account reads sensor, AI-camera and ECU (CAN) data: fuel, load, temperature, cargo door, trailer coupling, taxi meter.</p>
+<div style="border:1px solid #D9DCDF;border-radius:12px;overflow:hidden;background:#F4F5F6"><iframe src="../../dragonfly/img/df_sensors_en.html" title="Sensors and cameras by vehicle type" loading="lazy" style="display:block;width:100%;aspect-ratio:1200/720;border:0"></iframe></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px 32px;margin-top:24px;font-size:15px">
+<div style="display:flex;gap:12px;align-items:flex-start"><img src="../../side-view-camera-a1wz4-series/img/ic_drop.svg" alt="" width="30" height="30" style="flex:none"><div><b>Fuel.</b> Level sensors, flow meters or ECU consumption; refuelling and fuel-loss detection.</div></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><img src="../../side-view-camera-a1wz4-series/img/ic_temp.svg" alt="" width="30" height="30" style="flex:none"><div><b>Reefer temperature.</b> Temperature, humidity and reefer on/off along the trip.</div></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><img src="../../side-view-camera-a1wz4-series/img/ic_weight.svg" alt="" width="30" height="30" style="flex:none"><div><b>Load, trailers.</b> Loading, unloading and axle load; trailer coupled, uncoupled and moving.</div></div>
+</div>
+</section>
+
+<section id="nd319" style="background:#F4F5F6"><div style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 8px"><img src="../../side-view-camera-a1wz4-series/img/ic_shield.svg" alt="" width="44" height="44" style="flex:none"><h2 style="margin:0 0 8px;font-size:30px;font-weight:700;margin:0">Meeting Decree 319/2026/ND-CP</h2></div>
+<p style="margin:0 0 20px;color:#6B7075;max-width:880px">From 1 July 2027, commercial transport vehicles, tractor units, ambulances, rescue and in-house transport vehicles need journey monitoring, driver cameras and passenger-cabin cameras; data flows from the device through a service server to the Traffic Police Department server in real time. DragonFly is the service server in that chain.</p>
+<figure style="margin:0"><img src="../../dragonfly/img/df_luong_en.svg" alt="Meeting Decree 319/2026/ND-CP" style="width:100%;height:auto;display:block;border:1px solid #D9DCDF;border-radius:12px;background:#fff"></figure>
+
+</div></section>
+
+<section style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<h2 style="margin:0 0 8px;font-size:30px;font-weight:700">Regulatory requirements and the matching DragonFly features</h2>
+<p style="margin:0 0 20px;color:#6B7075;max-width:880px">Based on Decree 319/2026/ND-CP and the draft QCVN replacing QCVN 06:2024/BCA; draft items will be updated when the final standard is issued.</p>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px;background:#fff;min-width:920px"><thead><tr><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left;width:20%">Requirement</th><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left">Rule</th><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left">How DragonFly meets it</th></tr></thead><tbody>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_globe.svg" alt="" width="30" height="30" style="flex:none"><b>Data to the authorities</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Real-time trip data; images and video sent at once on violations (Article 6)</td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Ready to forward data to the Traffic Police server using the Ministry of Public Security protocol</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_timer.svg" alt="" width="30" height="30" style="flex:none"><b>Data retention</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Service server keeps trips at least 1 year and violation data at least 3 months</td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Retains data for the required periods, with search and export on request</td></tr>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_bell.svg" alt="" width="30" height="30" style="flex:none"><b>Device stops reporting</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">The operator must know and fix it (Article 11)</td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Automatic web and app alert when a vehicle is offline beyond the set time</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_shield.svg" alt="" width="30" height="30" style="flex:none"><b>Driver ID and driving time</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Login by RFID card or face; warning before 4 hours of continuous driving (draft QCVN)</td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Tracks driving sessions, continuous driving time and daily working time, with violation reports</td></tr>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_eye.svg" alt="" width="30" height="30" style="flex:none"><b>AI-detected violations</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">10 behaviours at the driver seat and in the cabin; each event with an image and at least 10 s of video (draft QCVN)</td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">AI alert centre: image and clip for each event, statistics by driver and vehicle</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_monitor.svg" alt="" width="30" height="30" style="flex:none"><b>Accounts for the authorities</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Access granted to the Traffic Police Department as required</td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Ready to issue dedicated accounts with scoped viewing rights</td></tr>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_chip.svg" alt="" width="30" height="30" style="flex:none"><b>Security and personal data</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">TLS 1.2+ encryption and servers in Vietnam (draft QCVN); protection of drivers’ face and trip data (Article 6.4)</td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Servers in Vietnam, encrypted links, role-based access, access logs, deletion after retention ends</td></tr>
+</tbody></table></div>
+</section>
+
+<section style="background:#F4F5F6"><div style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<div style="display:flex;gap:16px;align-items:flex-start;background:#FDEBDD;border-left:5px solid #EB7F2F;border-radius:12px;padding:20px 24px"><img src="../../side-view-camera-a1wz4-series/img/ic_bell.svg" alt="" width="40" height="40" style="flex:none"><div><h3 style="margin:0 0 6px;font-size:18px">A note before buying devices</h3><p style="margin:0;font-size:15px">Devices fitted before 1 July 2027 under QCVN 06:2024/BCA may only be used until 31 December 2029. Vehicles on ADA devices keep using DragonFly; upgrading to an AI Dashcam or AI-camera MDVR is a simple switch on the same platform. See the <a href="../../giai-phap-quan-ly-phuong-tien-nghi-dinh-319-2026/">Decree 319/2026 compliance solution</a>.</p></div></div>
+</div></section>
+
+<section id="bao-cao" style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 8px"><img src="../../side-view-camera-a1wz4-series/img/ic_wave.svg" alt="" width="44" height="44" style="flex:none"><h2 style="margin:0 0 8px;font-size:30px;font-weight:700;margin:0">Reports and trip replay</h2></div>
+<p style="margin:0 0 20px;color:#6B7075;max-width:880px">Summary reports by vehicle, driver and period, emailed on a schedule to management.</p>
+<figure style="margin:0"><img src="../../dragonfly/img/gs_report_en.svg" alt="Reports and trip replay" style="width:100%;height:auto;display:block;border:1px solid #D9DCDF;border-radius:12px;background:#fff"></figure>
+
+</section>
+
+<section id="app" style="background:#F4F5F6"><div style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<div style="display:flex;align-items:center;gap:14px;margin:0 0 8px"><img src="../../side-view-camera-a1wz4-series/img/ic_signal.svg" alt="" width="44" height="44" style="flex:none"><h2 style="margin:0 0 8px;font-size:30px;font-weight:700;margin:0">The DragonFly mobile app</h2></div>
+<p style="margin:0 0 20px;color:#6B7075;max-width:880px">Owners, dispatchers and managers follow everything on the go, with push notifications carrying camera snapshots and clips.</p>
+<figure style="margin:0"><img src="../../dragonfly/img/df_app_en.svg" alt="The DragonFly mobile app" style="width:100%;height:auto;display:block;border:1px solid #D9DCDF;border-radius:12px;background:#fff"></figure>
+
+</div></section>
+
+<section style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<h2 style="margin:0 0 8px;font-size:30px;font-weight:700">Features by device on the vehicle</h2>
+<p style="margin:0 0 20px;color:#6B7075;max-width:880px">DragonFly works with every ADA device; features open up with the hardware and sensors fitted.</p>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px;background:#fff;min-width:700px"><thead><tr><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left;width:34%">Feature</th><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left">4G GPS tracker</th><th style="border:1px solid #D9DCDF;padding:9px 12px;background:#EB7F2F;color:#383B3E;font-weight:700;text-align:left">AI-camera MDVR</th></tr></thead><tbody>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_globe.svg" alt="" width="30" height="30" style="flex:none"><b>Location, trips, alerts</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Yes</td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Yes</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_shield.svg" alt="" width="30" height="30" style="flex:none"><b>Driver card ID</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Yes (card-reader models)</td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Yes</td></tr>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_eye.svg" alt="" width="30" height="30" style="flex:none"><b>Live and recorded video</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">No</td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Yes, multi-channel</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_bell.svg" alt="" width="30" height="30" style="flex:none"><b>AI alerts (DMS, ADAS)</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">No</td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Yes</td></tr>
+<tr><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_drop.svg" alt="" width="30" height="30" style="flex:none"><b>Fuel, temperature, load sensors</b></div></td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Yes</td><td style="border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Yes</td></tr>
+<tr><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle"><div style="display:flex;align-items:center;gap:10px"><img src="../../side-view-camera-a1wz4-series/img/ic_check.svg" alt="" width="30" height="30" style="flex:none"><b>Fleet management, reports, app</b></div></td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Yes</td><td style="background:#F4F5F6;border:1px solid #D9DCDF;padding:9px 12px;vertical-align:middle">Yes</td></tr>
+</tbody></table></div>
+</section>
+
+<section style="background:#F4F5F6"><div style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<h2 style="margin:0 0 8px;font-size:30px;font-weight:700">Getting started with DragonFly</h2>
+<p style="margin:0 0 20px;color:#6B7075;max-width:880px">ADA fits the devices, activates the account and trains your team.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px"><div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px"><div style="display:flex;align-items:center;gap:12px;margin:0 0 10px"><img src="../../side-view-camera-a1wz4-series/img/ic_eye.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:17px;line-height:1.3">1. Fleet survey</h3></div><p style="margin:0;font-size:15px">Choose GPS or MDVR, cameras and sensors by vehicle type and needs.</p></div><div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px"><div style="display:flex;align-items:center;gap:12px;margin:0 0 10px"><img src="../../side-view-camera-a1wz4-series/img/ic_chip.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:17px;line-height:1.3">2. Device installation</h3></div><p style="margin:0;font-size:15px">ADA technicians install, seal and test the signal on every vehicle.</p></div><div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px"><div style="display:flex;align-items:center;gap:12px;margin:0 0 10px"><img src="../../side-view-camera-a1wz4-series/img/ic_monitor.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:17px;line-height:1.3">3. Account activation</h3></div><p style="margin:0;font-size:15px">Accounts, access by branch and fleet, app installed.</p></div><div style="background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:20px"><div style="display:flex;align-items:center;gap:12px;margin:0 0 10px"><img src="../../side-view-camera-a1wz4-series/img/ic_check.svg" alt="" width="40" height="40" style="flex:none"><h3 style="margin:0;font-size:17px;line-height:1.3">4. Training and support</h3></div><p style="margin:0;font-size:15px">User training, with hotline 1900 6061 support throughout operation.</p></div></div>
+</div></section>
+
+<section style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<div style="display:flex;gap:16px;align-items:flex-start;background:#FDEBDD;border-left:5px solid #EB7F2F;border-radius:12px;padding:20px 24px"><img src="../../side-view-camera-a1wz4-series/img/ic_monitor.svg" alt="" width="40" height="40" style="flex:none"><div><h3 style="margin:0 0 6px;font-size:18px">Already have a DragonFly account?</h3><p style="margin:0;font-size:15px">Sign in at <a href="https://v4.adagps.com/">v4.adagps.com</a> on a computer, or use the DragonFly app on your phone.</p></div></div>
+</section>
+
+<section style="background:#F4F5F6"><div style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<h2 style="margin:0 0 8px;font-size:30px;font-weight:700">Devices that work with DragonFly</h2>
+<p style="margin:0 0 20px;color:#6B7075;max-width:880px">See specifications for each device.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px"><a href="../../thiet-bi-giam-sat-hanh-trinh-camera-ai-nghi-dinh-319/" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:16px 18px;color:#383B3E;text-decoration:none"><img src="../../side-view-camera-a1wz4-series/img/ic_eye.svg" alt="" width="36" height="36" style="flex:none"><span><b style="display:block;font-size:15px;line-height:1.35">MDVR with AI cameras</b><span style="font-size:13px;color:#B8480A;font-weight:600">Read the article →</span></span></a><a href="../../thiet-bi-giam-sat-hanh-trinh-dashcam-camera-ai-nghi-dinh-319/" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:16px 18px;color:#383B3E;text-decoration:none"><img src="../../side-view-camera-a1wz4-series/img/ic_eye.svg" alt="" width="36" height="36" style="flex:none"><span><b style="display:block;font-size:15px;line-height:1.35">Dashcam with AI cameras</b><span style="font-size:13px;color:#B8480A;font-weight:600">Read the article →</span></span></a><a href="../../thiet-bi-dinh-vi-giam-sat-hanh-trinh-nho-gon/" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:16px 18px;color:#383B3E;text-decoration:none"><img src="../../side-view-camera-a1wz4-series/img/ic_signal.svg" alt="" width="36" height="36" style="flex:none"><span><b style="display:block;font-size:15px;line-height:1.35">Compact journey-monitoring tracker</b><span style="font-size:13px;color:#B8480A;font-weight:600">Read the article →</span></span></a><a href="../../thiet-bi-giam-sat-hanh-trinh-man-hinh-the-rfid/" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:16px 18px;color:#383B3E;text-decoration:none"><img src="../../side-view-camera-a1wz4-series/img/ic_monitor.svg" alt="" width="36" height="36" style="flex:none"><span><b style="display:block;font-size:15px;line-height:1.35">Tracker with display and RFID card</b><span style="font-size:13px;color:#B8480A;font-weight:600">Read the article →</span></span></a><a href="../../cam-bien-nhien-lieu-do-muc/" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:16px 18px;color:#383B3E;text-decoration:none"><img src="../../side-view-camera-a1wz4-series/img/ic_drop.svg" alt="" width="36" height="36" style="flex:none"><span><b style="display:block;font-size:15px;line-height:1.35">Fuel level sensor</b><span style="font-size:13px;color:#B8480A;font-weight:600">Read the article →</span></span></a><a href="../../cam-bien-nhiet-do-rf-xe-tai-lanh/" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #D9DCDF;border-radius:12px;padding:16px 18px;color:#383B3E;text-decoration:none"><img src="../../side-view-camera-a1wz4-series/img/ic_temp.svg" alt="" width="36" height="36" style="flex:none"><span><b style="display:block;font-size:15px;line-height:1.35">RF temperature sensors for reefer trucks</b><span style="font-size:13px;color:#B8480A;font-weight:600">Read the article →</span></span></a></div>
+</div></section>
+
+<section id="lien-he" style="max-width:1120px;margin:0 auto;padding:40px 24px">
+<div style="background:#FDEBDD;border-radius:12px;padding:28px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 420px;min-width:0">
+<h2 style="margin:0 0 8px;font-size:28px;font-weight:700">Want advice and a DragonFly demo?</h2>
+<p style="margin:0">Call the hotline or send a request; an ADA technician will demo DragonFly on live data and recommend the right devices for your fleet.</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="#" style="display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:6px;font-family:Montserrat,Arial,sans-serif;font-weight:700;text-decoration:none;background:#EB7F2F;color:#383B3E">Request advice and a site survey</a>
+<a href="tel:19006061" style="display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:6px;font-family:Montserrat,Arial,sans-serif;font-weight:700;text-decoration:none;background:#383B3E;color:#fff">1900 6061</a>
+</div>
+</div>
+<p style="margin:24px 0 0;font-size:13px;color:#6B7075">A Magiwan solution – A.D.A Co., Ltd.</p>
+</section>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+ "id": 796,
+ "slug": "dragonfly",
+ "date": "2026-12-08T17:00:00",
+ "title": "Dịch vụ giám sát phương tiện DragonFly",
+ "excerpt": "DragonFly là nền tảng đám mây của ADA dành cho chủ phương tiện đang dùng thiết bị GPS, MDVR camera AI và cảm biến do ADA cung cấp. Vị trí, hành trình, video, cảnh báo, nhiên liệu, giấy tờ, bảo dưỡng và chi phí của cả đội xe nằm trên một tài khoản, xem trên web và app, không cần cài máy chủ riêng.",
+ "categories": [
+  95
+ ],
+ "featured": "img/anh_bia.png",
+ "lead": false,
+ "interactive": "tuong-tac.html",
+ "interactive_en": "tuong-tac-en.html",
+ "title_en": "DragonFly vehicle monitoring service",
+ "excerpt_en": "DragonFly is ADA’s cloud platform for vehicle owners using ADA GPS trackers, AI-camera MDVRs and sensors. Location, trips, video, alerts, fuel, documents, maintenance and costs for the whole fleet sit in one account, on the web and in the app, with no server of your own to run."
+}

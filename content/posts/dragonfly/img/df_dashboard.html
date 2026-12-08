@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DragonFly – Bảng điều khiển</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<style>
+:root{
+  --or:#EB7F2F; --or-d:#B8480A; --or-l:#FDEBDD;
+  --dk:#383B3E; --gr:#6B7075; --ln:#D9DCDF; --bg:#F4F5F6;
+  --bl:#2E86C1; --bl-l:#E3F0FA; --gn:#2E9E5B; --gn-l:#E7F6EE; --rd:#D9472B; --rd-l:#FDE6E2;
+  --r:12px; --gap:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Open Sans',Arial,sans-serif;background:var(--bg);color:var(--dk);font-size:14px;line-height:1.5}
+h1,h2,h3,.num{font-family:Montserrat,Arial,sans-serif}
+.app{display:grid;grid-template-columns:200px 1fr;min-height:100vh}
+.side{background:#fff;border-right:1px solid var(--ln);padding:18px 14px}
+.side img{height:42px;margin:0 0 22px 6px}
+.side a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:var(--dk);text-decoration:none;font-weight:600;font-size:13.5px}
+.side a .d{width:8px;height:8px;border-radius:2px;background:var(--gr)}
+.side a.on{background:var(--or-l);color:var(--or-d)}
+.side a.on .d{background:var(--or)}
+.main{padding:18px 22px 26px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.top h1{font-size:22px;font-weight:800}
+.top p{color:var(--gr);font-size:13px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.filters label{display:flex;flex-direction:column;font-size:12px;color:var(--gr);font-weight:600;gap:4px}
+select,.seg button{font:600 13px 'Open Sans',Arial,sans-serif;color:var(--dk)}
+select{padding:7px 30px 7px 10px;border:1px solid var(--ln);border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6' fill='%236B7075'/%3E%3C/svg%3E") no-repeat right 10px center;appearance:none}
+.seg{display:flex;border:1px solid var(--ln);border-radius:8px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:7px 12px;cursor:pointer}
+.seg button.on{background:var(--or);color:#fff}
+select:focus-visible,.seg button:focus-visible,.tbl th:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--gap);margin-bottom:var(--gap)}
+.kpi{background:#fff;border:1px solid var(--ln);border-radius:var(--r);padding:14px 16px;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,var(--or))}
+.kpi .l{font-size:12.5px;color:var(--gr);font-weight:600}
+.kpi .v{font-size:26px;font-weight:800;line-height:1.2;margin:4px 0 2px}
+.kpi .v small{font-size:13px;font-weight:700;color:var(--gr);margin-left:3px}
+.kpi .c{font-size:12px;font-weight:700}
+.up{color:var(--gn)} .down{color:var(--rd)}
+.row{display:grid;gap:var(--gap);margin-bottom:var(--gap)}
+.r1{grid-template-columns:1.7fr 1fr}
+.r2{grid-template-columns:1fr 1fr}
+.card{background:#fff;border:1px solid var(--ln);border-radius:var(--r);padding:14px 16px;min-width:0}
+.card h3{font-size:14.5px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
+.card h3 span{font:600 12px 'Open Sans',Arial,sans-serif;color:var(--gr)}
+.ch{position:relative;height:250px}
+.status{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.st{border-radius:10px;padding:10px 12px;background:var(--bg)}
+.st b{display:block;font:800 22px Montserrat,Arial,sans-serif}
+.st span{font-size:12px;color:var(--gr);font-weight:600}
+.docs{list-style:none}
+.docs li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #ECEEF0;font-size:13px}
+.docs li:first-child{border-top:0}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-rd{background:var(--rd-l);color:#A8321C}.p-or{background:var(--or-l);color:var(--or-d)}.p-gn{background:var(--gn-l);color:#1E7A49}.p-gr{background:#ECEEF0;color:var(--gr)}
+.tblw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
+.tbl th{background:var(--or);color:var(--dk);text-align:left;padding:9px 10px;font:700 12.5px Montserrat,Arial,sans-serif;cursor:pointer;white-space:nowrap;user-select:none}
+.tbl th:first-child{border-radius:8px 0 0 8px}.tbl th:last-child{border-radius:0 8px 8px 0}
+.tbl td{padding:9px 10px;border-bottom:1px solid #ECEEF0;white-space:nowrap}
+.tbl tbody tr:nth-child(even){background:#F9FAFA}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tbl th.n{text-align:right}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.r1,.r2{grid-template-columns:1fr}}
+@media (max-width:760px){.app{grid-template-columns:1fr}.side{display:none}.kpis{grid-template-columns:repeat(2,1fr)}.status{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="side" aria-label="DragonFly">
+    <img src="magiwan-logo.png" alt="Magiwan">
+    <a class="on" href="#"><i class="d"></i><span data-t="nav0"></span></a>
+    <a href="#"><i class="d"></i><span data-t="nav1"></span></a>
+    <a href="#"><i class="d"></i><span data-t="nav2"></span></a>
+    <a href="#"><i class="d"></i><span data-t="nav3"></span></a>
+    <a href="#"><i class="d"></i><span data-t="nav4"></span></a>
+    <a href="#"><i class="d"></i><span data-t="nav5"></span></a>
+  </nav>
+  <main class="main">
+    <div class="top">
+      <div><h1 data-t="title"></h1><p id="sub"></p></div>
+      <div class="filters">
+        <label><span data-t="fBranch"></span><select id="fBranch"></select></label>
+        <label><span data-t="fType"></span><select id="fType"></select></label>
+        <div class="seg" role="group" id="fDays">
+          <button data-d="7" data-t="d7"></button><button data-d="30" class="on" data-t="d30"></button>
+        </div>
+      </div>
+    </div>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="row r1">
+      <div class="card"><h3><b data-t="cTrend"></b><span data-t="cTrendS"></span></h3><div class="ch"><canvas id="cTrend"></canvas></div></div>
+      <div class="card"><h3><b data-t="cAlert"></b><span id="alertTotal"></span></h3><div class="ch"><canvas id="cAlert"></canvas></div></div>
+    </section>
+
+    <section class="row r2">
+      <div class="card">
+        <h3><b data-t="cStatus"></b><span data-t="now"></span></h3>
+        <div class="status" id="status"></div>
+        <div class="ch" style="height:190px"><canvas id="cSpeed"></canvas></div>
+      </div>
+      <div class="card"><h3><b data-t="cDocs"></b><span data-t="cDocsS"></span></h3><ul class="docs" id="docs"></ul></div>
+    </section>
+
+    <section class="card">
+      <h3><b data-t="cTable"></b><span data-t="cTableS"></span></h3>
+      <div class="tblw"><table class="tbl" id="tbl"><thead><tr></tr></thead><tbody></tbody></table></div>
+    </section>
+  </main>
+</div>
+<script>
+const LANG = (new URLSearchParams(location.search).get('lang') === 'en') ? 'en' : 'vi';
+document.documentElement.lang = LANG;
+const TX = {
+ vi:{title:'Bảng điều khiển tổng quan',nav0:'Tổng quan',nav1:'Bản đồ',nav2:'Video, camera AI',nav3:'Quản lý đội xe',nav4:'Báo cáo',nav5:'Cài đặt',
+  fBranch:'Chi nhánh',fType:'Loại xe',all:'Tất cả',d7:'7 ngày',d30:'30 ngày',
+  kVeh:'Xe hoạt động',kKm:'Quãng đường',kHours:'Giờ chạy',kAlert:'Cảnh báo AI',kFuel:'Nhiên liệu',vsPrev:'so với kỳ trước',
+  cTrend:'Quãng đường và nhiên liệu theo ngày',cTrendS:'km · L/100 km',cAlert:'Cảnh báo theo loại',cStatus:'Trạng thái đội xe',now:'Lúc này',
+  cDocs:'Giấy tờ sắp hết hạn',cDocsS:'30 ngày tới',cTable:'Chi tiết theo xe',cTableS:'Bấm tiêu đề cột để sắp xếp',
+  sMove:'Đang chạy',sStop:'Dừng',sOff:'Tắt máy',sLost:'Mất tín hiệu',speedT:'Xe vượt tốc độ nhiều nhất (lần)',
+  a:['Quá tốc độ','Buồn ngủ','Dùng điện thoại','Lệch làn','Hút thuốc','Mất tín hiệu'],
+  th:['Biển số','Chi nhánh','Loại xe','Km','Giờ chạy','L/100 km','Quá tốc độ','Cảnh báo AI','Trạng thái'],
+  types:['Xe tải','Đầu kéo','Xe khách','Xe lạnh'],branches:['TP.HCM','Hà Nội','Đà Nẵng'],
+  docs:['Đăng kiểm','Bảo hiểm TNDS','Phù hiệu','Bảo hiểm vật chất'],days:'ngày',
+  sub:(n,d)=>`${n} xe · ${d} ngày gần nhất`},
+ en:{title:'Fleet overview',nav0:'Overview',nav1:'Map',nav2:'Video, AI cameras',nav3:'Fleet management',nav4:'Reports',nav5:'Settings',
+  fBranch:'Branch',fType:'Vehicle type',all:'All',d7:'7 days',d30:'30 days',
+  kVeh:'Active vehicles',kKm:'Distance',kHours:'Driving hours',kAlert:'AI alerts',kFuel:'Fuel',vsPrev:'vs previous period',
+  cTrend:'Distance and fuel by day',cTrendS:'km · L/100 km',cAlert:'Alerts by type',cStatus:'Fleet status',now:'Right now',
+  cDocs:'Documents due',cDocsS:'Next 30 days',cTable:'By vehicle',cTableS:'Click a column header to sort',
+  sMove:'Moving',sStop:'Stopped',sOff:'Engine off',sLost:'Offline',speedT:'Most overspeed events (count)',
+  a:['Overspeed','Drowsiness','Phone use','Lane departure','Smoking','Signal lost'],
+  th:['Plate','Branch','Type','Km','Driving h','L/100 km','Overspeed','AI alerts','Status'],
+  types:['Truck','Tractor unit','Coach','Reefer truck'],branches:['HCMC','Hanoi','Da Nang'],
+  docs:['Inspection','Liability insurance','Operating badge','Hull insurance'],days:'days',
+  sub:(n,d)=>`${n} vehicles · last ${d} days`}
+}[LANG];
+const NF = new Intl.NumberFormat(LANG === 'vi' ? 'vi-VN' : 'en-US', {maximumFractionDigits:1});
+const C = {or:'#EB7F2F',dk:'#383B3E',gr:'#6B7075',bl:'#2E86C1',gn:'#2E9E5B',rd:'#D9472B',ln:'#D9DCDF'};
+const ALERT_COLORS = [C.or,C.rd,'#F2B33D',C.bl,'#8E6CB8',C.gr];
+
+// ---- dữ liệu mẫu, sinh có hạt giống để ổn định ----
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const PREFIX = ['51C','51D','61C','50H','29C','30H','43C'];
+const VEH = []; const DAYS = 60;
+for (let i = 0; i < 48; i++) {
+  const b = i < 26 ? 0 : i < 40 ? 1 : 2, t = Math.floor(rnd() * 4);
+  const pl = `${b === 1 ? (rnd() < .5 ? '29C' : '30H') : b === 2 ? '43C' : PREFIX[Math.floor(rnd() * 4)]}-${String(100 + Math.floor(rnd() * 899))}.${String(10 + Math.floor(rnd() * 89))}`;
+  const base = [190, 260, 230, 210][t], cons = [24, 34, 27, 29][t];
+  const risk = rnd();
+  const days = [];
+  for (let d = 0; d < DAYS; d++) {
+    const wk = (d % 7 === 0) ? .45 : 1;
+    const on = rnd() < .92;
+    const km = on ? Math.round(base * wk * (.6 + rnd() * .8)) : 0;
+    const a = [0, 0, 0, 0, 0, 0];
+    if (on) { a[0] = rnd() < .25 + risk * .5 ? Math.ceil(rnd() * 3 * risk + rnd()) : 0; for (let k = 1; k < 6; k++) a[k] = rnd() < (.05 + risk * .12) ? 1 : 0; }
+    days.push({km, h: km / (38 + rnd() * 14), fuel: km * (cons + (rnd() - .5) * 4 + risk * 2) / 100, a});
+  }
+  const st = rnd(); const status = st < .62 ? 0 : st < .86 ? 1 : st < .97 ? 2 : 3;
+  VEH.push({pl, b, t, days, status, doc: Math.floor(rnd() * 4), due: Math.floor(rnd() * 120)});
+}
+
+// ---- trạng thái lọc ----
+const S = {b: 'all', t: 'all', d: 30};
+function fillSelect(id, arr) {
+  const s = document.getElementById(id);
+  s.innerHTML = `<option value="all">${TX.all}</option>` + arr.map((x, i) => `<option value="${i}">${x}</option>`).join('');
+  s.onchange = () => { S[id === 'fBranch' ? 'b' : 't'] = s.value; render(); };
+}
+document.querySelectorAll('[data-t]').forEach(e => { const v = TX[e.dataset.t]; if (typeof v === 'string') e.textContent = v; });
+fillSelect('fBranch', TX.branches); fillSelect('fType', TX.types);
+document.querySelectorAll('#fDays button').forEach(btn => btn.onclick = () => {
+  document.querySelectorAll('#fDays button').forEach(x => x.classList.toggle('on', x === btn)); S.d = +btn.dataset.d; render();
+});
+
+function sel() { return VEH.filter(v => (S.b === 'all' || v.b == S.b) && (S.t === 'all' || v.t == S.t)); }
+function agg(vs, from, to) {
+  const r = {km: 0, h: 0, fuel: 0, a: [0, 0, 0, 0, 0, 0], act: 0};
+  vs.forEach(v => { let used = false; for (let d = from; d < to; d++) { const x = v.days[d]; r.km += x.km; r.h += x.h; r.fuel += x.fuel; x.a.forEach((n, k) => r.a[k] += n); if (x.km) used = true; } if (used) r.act++; });
+  return r;
+}
+const pct = (a, b) => b ? (a - b) / b * 100 : 0;
+
+let charts = {};
+function kpiCard(label, val, unit, ch, goodUp, color) {
+  const cls = (ch >= 0) === goodUp ? 'up' : 'down';
+  return `<div class="kpi" style="--c:${color}"><div class="l">${label}</div><div class="v num">${val}<small>${unit}</small></div><div class="c ${cls}">${ch >= 0 ? '+' : ''}${NF.format(ch)} % <span style="color:${C.gr};font-weight:600">${TX.vsPrev}</span></div></div>`;
+}
+function render() {
+  const vs = sel(), D = S.d, cur = agg(vs, DAYS - D, DAYS), prev = agg(vs, DAYS - 2 * D, DAYS - D);
+  document.getElementById('sub').textContent = TX.sub(vs.length, D);
+  const l100 = cur.km ? cur.fuel / cur.km * 100 : 0, l100p = prev.km ? prev.fuel / prev.km * 100 : 0;
+  const al = cur.a.reduce((x, y) => x + y, 0), alp = prev.a.reduce((x, y) => x + y, 0);
+  document.getElementById('kpis').innerHTML =
+    kpiCard(TX.kVeh, `${cur.act}/${vs.length}`, '', pct(cur.act, prev.act), true, C.gn) +
+    kpiCard(TX.kKm, NF.format(Math.round(cur.km)), 'km', pct(cur.km, prev.km), true, C.or) +
+    kpiCard(TX.kHours, NF.format(Math.round(cur.h)), LANG === 'vi' ? 'giờ' : 'h', pct(cur.h, prev.h), true, C.bl) +
+    kpiCard(TX.kAlert, NF.format(al), '', pct(al, alp), false, C.rd) +
+    kpiCard(TX.kFuel, NF.format(l100), 'L/100 km', pct(l100, l100p), false, C.dk);
+
+  // xu hướng
+  const labels = [], km = [], l = [];
+  const today = new Date(2026, 11, 8);
+  for (let d = DAYS - D; d < DAYS; d++) {
+    const dt = new Date(today); dt.setDate(today.getDate() - (DAYS - 1 - d));
+    labels.push(`${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}`);
+    let k = 0, f = 0; vs.forEach(v => { k += v.days[d].km; f += v.days[d].fuel; });
+    km.push(Math.round(k)); l.push(k ? +(f / k * 100).toFixed(1) : null);
+  }
+  const trend = {labels, datasets: [
+    {type: 'bar', label: 'km', data: km, backgroundColor: C.or + 'CC', borderRadius: 4, yAxisID: 'y', order: 2},
+    {type: 'line', label: 'L/100 km', data: l, borderColor: C.bl, backgroundColor: C.bl, borderWidth: 2.5, tension: .3, pointRadius: 0, pointHoverRadius: 5, yAxisID: 'y1', order: 1}]};
+  if (charts.trend) { charts.trend.data = trend; charts.trend.update('none'); } else {
+    charts.trend = new Chart(document.getElementById('cTrend'), {data: trend, options: {responsive: true, maintainAspectRatio: false, interaction: {mode: 'index', intersect: false},
+      plugins: {legend: {position: 'top', align: 'end', labels: {usePointStyle: true, boxWidth: 8, font: {family: 'Open Sans', weight: 600}}},
+        tooltip: {callbacks: {label: c => `${c.dataset.label}: ${NF.format(c.parsed.y)}`}}},
+      scales: {x: {grid: {display: false}, ticks: {maxTicksLimit: 10, color: C.gr}}, y: {beginAtZero: true, grid: {color: '#ECEEF0'}, ticks: {color: C.gr, callback: v => NF.format(v)}},
+        y1: {position: 'right', grid: {display: false}, suggestedMin: 15, suggestedMax: 40, ticks: {color: C.bl}}}}});
+  }
+  // cảnh báo
+  document.getElementById('alertTotal').textContent = `${NF.format(al)} ${LANG === 'vi' ? 'cảnh báo' : 'alerts'}`;
+  const ad = {labels: TX.a, datasets: [{data: cur.a, backgroundColor: ALERT_COLORS, borderColor: '#fff', borderWidth: 2}]};
+  if (charts.alert) { charts.alert.data = ad; charts.alert.update('none'); } else {
+    charts.alert = new Chart(document.getElementById('cAlert'), {type: 'doughnut', data: ad, options: {responsive: true, maintainAspectRatio: false, cutout: '62%',
+      plugins: {legend: {position: 'right', labels: {usePointStyle: true, boxWidth: 8, padding: 12, font: {family: 'Open Sans', weight: 600}}},
+        tooltip: {callbacks: {label: c => { const t = c.dataset.data.reduce((a, b) => a + b, 0); return `${c.label}: ${c.parsed} (${t ? NF.format(c.parsed / t * 100) : 0} %)`; }}}}}});
+  }
+  // trạng thái
+  const sc = [0, 0, 0, 0]; vs.forEach(v => sc[v.status]++);
+  const stc = [[TX.sMove, C.gn, 'var(--gn-l)'], [TX.sStop, C.gr, '#ECEEF0'], [TX.sOff, C.dk, '#E4E6E8'], [TX.sLost, C.or, 'var(--or-l)']];
+  document.getElementById('status').innerHTML = stc.map(([t, c, bg], i) => `<div class="st" style="background:${bg}"><b style="color:${c}">${sc[i]}</b><span>${t}</span></div>`).join('');
+  const sp = vs.map(v => ({pl: v.pl, n: v.days.slice(DAYS - D).reduce((s, x) => s + x.a[0], 0)})).sort((a, b) => b.n - a.n).slice(0, 6);
+  const sd = {labels: sp.map(x => x.pl), datasets: [{label: TX.speedT, data: sp.map(x => x.n), backgroundColor: sp.map((x, i) => i === 0 ? C.rd : C.or + 'B3'), borderRadius: 4}]};
+  if (charts.speed) { charts.speed.data = sd; charts.speed.update('none'); } else {
+    charts.speed = new Chart(document.getElementById('cSpeed'), {type: 'bar', data: sd, options: {indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: {legend: {display: false}, title: {display: true, text: TX.speedT, align: 'start', color: C.gr, font: {family: 'Open Sans', weight: 600, size: 12}}},
+      scales: {x: {beginAtZero: true, grid: {color: '#ECEEF0'}, ticks: {precision: 0, color: C.gr}}, y: {grid: {display: false}, ticks: {color: C.dk, font: {weight: 700}}}}}});
+  }
+  // giấy tờ
+  const due = vs.filter(v => v.due <= 30).sort((a, b) => a.due - b.due).slice(0, 7);
+  document.getElementById('docs').innerHTML = due.length ? due.map(v => {
+    const c = v.due <= 7 ? 'p-rd' : v.due <= 15 ? 'p-or' : 'p-gr';
+    return `<li><span><b>${v.pl}</b> · ${TX.docs[v.doc]}</span><span class="pill ${c}">${v.due} ${v.due === 1 && LANG === 'en' ? 'day' : TX.days}</span></li>`; }).join('')
+    : `<li><span>${LANG === 'vi' ? 'Không có giấy tờ nào đến hạn trong 30 ngày tới.' : 'Nothing is due in the next 30 days.'}</span></li>`;
+  renderTable(vs, D);
+}
+
+let sortK = 3, sortDir = -1;
+function renderTable(vs, D) {
+  const rows = vs.map(v => { const x = agg([v], DAYS - D, DAYS); return [v.pl, TX.branches[v.b], TX.types[v.t], Math.round(x.km), Math.round(x.h), x.km ? x.fuel / x.km * 100 : 0, x.a[0], x.a.slice(1, 5).reduce((a, b) => a + b, 0), v.status]; });
+  rows.sort((a, b) => (a[sortK] > b[sortK] ? 1 : a[sortK] < b[sortK] ? -1 : 0) * sortDir);
+  const head = document.querySelector('#tbl thead tr');
+  head.innerHTML = TX.th.map((t, i) => `<th tabindex="0" class="${i >= 3 && i <= 7 ? 'n' : ''}" data-k="${i}" aria-sort="${sortK === i ? (sortDir > 0 ? 'ascending' : 'descending') : 'none'}">${t}${sortK === i ? (sortDir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('');
+  head.querySelectorAll('th').forEach(th => { const go = () => { const k = +th.dataset.k; sortDir = sortK === k ? -sortDir : -1; sortK = k; renderTable(sel(), S.d); }; th.onclick = go; th.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; });
+  const pills = [['p-gn', TX.sMove], ['p-gr', TX.sStop], ['p-gr', TX.sOff], ['p-or', TX.sLost]];
+  document.querySelector('#tbl tbody').innerHTML = rows.slice(0, 12).map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td class="n">${NF.format(r[3])}</td><td class="n">${NF.format(r[4])}</td><td class="n">${NF.format(r[5])}</td><td class="n" style="${r[6] > 20 ? 'color:' + C.rd + ';font-weight:700' : ''}">${r[6]}</td><td class="n">${r[7]}</td><td><span class="pill ${pills[r[8]][0]}">${pills[r[8]][1]}</span></td></tr>`).join('');
+}
+Chart.defaults.font.family = "'Open Sans', Arial, sans-serif";
+Chart.defaults.color = C.gr;
+render();
+const postH = () => { try { parent.postMessage({dfDash: document.documentElement.scrollHeight}, '*'); } catch (e) {} };
+new ResizeObserver(postH).observe(document.body); postH();
+</script>
+</body>
+</html>

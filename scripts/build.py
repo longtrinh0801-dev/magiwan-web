@@ -272,7 +272,7 @@ NAV = [
    + [(t, U(sl), 'ind') for t, sl in MENU_GSHT if U(sl)]
    + [(t, U(sl)) for t, sl in (('Giám sát nhiệt độ, độ ẩm', TEMP_SOL),) if U(sl)] + [('Theo chức năng', cat_url(98))]),
  ('Sản phẩm', cat_url(94), [None] + [(cn(c), cat_url(c)) for c in (336, 345, 344, 100, 101, 102, 103) if c in cats]),
- ('Dịch vụ', 'dich-vu/', ['Phần mềm'] + [(t, U(s)) for t, s in (('Dragonfly – Quản lý đội xe', 'dragonfly'), ('Quản lý truy cập mạng WiFi', 'v4-wifi'), ('Gia công phần mềm', 'giacongphanmem')) if U(s)]
+ ('Dịch vụ', 'dich-vu/', ['Phần mềm'] + [(t, U(s)) for t, s in (('DragonFly - Giám sát phương tiện', 'dragonfly'), ('Quản lý truy cập mạng WiFi', 'v4-wifi'), ('Gia công phần mềm', 'giacongphanmem')) if U(s)]
    + [('Tất cả phần mềm', cat_url(95)), 'Dịch vụ khác'] + ([('Xuất nhập khẩu', U('xuat-nhap-khau'))] if U('xuat-nhap-khau') else [])),
  ('Tin tức', 'tin-tuc/', [None] + [(cn(c), cat_url(c)) for c in (60, 69, 332, 92, 1) if c in cats]),
  ('Liên hệ', 'lien-he/', [None, ('Trụ sở TP.HCM', 'lien-he/#tru-so'), ('Chi nhánh Hà Nội', 'lien-he/#ha-noi'), ('Chi nhánh Đà Nẵng', 'lien-he/#da-nang')]),
@@ -414,7 +414,8 @@ def sidebar(p=None, cid=None):
 </aside>'''
 
 ORDER = posts  # theo ngày giảm dần
-EN_EXTRA.update({'Giải pháp đáp ứng NĐ 319/2026': 'Decree 319/2026 compliance solutions',
+EN_EXTRA.update({'DragonFly - Giám sát phương tiện': 'DragonFly - Vehicle monitoring', 'Theo dõi, quản lý đội xe trên web và app': 'Track and manage your fleet on web and app', 'Theo dõi, quản lý, vận hành đội xe trên máy tính và điện thoại.': 'Track, manage and run your fleet from a computer or phone.', 'Camera hành trình 4G/GPS, thiết bị giám sát hành trình, giám sát nhiệt độ – độ ẩm và dịch vụ giám sát phương tiện DragonFly. Một đối tác cho toàn bộ đội xe và tài sản di động của bạn.': '4G/GPS/AI cameras, vehicle trackers, temperature & humidity monitoring and the DragonFly vehicle monitoring service. One partner for your entire fleet and mobile assets.', 'Dịch vụ giám sát phương tiện DragonFly, quản lý truy cập WiFi và dịch vụ gia công phần mềm theo yêu cầu.': 'DragonFly vehicle monitoring service, WiFi access management and custom software development.',
+ 'Giải pháp đáp ứng NĐ 319/2026': 'Decree 319/2026 compliance solutions',
   'Giải pháp đáp ứng Nghị định 319/2026': 'Decree 319/2026 compliance solutions',
   'Xe nội bộ, cứu thương, cứu hộ': 'In-house transport, ambulances, rescue vehicles', 'Xe tải hàng hoá': 'Goods trucks', 'Xe tải hàng hóa': 'Goods trucks',
   'Taxi, xe công nghệ dưới 8 chỗ': 'Taxis and ride-hailing cars under 8 seats', 'Xe khách 8–29 chỗ, limousine': '8–29 seat coaches, limousines',
@@ -473,7 +474,7 @@ INTRO = {
  94: 'Thiết bị phần cứng do Magiwan cung cấp và tích hợp: camera hành trình 4G/GPS, thiết bị giám sát hành trình, cảm biến và modem.',
  93: 'Giải pháp quản lý phương tiện vận tải trọn gói: thiết bị + phần mềm + dịch vụ, theo chức năng hoặc theo loại phương tiện.',
  8: 'Bản tin nội bộ, tin tức chuyên ngành vận tải, công nghệ và hình ảnh hoạt động của Magiwan.',
- 95: 'Phần mềm quản lý đội xe Dragonfly, quản lý truy cập WiFi và dịch vụ gia công phần mềm theo yêu cầu.',
+ 95: 'Dịch vụ giám sát phương tiện DragonFly, quản lý truy cập WiFi và dịch vụ gia công phần mềm theo yêu cầu.',
 }
 def pager(base, cur, total, r_prefix='{{R}}'):
     if total <= 1: return ''
@@ -605,7 +606,7 @@ def first_exc(slug, fallback):
 SERV = [
  ('route', 'Giải pháp quản lý phương tiện', 'Giải pháp trọn gói theo chức năng và theo loại phương tiện: xe khách, xe tải, container, xe cơ giới, vận tải thủy…', cat_url(93), False),
  ('cam', 'Sản phẩm & thiết bị', 'Camera hành trình 4G/GPS, thiết bị GSHT, cảm biến, GSM modem và phụ kiện.', cat_url(94), False),
- ('route', 'Dragonfly', first_exc('dragonfly', 'Phần mềm quản lý, điều phối đội xe trực tuyến.'), U('dragonfly') or cat_url(95), False),
+ ('route', 'DragonFly - Giám sát phương tiện', first_exc('dragonfly', 'Theo dõi, quản lý, vận hành đội xe trên máy tính và điện thoại.'), U('dragonfly') or cat_url(95), False),
  ('wifi', 'Quản lý truy cập mạng WiFi', first_exc('v4-wifi', 'Phần mềm quản lý truy cập và sử dụng mạng WiFi.'), U('v4-wifi') or cat_url(95), False),
  ('code', 'Gia công phần mềm', first_exc('giacongphanmem', 'Phát triển phần mềm theo yêu cầu doanh nghiệp.'), U('giacongphanmem') or cat_url(95), False),
  ('ship', 'Xuất nhập khẩu', first_exc('xuat-nhap-khau', 'Dịch vụ xuất nhập khẩu thiết bị.'), U('xuat-nhap-khau') or cat_url(42), False),
@@ -630,7 +631,7 @@ n_posts = len(posts); n_prod = len([p for p in posts if set(p['categories']) & d
 body = f'''<section class="dark lines hero"><div class="wrap hg">
 <div><span class="pill"><b></b> Giải pháp giám sát & điều phối phương tiện từ 2003</span>
 <h1>Phát triển cộng đồng bằng <em>giải pháp không dây</em></h1>
-<p class="lead">Camera hành trình 4G/GPS, thiết bị giám sát hành trình, giám sát nhiệt độ – độ ẩm và phần mềm quản lý Dragonfly. Một đối tác cho toàn bộ đội xe và tài sản di động của bạn.</p>
+<p class="lead">Camera hành trình 4G/GPS, thiết bị giám sát hành trình, giám sát nhiệt độ – độ ẩm và dịch vụ giám sát phương tiện DragonFly. Một đối tác cho toàn bộ đội xe và tài sản di động của bạn.</p>
 <div class="ctas"><a class="btn btn-p arrow" href="{{{{R}}}}lien-he/">Nhận tư vấn giải pháp</a><a class="btn btn-g" href="{{{{R}}}}{cat_url(94)}">Xem sản phẩm</a></div></div>
 <div class="hero-art" aria-hidden="true"><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="core"></span><span class="sig"></span><span class="sig s2"></span><img src="{{{{R}}}}assets/img/symbol.png" alt=""></div>
 </div>
@@ -645,7 +646,7 @@ body = f'''<section class="dark lines hero"><div class="wrap hg">
 <div class="sec-head"><div><span class="eyebrow">Bạn là ai?</span><h2>Lối tắt theo nhu cầu</h2></div><p>Chọn nhóm phù hợp để đến thẳng thông tin bạn cần – khách hàng doanh nghiệp, đối tác phân phối hay thành viên Magiwan.</p></div>
 <div class="aud-tabs" role="tablist"><button role="tab" aria-selected="true" aria-controls="khach-hang">Khách hàng</button><button role="tab" aria-selected="false" aria-controls="doi-tac">Đối tác</button><button role="tab" aria-selected="false" aria-controls="noi-bo">Nội bộ</button></div>
 <div class="aud-panel on" id="khach-hang" role="tabpanel"><div><h3>Quản lý đội xe của bạn</h3><p>Theo dõi, xem lại hành trình, giám sát hàng hóa và nhận báo giá thiết bị cho từng loại phương tiện.</p><a class="btn btn-o arrow" href="tel:{HOT_RAW}">Gọi {HOT}</a></div>
-<div class="links-grid"><a class="lk" href="{{{{R}}}}{cat_url(336)}">Camera hành trình 4G/GPS<small>Thiết bị theo Nghị định 10/2020/NĐ-CP</small></a><a class="lk" href="{{{{R}}}}{cat_url(99)}">Giải pháp theo loại phương tiện<small>Xe khách, xe tải, container, xe cơ giới…</small></a><a class="lk" href="{{{{R}}}}{U('dragonfly') or cat_url(95)}">Phần mềm Dragonfly<small>Quản lý, điều phối đội xe trực tuyến</small></a><a class="lk" href="{{{{R}}}}{cat_url(344)}">Giám sát nhiệt độ, độ ẩm<small>Kho lạnh, thực phẩm, dược phẩm</small></a></div></div>
+<div class="links-grid"><a class="lk" href="{{{{R}}}}{cat_url(336)}">Camera hành trình 4G/GPS<small>Thiết bị theo Nghị định 10/2020/NĐ-CP</small></a><a class="lk" href="{{{{R}}}}{cat_url(99)}">Giải pháp theo loại phương tiện<small>Xe khách, xe tải, container, xe cơ giới…</small></a><a class="lk" href="{{{{R}}}}{U('dragonfly') or cat_url(95)}">DragonFly - Giám sát phương tiện<small>Theo dõi, quản lý đội xe trên web và app</small></a><a class="lk" href="{{{{R}}}}{cat_url(344)}">Giám sát nhiệt độ, độ ẩm<small>Kho lạnh, thực phẩm, dược phẩm</small></a></div></div>
 <div class="aud-panel" id="doi-tac" role="tabpanel"><div><h3>Hợp tác phân phối & tích hợp</h3><p>Dành cho đại lý, nhà thầu và đơn vị tích hợp muốn đưa giải pháp Magiwan đến khách hàng của mình.</p><a class="btn btn-o arrow" href="{{{{R}}}}lien-he/">Liên hệ kinh doanh</a></div>
 <div class="links-grid"><a class="lk" href="{{{{R}}}}{U('giacongphanmem') or cat_url(95)}">Gia công phần mềm<small>Phát triển theo yêu cầu</small></a><a class="lk" href="{{{{R}}}}{U('xuat-nhap-khau') or 'dich-vu/'}">Xuất nhập khẩu<small>Nhập khẩu, phân phối thiết bị</small></a><a class="lk" href="{{{{R}}}}{cat_url(345)}">Phụ kiện camera<small>Camera chuyên dụng cho xe</small></a><a class="lk" href="{{{{R}}}}{cat_url(69)}">Tin tức chuyên ngành<small>Văn bản pháp quy vận tải</small></a></div></div>
 <div class="aud-panel" id="noi-bo" role="tabpanel"><div><h3>Góc nhân viên Magiwan</h3><p>Bản tin, văn hóa, sự kiện và cơ hội nghề nghiệp trong công ty.</p><a class="btn btn-o arrow" href="{{{{R}}}}{cat_url(91)}">Xem vị trí tuyển dụng</a></div>
