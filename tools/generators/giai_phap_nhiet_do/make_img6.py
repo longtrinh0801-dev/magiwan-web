@@ -9,6 +9,8 @@ X6 = '''<style>
 .sc{opacity:0;animation:sc 12s linear infinite}
 .sc2{animation-delay:4s}.sc3{animation-delay:8s}
 @keyframes sc{0%{opacity:0}2%,33%{opacity:1}35%,100%{opacity:0}}
+.sc.s1{animation-name:sc1}
+@keyframes sc1{0%,33%{opacity:1}35%,98%{opacity:0}100%{opacity:1}}
 .drop{animation:dp 8s ease-in-out infinite}
 @keyframes dp{0%,8%{transform:translateY(-90px);opacity:0}16%,100%{transform:none;opacity:1}}
 .ack{opacity:0;animation:ak 8s ease-in-out infinite}
@@ -49,7 +51,7 @@ def web(lang):
     for i, m in enumerate(menu):
         y = sy + 70 + i * 38
         b += f'<rect x="{mx+14}" y="{y}" width="8" height="8" rx="2" fill="{GR}"/>' + T(mx + 32, y + 9, L(lang, *m), 12.5, DK, 600)
-    for k, cls in ((1, ''), (2, 'sc2'), (3, 'sc3')):
+    for k, cls in ((1, 's1'), (2, 'sc2'), (3, 'sc3')):
         y = sy + 70 + k * 38
         b += f'<g class="sc {cls}"><rect x="{mx+6}" y="{y-11}" width="{mw-12}" height="30" rx="8" fill="#FDEBDD"/><rect x="{mx+14}" y="{y}" width="8" height="8" rx="2" fill="{OR}"/>' + T(mx + 32, y + 9, L(lang, *menu[k]), 12.5, '#B8480A', 800) + '</g>'
     cx0 = mx + mw + 24; cw = sx + sw - 24 - cx0; cy0 = sy + 70
@@ -121,7 +123,7 @@ def web(lang):
             s3 += f'<rect x="{cx0+cw-64}" y="{y+2}" width="42" height="22" rx="11" fill="{GN}"/><circle cx="{cx0+cw-33}" cy="{y+13}" r="8" fill="#fff"/>'
         yy += 40 + len(ppl) * 40 + 14
     s3 += f'<rect x="{cx0}" y="{yy}" width="{cw}" height="40" rx="10" fill="#F7F8F9"/>' + T(cx0 + 16, yy + 25, L(lang, 'Không báo trong lịch xả đá 02:00–02:30 · ghi chú bắt buộc khi xác nhận', 'Muted during defrost 02:00–02:30 · a note is required to acknowledge'), 12.5, DK, 600)
-    for s, cls in ((s1, ''), (s2, 'sc2'), (s3, 'sc3')):
+    for s, cls in ((s1, 's1'), (s2, 'sc2'), (s3, 'sc3')):
         b += f'<g class="sc {cls}">{s}</g>'
     return W(1200, H, X5 + X6 + b, L(lang, 'Quản lý trên máy tính', 'Managing from a computer'))
 
