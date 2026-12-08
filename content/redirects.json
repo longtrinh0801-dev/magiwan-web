@@ -17,5 +17,10 @@
  "cam-bien-nhiet-do-do-am": "cam-bien-nhiet-do-rf-xe-tai-lanh",
  "thiet-bi-dinh-vi-giam-sat-hanh-trinh-df423": "thiet-bi-dinh-vi-giam-sat-hanh-trinh-nho-gon",
  "giam-sat-hanh-trinh-df521-nghi-dinh-91": "thiet-bi-giam-sat-hanh-trinh-man-hinh-the-ic",
- "thiet-bi-gsht-df521r-nghi-dinh-86": "thiet-bi-giam-sat-hanh-trinh-man-hinh-the-rfid"
+ "thiet-bi-gsht-df521r-nghi-dinh-86": "thiet-bi-giam-sat-hanh-trinh-man-hinh-the-rfid",
+ "giam-sat-nhieu-lieu-phuong-tien-co-1-thung-dau": "giai-phap-giam-sat-nhien-lieu",
+ "giam-sat-nhieu-lieu-phuong-tien-co-nhieu-thung-dau": "giai-phap-giam-sat-nhien-lieu",
+ "giam-sat-nhien-lieu-bang-cam-bien-dien-dung": "giai-phap-giam-sat-nhien-lieu",
+ "gian-sat-nhien-lieu-bang-cam-bien-luu-luong": "giai-phap-giam-sat-nhien-lieu",
+ "giai-phap-giam-sat-nhiet-do-do-am": "giai-phap-quan-ly-nhiet-do-chuoi-lanh"
 }

@@ -1,0 +1,16 @@
+{
+ "id": 854,
+ "slug": "giai-phap-giam-sat-tai-trong",
+ "date": "2026-12-08T10:00:00",
+ "title": "Giải pháp giám sát tải trọng, chống thất thoát hàng hoá",
+ "excerpt": "Cảm biến tải trọng trục và cảm biến cửa thùng nối với thiết bị giám sát hành trình. Mỗi lần xếp, dỡ hàng được ghi lại cùng vị trí, thời gian; tải giảm hay cửa mở ngoài điểm giao là cảnh báo ngay.",
+ "categories": [
+  98
+ ],
+ "featured": "img/anh_bia.png",
+ "lead": false,
+ "interactive": "tuong-tac.html",
+ "interactive_en": "tuong-tac-en.html",
+ "title_en": "Load monitoring and cargo-loss prevention",
+ "excerpt_en": "Axle-load and cargo-door sensors connect to the tracking unit. Every loading and unloading is logged with place and time; a load drop or door opening outside the delivery point raises an instant alert."
+}

@@ -1,0 +1,16 @@
+{
+ "id": 1740,
+ "slug": "giai-phap-giam-sat-hanh-trinh",
+ "date": "2026-12-08T13:00:00",
+ "title": "Giải pháp giám sát hành trình, quản lý đội xe",
+ "excerpt": "Từ năm 2006 Magiwan triển khai giám sát hành trình cho doanh nghiệp vận tải, sản xuất, phân phối. Thiết bị 4G trên xe gửi vị trí, tốc độ, trạng thái máy và cảm biến về nền tảng; nhà quản lý điều phối, xem lại hành trình và báo cáo chi phí từ máy tính hoặc điện thoại.",
+ "categories": [
+  98
+ ],
+ "featured": "img/anh_bia.png",
+ "lead": false,
+ "interactive": "tuong-tac.html",
+ "interactive_en": "tuong-tac-en.html",
+ "title_en": "Journey monitoring and fleet management",
+ "excerpt_en": "Since 2006 Magiwan has deployed journey monitoring for transport, manufacturing and distribution companies. A 4G device on each vehicle reports position, speed, engine and sensor status to the platform, so managers can dispatch, replay trips and report costs from a computer or phone."
+}

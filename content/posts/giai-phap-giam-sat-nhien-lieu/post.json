@@ -1,0 +1,17 @@
+{
+ "id": 9302,
+ "slug": "giai-phap-giam-sat-nhien-lieu",
+ "date": "2026-12-08T14:00:00",
+ "title": "Giải pháp giám sát nhiên liệu",
+ "excerpt": "Biết chính xác mỗi xe tiêu hao bao nhiêu, đổ thêm lúc nào, hụt dầu ở đâu. Cảm biến nhiên liệu nối với thiết bị giám sát hành trình, dữ liệu ghép với vị trí và trạng thái máy, thay cho cách khoán định mức.",
+ "categories": [
+  98,
+  104
+ ],
+ "featured": "img/anh_bia.png",
+ "lead": false,
+ "interactive": "tuong-tac.html",
+ "interactive_en": "tuong-tac-en.html",
+ "title_en": "Fuel monitoring solution",
+ "excerpt_en": "Know exactly how much each vehicle burns, when it was refuelled and where fuel went missing. Fuel sensors connect to the tracking unit and data is matched to location and engine status, replacing fixed consumption quotas."
+}

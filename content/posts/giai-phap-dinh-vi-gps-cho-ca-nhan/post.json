@@ -1,0 +1,16 @@
+{
+ "id": 857,
+ "slug": "giai-phap-dinh-vi-gps-cho-ca-nhan",
+ "date": "2026-12-08T12:00:00",
+ "title": "Giải pháp định vị, chống trộm cho cá nhân và gia đình",
+ "excerpt": "Mỗi tài sản một thiết bị nhỏ, cùng xem trên điện thoại: xe bị di chuyển là báo ngay, biết con đi xe điện tới đâu, tìm chùm chìa khoá bằng một chạm, xe không có thẻ thì không nổ máy.",
+ "categories": [
+  98
+ ],
+ "featured": "img/anh_bia.png",
+ "lead": false,
+ "interactive": "tuong-tac.html",
+ "interactive_en": "tuong-tac-en.html",
+ "title_en": "Tracking and anti-theft for individuals and families",
+ "excerpt_en": "A small device for each belonging, all on your phone: an alert the moment the bike moves, see where your child rides the e-bike, find your keys with one tap, and no card means no ignition."
+}

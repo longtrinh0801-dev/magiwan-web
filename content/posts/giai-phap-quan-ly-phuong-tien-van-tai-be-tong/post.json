@@ -1,0 +1,16 @@
+{
+ "id": 856,
+ "slug": "giai-phap-quan-ly-phuong-tien-van-tai-be-tong",
+ "date": "2026-12-08T11:00:00",
+ "title": "Giải pháp quản lý xe bồn trộn bê tông",
+ "excerpt": "Bê tông tươi mất chất lượng khi bồn ngừng quay, thất thoát khi xả sai chỗ. Cảm biến chiều quay bồn, nhiên liệu và thẻ lái xe nối với thiết bị giám sát hành trình: biết bồn đang trộn, dừng hay xả, ở đâu và lúc nào.",
+ "categories": [
+  98
+ ],
+ "featured": "img/anh_bia.png",
+ "lead": false,
+ "interactive": "tuong-tac.html",
+ "interactive_en": "tuong-tac-en.html",
+ "title_en": "Concrete mixer truck management",
+ "excerpt_en": "Ready-mix concrete degrades when the drum stops turning and goes missing when it is discharged in the wrong place. Drum-rotation, fuel and driver-card sensors connect to the tracking unit to show whether the drum is mixing, stopped or discharging, where and when."
+}
