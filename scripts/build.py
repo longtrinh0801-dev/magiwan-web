@@ -617,7 +617,7 @@ cards_h = ''.join(gcard(a, b, c, d, f'0{i+1}', e) for i, (a, b, c, d, e) in enum
 body = f'''<section class="dark lines phero" style="padding-bottom:96px"><div class="wrap">{crumbs([('Dịch vụ', None)])}<span class="eyebrow" style="margin-top:18px">Dịch vụ</span>
 <h1>Từ thiết bị đến phần mềm, từ camera đến dữ liệu</h1><p class="muted" style="max-width:680px;margin:0 0 40px">Magiwan cung cấp hệ sinh thái đầy đủ cho quản lý phương tiện và IoT: phần cứng, nền tảng phần mềm và dịch vụ tích hợp.</p>
 <div class="gcards">{cards_h}</div></div></section>'''
-page('dich-vu/', 'Dịch vụ – Magiwan', body, 'Dịch vụ')
+page('dich-vu/', 'Sản phẩm, phần mềm & dịch vụ – Magiwan', body, 'Dịch vụ')
 
 # ---------------- Trang chủ ----------------
 def tile(cid):
@@ -746,6 +746,23 @@ try:
 except Exception:
     _PIL = None
 OG_DEFAULT = 'assets/img/og-default.png'
+NOINDEX_CATS = {1, 60}  # Chuyên mục khác, Bản tin nội bộ: giữ trên web nhưng không cho Google lập chỉ mục (ngoài chủ đề)
+_NOINDEX_URLS = {p['url'].strip('/') + '/' for p in posts if p['categories'] and set(p['categories']) <= NOINDEX_CATS}
+_NOINDEX_PREFIX = tuple(cat_url(c) for c in NOINDEX_CATS if c in cats)  # trang chuyên mục tương ứng (kể cả phân trang)
+_DESC_SEEN = set()
+_DUP = {}  # bài trùng tiêu đề (bản '-2' từ web cũ) -> bài gốc
+_byt = {}
+for p in sorted(posts, key=lambda q: (q['slug'].endswith('-2'), q['date'])):
+    _byt.setdefault(p['title_t'].strip().lower(), []).append(p)
+for _g in _byt.values():
+    for q in _g[1:]:
+        if q['slug'].rstrip('/').endswith('-2') or q['slug'].rstrip('/') + '-2' == _g[0]['slug']: _DUP[q['url'].strip('/') + '/'] = _g[0]['url'].strip('/') + '/'
+
+def _seo_title(t, n=60):
+    t = ' '.join(t.split())
+    if len(t) > n and t.endswith(' – Magiwan'): t = t[:-len(' – Magiwan')]
+    if len(t) > n: t = t[:n - 1].rsplit(' ', 1)[0].rstrip(',.;:–-| ') + '…'
+    return t
 ORG = {'@type': 'Organization', '@id': SITE + '#org', 'name': 'Magiwan – Công ty TNHH A.D.A',
        'alternateName': ['Magiwan', 'A.D.A Company Limited', 'Asian Dragon Company Limited'], 'url': SITE,
        'logo': SITE + 'assets/img/logo-light.png', 'email': 'contact@magiwan.com', 'foundingDate': '2003-10-28',
@@ -857,7 +874,14 @@ for _rp in _pages:
     if _HAS_EN(_h) or _u in _LANG_PAGES: _EN_URLS[_u] = 'en/' + _u
 
 def _fix_imgs(soup, page_dir):
+    _h1 = soup.find('h1'); _h1t = ' '.join(_h1.get_text(' ').split()) if _h1 else ''
     for im in soup.find_all('img'):
+        if not im.get('alt'):
+            _card = im.find_parent('a', class_='card')
+            _src = im.get('src', '')
+            if _card is not None and _card.find('h3'): im['alt'] = ' '.join(_card.find('h3').get_text(' ').split())
+            elif im.find_parent(class_='prose') is not None and _h1t and '/ic_' not in _src and 'symbol.png' not in _src and not (im.get('width') and str(im.get('width')).isdigit() and int(im['width']) <= 48):
+                im['alt'] = _h1t
         src = im.get('src', '')
         if not _is_rel(src): continue
         p = _resolve(page_dir, src)
@@ -869,7 +893,7 @@ def _fix_imgs(soup, page_dir):
             d = _img_info(p)
             if d and d[0] and d[1]: im['width'], im['height'] = str(d[0]), str(d[1])
 
-def _head_seo(soup, url, lang, title, desc, og_img, kind, alts, extra_ld):
+def _head_seo(soup, url, lang, title, desc, og_img, kind, alts, extra_ld, robots=None):
     head = soup.head
     for t in head.find_all(['link'], rel=['canonical', 'alternate']): t.decompose()
     for t in head.find_all('meta', attrs={'property': re.compile(r'^og:')}): t.decompose()
@@ -884,6 +908,7 @@ def _head_seo(soup, url, lang, title, desc, og_img, kind, alts, extra_ld):
              f'<meta property="og:url" content="{SITE}{url}">', f'<meta property="og:title" content="{esc(title)}">',
              f'<meta property="og:description" content="{esc(desc)}">', f'<meta property="og:image" content="{SITE}{og_img}">',
              '<meta name="twitter:card" content="summary_large_image">']
+    if robots: frag.append(f'<meta name="robots" content="{robots}">')
     if GSC_VERIFY: frag.append(f'<meta name="google-site-verification" content="{esc(GSC_VERIFY)}">')
     frag += [_ld(o) for o in extra_ld]
     for node in BeautifulSoup('\n'.join(frag), 'html.parser').contents[::-1]:
@@ -922,13 +947,30 @@ for _rp in sorted(_pages):
         _canon = SITE + (_EN_URLS.get(_art, _art) if _en else _art)
         _h = re.sub(r'(<head[^>]*>)', lambda m: m.group(1) + f'<meta name="robots" content="noindex,follow"><link rel="canonical" href="{_canon}">', _h, count=1)
         open(_fp, 'w').write(_h); continue
+    if _u in _DUP:  # bài trùng: chuyển hướng về bài gốc
+        _r = rel(_rp.count('/')); _dst = _DUP[_u]
+        open(_fp, 'w').write(f'<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Magiwan</title><meta http-equiv="refresh" content="0; url={_r}{_dst}"><link rel="canonical" href="{SITE}{_dst}"><meta name="robots" content="noindex,follow"></head><body><p><a href="{_r}{_dst}">{_dst}</a></p></body></html>')
+        continue
+    _robots = 'noindex,follow' if (_u in _NOINDEX_URLS or (_NOINDEX_PREFIX and _u.startswith(_NOINDEX_PREFIX))) else None
     soup = BeautifulSoup(_h, 'lxml')
-    _title = soup.title.get_text() if soup.title else 'Magiwan'
-    if len(_title) > 65 and _title.endswith(' – Magiwan'): _title = _title[:-len(' – Magiwan')]
+    if not _robots and _u.startswith('danh-muc/') and not soup.select('a.card') and not soup.select_one('article.prose') and not soup.select_one('.lang-vi') and len((soup.find('main') or soup).get_text(' ', strip=True)) < 600:
+        _robots = 'noindex,follow'  # chuyên mục trống
+    _title = _seo_title(soup.title.get_text() if soup.title else 'Magiwan')
     _dm = soup.find('meta', attrs={'name': 'description'}); _desc_vi = _dm['content'] if _dm and _dm.get('content') else ''
-    if not _desc_vi or _desc_vi.startswith('Magiwan – Công ty TNHH A.D.A: giải pháp giám sát hành trình'):
-        _pr = soup.select_one('article.prose .lang-vi') or soup.select_one('article.prose')
-        if _pr and len(_pr.get_text(' ', strip=True)) > 60: _desc_vi = _pr.get_text(' ', strip=True)
+    if _u and (not _desc_vi or _desc_vi.startswith('Magiwan – Công ty TNHH A.D.A: giải pháp giám sát hành trình')):
+        _pr = soup.select_one('article.prose .lang-vi') or soup.select_one('article.prose') or soup.select_one('main .lang-vi') or soup.select_one('main')
+        if _pr:
+            _pr = BeautifulSoup(str(_pr), 'lxml')
+            for _x in _pr.select('nav, .crumbs, .eyebrow, .pill, script, style'): _x.decompose()
+            _tx = ' '.join(_pr.get_text(' ', strip=True).split())
+            _h1x = soup.find('h1'); _h1x = ' '.join(_h1x.get_text(' ').split()) if _h1x else ''
+            if _h1x and _tx.startswith(_h1x): _tx = _tx[len(_h1x):].strip()
+            if len(_tx) > 60: _desc_vi = _tx
+    if len(' '.join(_desc_vi.split())) < 70:  # mô tả quá ngắn: bổ sung từ nội dung trang
+        _cards = [' '.join(h.get_text(' ').split()) for h in soup.select('a.card h3')[:3]]
+        _pr = soup.select_one('article.prose')
+        if _cards: _desc_vi = _desc_vi.rstrip('. ') + ': ' + '; '.join(_cards)
+        elif _pr: _desc_vi = _desc_vi.rstrip('. ') + '. ' + ' '.join(_pr.get_text(' ', strip=True).split())
     _pg = re.search(r'/page/(\d+)/$', _u)
     if _pg:  # trang phân trang chuyên mục: tiêu đề, mô tả riêng
         if f'trang {_pg.group(1)}' not in _title.lower(): _title = re.sub(r'( – Magiwan)?$', f' – trang {_pg.group(1)}\\1', _title, count=1)
@@ -981,9 +1023,20 @@ for _rp in sorted(_pages):
                     continue  # trang đích có bản tiếng Anh: giữ nguyên đường dẫn tương đối (trỏ sang /en/...)
                 el[attr] = '../' + v
         _t_en = _tr(soup.title.get_text()) or _title
-        if len(_t_en) > 65 and _t_en.endswith(' – Magiwan'): _t_en = _t_en[:-len(' – Magiwan')]
-        _d_en = _post.get('excerpt_en') if _post and _post.get('excerpt_en') else (_tr(_desc_vi) or _desc_vi)
+        _t_en = _seo_title(_t_en)
+        _d_en = _post.get('excerpt_en') if _post and _post.get('excerpt_en') else _tr(_desc_vi)
+        if not _d_en:
+            _le = en.select_one('.lang-en')
+            if _le is not None:
+                _le = BeautifulSoup(str(_le), 'lxml')
+                for _x in _le.select('nav, .crumbs, .eyebrow, .pill'): _x.decompose()
+            _d_en = ' '.join(_le.get_text(' ', strip=True).split()) if _le is not None else ''
+            _h1e = en.find('h1'); _h1e = ' '.join(_h1e.get_text(' ').split()) if _h1e else ''
+            if _h1e and _d_en.startswith(_h1e): _d_en = _d_en[len(_h1e):].strip()
+        if not _d_en: _d_en = 'Magiwan – A.D.A Co., Ltd.: vehicle tracking, 4G/GPS AI cameras, temperature monitoring and fleet management software since 2003.'
         _d_en = _short_desc(_d_en)
+        if _d_en in _DESC_SEEN: _d_en = _short_desc(re.sub(r' – Magiwan$', '', _t_en) + '. ' + _d_en)
+        _DESC_SEEN.add(_d_en)
         _lds_en = _lds('en', _EN_URLS[_u], _t_en, _d_en)
         cb = _crumb_ld(en, _dir, 'en')
         if cb:
@@ -998,11 +1051,14 @@ for _rp in sorted(_pages):
         # bản tiếng Việt: bỏ khối tiếng Anh ẩn (đã có URL riêng)
         for b in soup.select('.lang-en'): b.decompose()
     _d_vi = _short_desc(_desc_vi or 'Magiwan – Công ty TNHH A.D.A: giải pháp giám sát hành trình, camera AI 4G/GPS, giám sát nhiệt độ, phần mềm quản lý phương tiện từ 2003.')
+    if _d_vi in _DESC_SEEN and not _robots: _d_vi = _short_desc(re.sub(r' – Magiwan$', '', _title) + '. ' + _desc_vi)
+    _DESC_SEEN.add(_d_vi)
     _lds_vi = _lds('vi', _u, _title, _d_vi)
     cb = _crumb_ld(soup, _dir, 'vi')
     if cb: _lds_vi.append(cb)
-    _head_seo(soup, _u, 'vi', _title, _d_vi, _ogp, _kind, _alts, _lds_vi)
+    _head_seo(soup, _u, 'vi', _title, _d_vi, _ogp, _kind, _alts, _lds_vi, _robots)
     open(_fp, 'w').write(str(soup))
+    if _robots: continue
     _SM.append((_u, _post['date'][:10] if _post else None, _alts))
     if _has_en: _SM.append((_EN_URLS[_u], _post['date'][:10] if _post else None, _alts))
 
@@ -1013,4 +1069,4 @@ def _sm_entry(u, lm, alts):
 open(f'{OUT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
                                       + '\n'.join(_sm_entry(*e) for e in _SM) + '\n</urlset>\n')
 open(f'{OUT}/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
-print('seo', len(_SM), 'urls in sitemap;', len(_EN_URLS), 'EN pages;', sum(1 for v in _WEBP.values() if v), 'webp')
+print('seo', len(_DUP), 'dup redirects;', len(_NOINDEX_URLS), 'noindex posts;', len(_SM), 'urls in sitemap;', len(_EN_URLS), 'EN pages;', sum(1 for v in _WEBP.values() if v), 'webp')
