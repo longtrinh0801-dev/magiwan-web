@@ -73,6 +73,14 @@
   function load(cb){if(dict)return cb();var s=document.createElement('script');s.src=root+'assets/js/i18n-en.js';
     s.onload=function(){dict=window.MGW_EN||{};cb()};s.onerror=function(){dict={};cb()};document.head.appendChild(s)}
   function setLang(l){lang=l;set('mgw-lang',l);if(l==='en')load(apply);else apply()}
+  // Trang có URL tiếng Anh riêng (/en/...): nút VI|EN chuyển trang thay vì dịch tại chỗ
+  var altEn=document.querySelector('link[rel=alternate][hreflang=en]'),altVi=document.querySelector('link[rel=alternate][hreflang=vi]');
+  if(d.getAttribute('data-lang')==='en'){lang='en';
+    lb.innerHTML='<span class="off">VI</span><span class="on">EN</span>';lb.setAttribute('aria-label','Chuyển sang tiếng Việt');lb.title='Chuyển sang tiếng Việt';paintTheme();
+    try{localStorage.setItem('mgw-lang','en')}catch(e){}
+    lb.addEventListener('click',function(){set('mgw-lang','vi');if(altVi)location.href=altVi.href});return}
+  if(altEn){lb.addEventListener('click',function(){set('mgw-lang','en');location.href=altEn.href});
+    if(get('mgw-lang')==='en'){location.replace(altEn.href);return}apply();return}
   lb.addEventListener('click',function(){setLang(lang==='en'?'vi':'en')});
   if(get('mgw-lang')==='en')setLang('en');else apply();
 })();

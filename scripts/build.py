@@ -3,6 +3,8 @@ import time as _t
 ASSET_V = _t.strftime('%Y%m%d%H%M')
 import json, os, re, html, math, shutil, datetime, urllib.parse
 from bs4 import BeautifulSoup, Comment, NavigableString
+SITE = 'https://magiwan.com/'  # tên miền chính (trùng file CNAME)
+GSC_VERIFY = os.environ.get('GSC_VERIFY', '')  # mã xác minh Google Search Console; đặt biến môi trường hoặc điền trực tiếp
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(ROOT, os.environ.get('DATA', 'data')); OUT = os.path.join(ROOT, os.environ.get('OUT', 'public'))
@@ -415,7 +417,7 @@ def sidebar(p=None, cid=None):
 
 ORDER = posts  # theo ngày giảm dần
 EN_EXTRA.update({'DragonFly - Giám sát phương tiện': 'DragonFly - Vehicle monitoring', 'Theo dõi, quản lý đội xe trên web và app': 'Track and manage your fleet on web and app', 'Theo dõi, quản lý, vận hành đội xe trên máy tính và điện thoại.': 'Track, manage and run your fleet from a computer or phone.', 'Camera hành trình 4G/GPS, thiết bị giám sát hành trình, giám sát nhiệt độ – độ ẩm và dịch vụ giám sát phương tiện DragonFly. Một đối tác cho toàn bộ đội xe và tài sản di động của bạn.': '4G/GPS/AI cameras, vehicle trackers, temperature & humidity monitoring and the DragonFly vehicle monitoring service. One partner for your entire fleet and mobile assets.', 'Dịch vụ giám sát phương tiện DragonFly, quản lý truy cập WiFi và dịch vụ gia công phần mềm theo yêu cầu.': 'DragonFly vehicle monitoring service, WiFi access management and custom software development.',
- 'Giải pháp đáp ứng NĐ 319/2026': 'Decree 319/2026 compliance solutions',
+ 'Giám sát nhiên liệu': 'Fuel monitoring', 'Giải pháp đáp ứng NĐ 319/2026': 'Decree 319/2026 compliance solutions',
   'Giải pháp đáp ứng Nghị định 319/2026': 'Decree 319/2026 compliance solutions',
   'Xe nội bộ, cứu thương, cứu hộ': 'In-house transport, ambulances, rescue vehicles', 'Xe tải hàng hoá': 'Goods trucks', 'Xe tải hàng hóa': 'Goods trucks',
   'Taxi, xe công nghệ dưới 8 chỗ': 'Taxis and ride-hailing cars under 8 seats', 'Xe khách 8–29 chỗ, limousine': '8–29 seat coaches, limousines',
@@ -447,7 +449,7 @@ for i, p in enumerate(posts):
     body = f'''<section class="dark lines phero"><div class="wrap">{crumbs(cr)}
 <h1>{esc(p["title_t"])}</h1><div class="meta"><span>{vdate(p["date"])}</span><span>{catlinks}</span></div></div></section>
 <div class="wrap layout full"><article class="prose">{lead}{body_html if body_html else '<p><em>Nội dung bài viết đang được cập nhật.</em></p>'}
-<div class="share"><span>Chia sẻ:</span><a href="https://www.facebook.com/sharer/sharer.php?u=https://www.magiwan.vn/{p["slug"]}/" target="_blank" rel="noopener">Facebook</a><a href="https://zalo.me/share?u=https://www.magiwan.vn/{p["slug"]}/" target="_blank" rel="noopener">Zalo</a><a href="mailto:?subject={urllib.parse.quote(p["title_t"])}&body=https://www.magiwan.vn/{p["slug"]}/">Email</a></div>
+<div class="share"><span>Chia sẻ:</span><a href="https://www.facebook.com/sharer/sharer.php?u={SITE}{p["slug"]}/" target="_blank" rel="noopener">Facebook</a><a href="https://zalo.me/share?u={SITE}{p["slug"]}/" target="_blank" rel="noopener">Zalo</a><a href="mailto:?subject={urllib.parse.quote(p["title_t"])}&body={SITE}{p["slug"]}/">Email</a></div>
 {pn}</article></div>'''
     page(p['url'], f'{p["title_t"]} – Magiwan', body, top_section(p['pcat']), p['exc'], og=fm_url(p, 'large'))
 
@@ -684,8 +686,7 @@ idx += [{'t': cn(c), 'u': cat_url(c), 'c': 'Chuyên mục', 'd': '', 'x': ''} fo
 idx += [{'t': t, 'u': u, 'c': 'Trang', 'd': '', 'x': ''} for t, u in (('Giới thiệu', 'gioi-thieu/'), ('Liên hệ', 'lien-he/'), ('Dịch vụ', 'dich-vu/'), ('Tin tức', 'tin-tuc/'))]
 open(f'{OUT}/assets/js/search-index.js', 'w').write('window.MGW_IDX=' + json.dumps(idx, ensure_ascii=False, separators=(',', ':')) + ';')
 urls = [''] + [p['url'] for p in posts] + [cat_url(c) for c in cats if c not in HIDDEN_CATS] + ['gioi-thieu/', 'lien-he/', 'dich-vu/', 'tin-tuc/']
-open(f'{OUT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>https://www.magiwan.vn/{u}</loc></url>' for u in urls) + '</urlset>')
-open(f'{OUT}/robots.txt', 'w').write('User-agent: *\nAllow: /\nSitemap: https://www.magiwan.vn/sitemap.xml\n')
+SITEMAP_URLS = urls  # sitemap.xml, robots.txt: ghi ở bước SEO cuối file
 print('built', len(posts), 'posts', len(cats), 'cats')
 
 # ---------------- Gộp chuỗi tiếng Anh bổ sung vào i18n-en.js ----------------
@@ -734,3 +735,282 @@ for _slug in sorted(os.listdir(OUT)):
                'var g=s.querySelector(".tg");if(g)g.addEventListener("click",function(){try{localStorage.setItem("mgw-lang",g.getAttribute("data-l"))}catch(e){}});})();</script>')
         _h = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + inj, _h, count=1)
         open(_f, 'w').write(_h)
+
+# ======================================================================
+# SEO (12/2026): tên miền chính, canonical, hreflang, trang tiếng Anh tĩnh /en/,
+# Open Graph, JSON-LD, ảnh WebP + kích thước, sitemap.xml, robots.txt.
+# Chạy sau cùng, xử lý trên các file HTML đã dựng trong OUT.
+# ======================================================================
+try:
+    from PIL import Image as _PIL
+except Exception:
+    _PIL = None
+OG_DEFAULT = 'assets/img/og-default.png'
+ORG = {'@type': 'Organization', '@id': SITE + '#org', 'name': 'Magiwan – Công ty TNHH A.D.A',
+       'alternateName': ['Magiwan', 'A.D.A Company Limited', 'Asian Dragon Company Limited'], 'url': SITE,
+       'logo': SITE + 'assets/img/logo-light.png', 'email': 'contact@magiwan.com', 'foundingDate': '2003-10-28',
+       'contactPoint': [{'@type': 'ContactPoint', 'telephone': '+84-1900-6061', 'contactType': 'customer service',
+                         'areaServed': 'VN', 'availableLanguage': ['Vietnamese', 'English']}],
+       'department': [{'@type': 'LocalBusiness', 'name': 'Magiwan – ' + n, 'telephone': '+84-1900-6061', 'url': SITE + 'lien-he/',
+                       'address': {'@type': 'PostalAddress', 'streetAddress': a, 'addressLocality': c, 'addressCountry': 'VN'}}
+                      for n, a, c in (('Trụ sở TP.HCM', '106-108 Thống Nhất, P. Phú Thọ Hoà', 'TP. Hồ Chí Minh'),
+                                      ('Chi nhánh Hà Nội', '28 Ngõ 210 Hoàng Quốc Việt, P. Nghĩa Đô', 'Hà Nội'),
+                                      ('Chi nhánh Đà Nẵng', '39 Nguyễn Khoái, P. Hoà Cường', 'Đà Nẵng'))]}
+POSTS_BY_URL = {p['url'].strip('/') + '/': p for p in posts}
+_EN_DICT = {}
+if os.path.isfile(os.path.join(OUT, 'assets', 'js', 'i18n-en.js')):
+    _t = open(os.path.join(OUT, 'assets', 'js', 'i18n-en.js')).read(); _EN_DICT = json.loads(_t[_t.index('{'):_t.rindex('}') + 1])
+_EN_PREFIX = [(' '.join(k.split()), v) for k, v in _EN_DICT.items() if len(k) > 50]
+_NUM = [(r'^(\d+) bài viết$', r'\1 articles'), (r'^(\d+) sản phẩm & bài viết$', r'\1 products & articles'),
+        (r'^Xem (\d+) giải pháp$', r'View \1 solutions'), (r'^Tất cả (\d+) bài viết$', r'All \1 articles'),
+        (r'^Thông tin [Ss]ản phẩm ?:', 'Product information:')]
+
+def _tr(s):
+    k = ' '.join(html.unescape(s).split())
+    if not k: return None
+    if k in _EN_DICT: return s.replace(s.strip(), _EN_DICT[k])
+    for a, b in _NUM:
+        if re.match(a, k): return s.replace(s.strip(), re.sub(a, b, k))
+    if len(k) > 50:  # đoạn tóm tắt bị cắt ngắn trên thẻ bài: khớp theo phần đầu
+        k2 = k.rstrip('… .')
+        for kk, vv in _EN_PREFIX:
+            if kk.startswith(k2):
+                cut = max(40, round(len(vv) * len(k2) / max(len(kk), 1)))
+                return s.replace(s.strip(), (vv if cut >= len(vv) else vv[:cut].rsplit(' ', 1)[0] + '…'))
+    return None
+
+def _url_of(relpath):  # 'dragonfly/index.html' -> 'dragonfly/'
+    return '' if relpath == 'index.html' else (relpath[:-len('index.html')] if relpath.endswith('index.html') else relpath)
+
+def _short_desc(d, n=158):
+    d = ' '.join(html.unescape(d or '').split())
+    return d if len(d) <= n else d[:n - 1].rsplit(' ', 1)[0].rstrip(',.;:–- ') + '…'
+
+def _ld(obj): return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>'
+
+def _is_rel(u): return u and not re.match(r'^(?:[a-z][a-z0-9+.-]*:|//|#|/|\{)', u, re.I)
+
+def _href_url(page_dir, u):  # href tương đối -> URL trang (có dấu / cuối với thư mục)
+    p = _resolve(page_dir, u)
+    if p is None: return None
+    if p.endswith('.html'): return _url_of(p)
+    return '' if p == '' else p.rstrip('/') + '/'
+
+def _resolve(page_dir, u):  # đường dẫn tương đối -> đường dẫn trong OUT
+    u = u.split('#')[0].split('?')[0]
+    if not u: return None
+    p = os.path.normpath(os.path.join(page_dir, urllib.parse.unquote(u))).replace(os.sep, '/')
+    return None if p.startswith('..') else ('' if p == '.' else p)
+
+# --- 1. Ảnh: WebP cho ảnh lớn, đọc kích thước ---
+_IMG_DIM, _WEBP = {}, {}
+def _img_info(path_in_out):
+    if path_in_out in _IMG_DIM: return _IMG_DIM[path_in_out]
+    fp = os.path.join(OUT, path_in_out); res = None
+    try:
+        if fp.lower().endswith('.svg'):
+            head = open(fp, encoding='utf-8', errors='ignore').read(3000)
+            m = re.search(r'<svg\b[^>]*>', head, re.S)
+            if m:
+                tag = m.group(0); w = re.search(r'\swidth="([\d.]+)(?:px)?"', tag); h = re.search(r'\sheight="([\d.]+)(?:px)?"', tag)
+                vb = re.search(r'viewBox="[\d.\-]+[ ,]+[\d.\-]+[ ,]+([\d.]+)[ ,]+([\d.]+)"', tag)
+                if w and h: res = (round(float(w.group(1))), round(float(h.group(1))))
+                elif vb: res = (round(float(vb.group(1))), round(float(vb.group(2))))
+        elif _PIL and os.path.isfile(fp):
+            with _PIL.open(fp) as im: res = im.size
+    except Exception:
+        res = None
+    _IMG_DIM[path_in_out] = res
+    return res
+
+def _webp_for(path_in_out):
+    if path_in_out in _WEBP: return _WEBP[path_in_out]
+    out = None; fp = os.path.join(OUT, path_in_out)
+    if _PIL and re.search(r'\.(png|jpe?g)$', fp, re.I) and os.path.isfile(fp) and os.path.getsize(fp) > 150_000:
+        wp = re.sub(r'\.(png|jpe?g)$', '.webp', fp, flags=re.I)
+        try:
+            if not os.path.isfile(wp):
+                with _PIL.open(fp) as im:
+                    im = im.convert('RGBA') if im.mode in ('P', 'LA', 'RGBA') else im.convert('RGB')
+                    if im.width > 1600: im = im.resize((1600, round(im.height * 1600 / im.width)), _PIL.LANCZOS)
+                    im.save(wp, 'WEBP', quality=80, method=5)
+            if os.path.getsize(wp) < os.path.getsize(fp): out = re.sub(r'\.(png|jpe?g)$', '.webp', path_in_out, flags=re.I)
+        except Exception:
+            out = None
+    _WEBP[path_in_out] = out
+    return out
+
+# --- 2. Duyệt các trang ---
+_pages = []
+for _dp, _dn, _fn in os.walk(OUT):
+    _dn[:] = [x for x in _dn if x not in ('assets', 'wp-content', 'en')]
+    for _f in _fn:
+        if _f.endswith('.html'): _pages.append(os.path.relpath(os.path.join(_dp, _f), OUT).replace(os.sep, '/'))
+_EN_URLS = {}   # url VI -> url EN (chỉ trang có bản tiếng Anh thật)
+_HAS_EN = lambda h: 'class="lang-en"' in h
+_LANG_PAGES = {'', 'lien-he/'}  # trang không có khối lang-en nhưng giao diện đã dịch đủ bằng từ điển
+for _rp in _pages:
+    if '/img/' in _rp or _rp == '404.html' or '/tuong-tac' in _rp: continue
+    _h = open(os.path.join(OUT, _rp), encoding='utf-8').read()
+    if 'http-equiv="refresh"' in _h: continue
+    _u = _url_of(_rp)
+    if _HAS_EN(_h) or _u in _LANG_PAGES: _EN_URLS[_u] = 'en/' + _u
+
+def _fix_imgs(soup, page_dir):
+    for im in soup.find_all('img'):
+        src = im.get('src', '')
+        if not _is_rel(src): continue
+        p = _resolve(page_dir, src)
+        if p is None: continue
+        wp = _webp_for(p)
+        if wp:
+            im['src'] = src[:len(src) - len(os.path.basename(src.split('?')[0]))] + os.path.basename(wp) if '?' not in src else src
+        if not im.get('width') and not im.get('height'):
+            d = _img_info(p)
+            if d and d[0] and d[1]: im['width'], im['height'] = str(d[0]), str(d[1])
+
+def _head_seo(soup, url, lang, title, desc, og_img, kind, alts, extra_ld):
+    head = soup.head
+    for t in head.find_all(['link'], rel=['canonical', 'alternate']): t.decompose()
+    for t in head.find_all('meta', attrs={'property': re.compile(r'^og:')}): t.decompose()
+    for t in head.find_all('meta', attrs={'name': re.compile(r'^(twitter:|description$|robots$|google-site-verification$)')}): t.decompose()
+    for t in head.find_all('script', type='application/ld+json'): t.decompose()
+    if soup.title is None: soup.head.insert(0, soup.new_tag('title'))
+    soup.title.string = title
+    frag = [f'<meta name="description" content="{esc(desc)}">', f'<link rel="canonical" href="{SITE}{url}">']
+    for hl, au in alts: frag.append(f'<link rel="alternate" hreflang="{hl}" href="{SITE}{au}">')
+    frag += [f'<meta property="og:type" content="{kind}">', f'<meta property="og:site_name" content="Magiwan">',
+             f'<meta property="og:locale" content="{"en_US" if lang == "en" else "vi_VN"}">',
+             f'<meta property="og:url" content="{SITE}{url}">', f'<meta property="og:title" content="{esc(title)}">',
+             f'<meta property="og:description" content="{esc(desc)}">', f'<meta property="og:image" content="{SITE}{og_img}">',
+             '<meta name="twitter:card" content="summary_large_image">']
+    if GSC_VERIFY: frag.append(f'<meta name="google-site-verification" content="{esc(GSC_VERIFY)}">')
+    frag += [_ld(o) for o in extra_ld]
+    for node in BeautifulSoup('\n'.join(frag), 'html.parser').contents[::-1]:
+        soup.title.insert_after(node)
+
+def _crumb_ld(soup, page_dir, lang):
+    nav = soup.select_one('nav.crumbs')
+    if not nav: return None
+    items = []
+    for el in nav.find_all(['a', 'span']):
+        if 'sep' in (el.get('class') or []): continue
+        name = ' '.join(el.get_text(' ').split())
+        if not name: continue
+        it = {'@type': 'ListItem', 'position': len(items) + 1, 'name': name}
+        if el.name == 'a' and _is_rel(el.get('href', '')):
+            p = _href_url(page_dir, el['href'])
+            if p is not None: it['item'] = SITE + p
+        items.append(it)
+    return {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': items} if len(items) > 1 else None
+
+_SM = []  # (url, lastmod, alts)
+for _rp in sorted(_pages):
+    _fp = os.path.join(OUT, _rp); _h = open(_fp, encoding='utf-8').read(); _dir = os.path.dirname(_rp)
+    _u = _url_of(_rp)
+    if '/img/' in _rp:  # trang nhúng (bảng điều khiển, hình tương tác) không lập chỉ mục
+        if 'name="robots"' not in _h: open(_fp, 'w').write(_h.replace('<head>', '<head><meta name="robots" content="noindex">', 1) if '<head>' in _h else re.sub(r'(<head[^>]*>)', r'\1<meta name="robots" content="noindex">', _h, count=1))
+        continue
+    if _rp == '404.html':
+        open(_fp, 'w').write(_h.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex">', 1)); continue
+    if 'http-equiv="refresh"' in _h:  # trang chuyển hướng: canonical tuyệt đối, không lập chỉ mục
+        _h = re.sub(r'<link rel="canonical" href="([^"]+)">', lambda m: f'<link rel="canonical" href="{SITE}{_href_url(_dir, m.group(1)) or ""}"><meta name="robots" content="noindex,follow">', _h)
+        open(_fp, 'w').write(_h); continue
+    if '/tuong-tac' in _rp:  # bản tương tác trùng nội dung bài gốc
+        _art = _url_of(_resolve(_dir, '..') + '/')
+        _en = '/tuong-tac-en' in _rp
+        _canon = SITE + (_EN_URLS.get(_art, _art) if _en else _art)
+        _h = re.sub(r'(<head[^>]*>)', lambda m: m.group(1) + f'<meta name="robots" content="noindex,follow"><link rel="canonical" href="{_canon}">', _h, count=1)
+        open(_fp, 'w').write(_h); continue
+    soup = BeautifulSoup(_h, 'lxml')
+    _title = soup.title.get_text() if soup.title else 'Magiwan'
+    if len(_title) > 65 and _title.endswith(' – Magiwan'): _title = _title[:-len(' – Magiwan')]
+    _dm = soup.find('meta', attrs={'name': 'description'}); _desc_vi = _dm['content'] if _dm and _dm.get('content') else ''
+    if not _desc_vi or _desc_vi.startswith('Magiwan – Công ty TNHH A.D.A: giải pháp giám sát hành trình'):
+        _pr = soup.select_one('article.prose .lang-vi') or soup.select_one('article.prose')
+        if _pr and len(_pr.get_text(' ', strip=True)) > 60: _desc_vi = _pr.get_text(' ', strip=True)
+    _pg = re.search(r'/page/(\d+)/$', _u)
+    if _pg:  # trang phân trang chuyên mục: tiêu đề, mô tả riêng
+        if f'trang {_pg.group(1)}' not in _title.lower(): _title = re.sub(r'( – Magiwan)?$', f' – trang {_pg.group(1)}\\1', _title, count=1)
+        _desc_vi = f'Trang {_pg.group(1)}. ' + _desc_vi
+    _og = soup.find('meta', attrs={'property': 'og:image'}); _ogp = _resolve(_dir, _og['content']) if _og and _is_rel(_og.get('content', '')) else None
+    _ogp = _ogp if _ogp and os.path.isfile(os.path.join(OUT, _ogp)) else OG_DEFAULT
+    _post = POSTS_BY_URL.get(_u)
+    _kind = 'article' if _post else 'website'
+    _has_en = _u in _EN_URLS
+    _alts = [('vi', _u), ('en', _EN_URLS[_u]), ('x-default', _u)] if _has_en else []
+    _fix_imgs(soup, _dir)
+    def _lds(lang, url, title, desc):
+        L = []
+        if _u in ('', 'lien-he/'): L.append({'@context': 'https://schema.org', **ORG})
+        if _u == '': L.append({'@context': 'https://schema.org', '@type': 'WebSite', 'url': SITE, 'name': 'Magiwan', 'inLanguage': ['vi', 'en'], 'publisher': {'@id': SITE + '#org'}})
+        if _post:
+            L.append({'@context': 'https://schema.org', '@type': 'Article', 'headline': re.sub(r' – Magiwan$', '', title)[:110], 'description': desc,
+                      'image': [SITE + _ogp], 'datePublished': _post['date'][:19] + '+07:00', 'inLanguage': lang,
+                      'mainEntityOfPage': SITE + url, 'author': {'@id': SITE + '#org'}, 'publisher': {'@id': SITE + '#org'}})
+        return L
+    # bản tiếng Anh tĩnh
+    if _has_en:
+        en = BeautifulSoup(str(soup), 'lxml')
+        for b in en.select('.lang-vi'): b.decompose()
+        for b in en.select('.lang-en'): del b['hidden']
+        def _walk(n):
+            for c in list(n.children):
+                if isinstance(c, Comment): continue
+                if isinstance(c, NavigableString):
+                    t = _tr(str(c))
+                    if t is not None: c.replace_with(t)
+                    continue
+                if c.name in ('script', 'style'): continue
+                cl = c.get('class') or []
+                if 'lang-en' in cl: continue
+                for a in ('placeholder', 'aria-label', 'title', 'alt'):
+                    if c.get(a):
+                        t = _tr(c[a])
+                        if t is not None: c[a] = t
+                _walk(c)
+        _walk(en.body)
+        en.html['lang'] = 'en'; en.html['data-root'] = '../' + (en.html.get('data-root') or '')
+        en.html['data-lang'] = 'en'
+        for tag, attr in (('a', 'href'), ('img', 'src'), ('link', 'href'), ('script', 'src'), ('source', 'srcset'), ('source', 'src'), ('video', 'poster'), ('iframe', 'src'), ('form', 'action')):
+            for el in en.find_all(tag):
+                v = el.get(attr, '')
+                if not _is_rel(v): continue
+                tgt = _resolve(_dir, v)
+                if tag == 'a' and tgt is not None and _href_url(_dir, v) in _EN_URLS:
+                    continue  # trang đích có bản tiếng Anh: giữ nguyên đường dẫn tương đối (trỏ sang /en/...)
+                el[attr] = '../' + v
+        _t_en = _tr(soup.title.get_text()) or _title
+        if len(_t_en) > 65 and _t_en.endswith(' – Magiwan'): _t_en = _t_en[:-len(' – Magiwan')]
+        _d_en = _post.get('excerpt_en') if _post and _post.get('excerpt_en') else (_tr(_desc_vi) or _desc_vi)
+        _d_en = _short_desc(_d_en)
+        _lds_en = _lds('en', _EN_URLS[_u], _t_en, _d_en)
+        cb = _crumb_ld(en, _dir, 'en')
+        if cb:
+            for it in cb['itemListElement']:
+                if 'item' in it:
+                    vu = it['item'][len(SITE):]
+                    if vu in _EN_URLS: it['item'] = SITE + _EN_URLS[vu]
+            _lds_en.append(cb)
+        _head_seo(en, _EN_URLS[_u], 'en', _t_en, _d_en, _ogp, _kind, _alts, _lds_en)
+        efp = os.path.join(OUT, 'en', _rp); os.makedirs(os.path.dirname(efp), exist_ok=True)
+        open(efp, 'w').write(str(en))
+        # bản tiếng Việt: bỏ khối tiếng Anh ẩn (đã có URL riêng)
+        for b in soup.select('.lang-en'): b.decompose()
+    _d_vi = _short_desc(_desc_vi or 'Magiwan – Công ty TNHH A.D.A: giải pháp giám sát hành trình, camera AI 4G/GPS, giám sát nhiệt độ, phần mềm quản lý phương tiện từ 2003.')
+    _lds_vi = _lds('vi', _u, _title, _d_vi)
+    cb = _crumb_ld(soup, _dir, 'vi')
+    if cb: _lds_vi.append(cb)
+    _head_seo(soup, _u, 'vi', _title, _d_vi, _ogp, _kind, _alts, _lds_vi)
+    open(_fp, 'w').write(str(soup))
+    _SM.append((_u, _post['date'][:10] if _post else None, _alts))
+    if _has_en: _SM.append((_EN_URLS[_u], _post['date'][:10] if _post else None, _alts))
+
+def _sm_entry(u, lm, alts):
+    x = f'<url><loc>{SITE}{u}</loc>' + (f'<lastmod>{lm}</lastmod>' if lm else '')
+    x += ''.join(f'<xhtml:link rel="alternate" hreflang="{hl}" href="{SITE}{au}"/>' for hl, au in alts)
+    return x + '</url>'
+open(f'{OUT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+                                      + '\n'.join(_sm_entry(*e) for e in _SM) + '\n</urlset>\n')
+open(f'{OUT}/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
+print('seo', len(_SM), 'urls in sitemap;', len(_EN_URLS), 'EN pages;', sum(1 for v in _WEBP.values() if v), 'webp')
