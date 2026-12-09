@@ -33,7 +33,7 @@ jobs:
             public/wp-content
           key: magiwan-content-${{ github.run_id }}
           restore-keys: magiwan-content-
-      - run: pip install requests beautifulsoup4 lxml
+      - run: pip install requests beautifulsoup4 lxml pillow
       - name: Tải nội dung magiwan.vn
         run: python scripts/fetch.py
       - name: Dựng website
