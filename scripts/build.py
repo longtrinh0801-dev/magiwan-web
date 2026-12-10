@@ -14,6 +14,16 @@ posts = json.load(open(f'{D}/posts.json')); pages = json.load(open(f'{D}/pages.j
 cats = {c['id']: c for c in json.load(open(f'{D}/categories.json'))}
 HIDDEN_CATS = {107, 341, 342, 294}  # chuyên mục gỡ khỏi website: Tổng quan công ty (→ trang Giới thiệu); Giám sát nhiệt độ, Độ ẩm, Tổng quan (trống, gỡ 12/2026, URL trả 404)
 media = {m['id']: m for m in json.load(open(f'{D}/media.json'))}
+# Slug WordPress có ký tự mã hoá (%cc%89, %e2%80%8b…): GitHub Pages không phục vụ được thư mục tên '%..' → đổi sang slug ASCII
+import unicodedata as _ud
+OLD_SLUG = {}
+def _ascii_slug(sl):
+    t = urllib.parse.unquote(sl).replace('\u200b', '').replace('đ', 'd').replace('Đ', 'd')
+    t = ''.join(ch for ch in _ud.normalize('NFD', t) if not _ud.combining(ch))
+    return re.sub(r'-+', '-', re.sub(r'[^a-z0-9-]', '-', t.lower())).strip('-')
+for _p in posts:
+    if '%' in _p['slug']:
+        _n = _ascii_slug(_p['slug']); OLD_SLUG[urllib.parse.unquote(_p['slug'])] = _n; _p['slug'] = _n
 
 # ---------------- Bài viết bổ sung (content/posts/<slug>/) ----------------
 # Bài mới viết trực tiếp trong repo, không qua WordPress: post.json + content.html + img/ (+ bản tương tác tuỳ chọn)
@@ -119,6 +129,8 @@ def map_internal(href):
     if path.startswith('danh-muc/'): return path + '/'
     if path.startswith('en'): return None
     seg = path.split('/')[-1] if path else ''
+    if seg in OLD_SLUG: seg = OLD_SLUG[seg]
+    if path.startswith('tu-khoa/'): return 'tin-tuc/'  # trang từ khoá WordPress không còn
     if path in PAGE_MAP: return PAGE_MAP[path]
     if seg in by_slug: return by_slug[seg]['url']
     if seg in PAGE_MAP: return PAGE_MAP[seg]
@@ -165,6 +177,7 @@ def clean(h):
         elif t.name == 'img':
             src = t.get('src', ''); nm = map_internal(src) if 'magiwan.vn' in src else None
             if nm: keep['src'] = '{{R}}' + nm
+            elif 'magiwan.vn/wp-content/' in src: t.decompose(); continue  # ảnh trên magiwan.vn không còn (tên miền đã chuyển)
             elif src.startswith('//'): keep['src'] = 'https:' + src
             else: keep['src'] = src
             keep['alt'] = t.get('alt', ''); keep['loading'] = 'lazy'
@@ -567,6 +580,8 @@ def alias(src, dst, title):
     os.makedirs(os.path.dirname(fp), exist_ok=True)
     open(fp, 'w').write(f'<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>{esc(title)} – Magiwan</title><meta http-equiv="refresh" content="0; url={r}{dst}"><link rel="canonical" href="{r}{dst}"></head><body><p>Trang đã chuyển tới <a href="{r}{dst}">{esc(title)}</a>.</p></body></html>')
 for sl, dst in REDIRECTS.items():
+    alias(sl + '/', dst + '/', by_slug[dst]['title_t'] if dst in by_slug else dst)
+for sl, dst in OLD_SLUG.items():  # URL cũ có dấu tổ hợp → slug ASCII mới
     alias(sl + '/', dst + '/', by_slug[dst]['title_t'] if dst in by_slug else dst)
 for sl, dst in PAGE_MAP.items():
     if sl and '#' not in sl and dst and dst.rstrip('/') != sl:

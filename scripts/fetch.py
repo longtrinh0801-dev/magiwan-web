@@ -23,9 +23,16 @@ def allp(ep, params=''):
         p += 1
     return res
 
+# magiwan.vn đã chuyển sang magiwan.com (12/2026): thử API một lần; không còn JSON thì dùng ngay bản lưu, bỏ tải media
+LIVE = True
+try:
+    _r = S.get(f'{BASE}categories?per_page=1', timeout=30, allow_redirects=False)
+    LIVE = _r.status_code == 200 and 'json' in _r.headers.get('content-type', '')
+except Exception: LIVE = False
+print('magiwan.vn API', 'OK' if LIVE else 'không còn — dùng content/wp-snapshot', flush=True)
 if 'media' not in sys.argv:
     for ep in ['posts', 'pages', 'categories', 'tags', 'media', 'users']:
-        try: d = allp(ep)
+        try: d = allp(ep) if LIVE else []
         except Exception as e: print('ERR', ep, e); d = []
         # Bản lưu trong repo (content/wp-snapshot): dùng khi magiwan.vn lỗi, chặn bot hoặc trả thiếu dữ liệu
         snap = os.path.join(ROOT, 'content', 'wp-snapshot', f'{ep}.json')
@@ -51,6 +58,7 @@ for m in media:
             u = m.get('media_details', {}).get('sizes', {}).get(s, {}).get('source_url')
             if u: urls.add(u)
 print('media urls', len(urls))
+if not LIVE: print('bỏ qua tải media (dùng ảnh đã lưu trong cache)'); sys.exit(0)
 DEST = os.path.join(ROOT, os.environ.get('OUT', 'public'))
 def get(u):
     path = urllib.parse.unquote(re.sub(r'^https?://(?:www\.)?magiwan\.vn/', '', u))
