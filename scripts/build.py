@@ -12,7 +12,7 @@ os.makedirs(OUT, exist_ok=True)
 shutil.copytree(os.path.join(ROOT, 'assets'), os.path.join(OUT, 'assets'), dirs_exist_ok=True)
 posts = json.load(open(f'{D}/posts.json')); pages = json.load(open(f'{D}/pages.json'))
 cats = {c['id']: c for c in json.load(open(f'{D}/categories.json'))}
-HIDDEN_CATS = {107}  # chuyên mục gỡ khỏi website (Tổng quan công ty → trang Giới thiệu)
+HIDDEN_CATS = {107, 341, 342, 294}  # chuyên mục gỡ khỏi website: Tổng quan công ty (→ trang Giới thiệu); Giám sát nhiệt độ, Độ ẩm, Tổng quan (trống, gỡ 12/2026, URL trả 404)
 media = {m['id']: m for m in json.load(open(f'{D}/media.json'))}
 
 # ---------------- Bài viết bổ sung (content/posts/<slug>/) ----------------
@@ -571,7 +571,7 @@ for sl, dst in REDIRECTS.items():
 for sl, dst in PAGE_MAP.items():
     if sl and '#' not in sl and dst and dst.rstrip('/') != sl:
         alias(sl + '/', dst, sl)
-for _c in HIDDEN_CATS:  # URL chuyên mục cũ chuyển về trang Giới thiệu
+for _c in HIDDEN_CATS & {107}:  # URL chuyên mục cũ chuyển về trang Giới thiệu
     if _c in cats: alias(cat_url(_c), 'gioi-thieu/', 'Giới thiệu')
 
 # ---------------- Liên hệ ----------------
