@@ -27,6 +27,12 @@ if 'media' not in sys.argv:
     for ep in ['posts', 'pages', 'categories', 'tags', 'media', 'users']:
         try: d = allp(ep)
         except Exception as e: print('ERR', ep, e); d = []
+        # Bản lưu trong repo (content/wp-snapshot): dùng khi magiwan.vn lỗi, chặn bot hoặc trả thiếu dữ liệu
+        snap = os.path.join(ROOT, 'content', 'wp-snapshot', f'{ep}.json')
+        if os.path.isfile(snap):
+            sd = json.load(open(snap))
+            if len(d) < len(sd):
+                print('FALLBACK snapshot', ep, len(d), '<', len(sd), flush=True); d = sd
         json.dump(d, open(f'{OUT}/{ep}.json', 'w'), ensure_ascii=False)
 
 # ---- Media download: mọi URL wp-content/uploads xuất hiện trong nội dung + featured
