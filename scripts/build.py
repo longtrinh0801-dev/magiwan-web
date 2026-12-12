@@ -10,6 +10,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(ROOT, os.environ.get('DATA', 'data')); OUT = os.path.join(ROOT, os.environ.get('OUT', 'public'))
 os.makedirs(OUT, exist_ok=True)
 shutil.copytree(os.path.join(ROOT, 'assets'), os.path.join(OUT, 'assets'), dirs_exist_ok=True)
+# Ảnh bài cũ (WordPress magiwan.vn) lưu trong repo: magiwan.vn đã chuyển sang magiwan.com, không tải lại được
+if os.path.isdir(os.path.join(ROOT, 'content', 'wp-content')):
+    shutil.copytree(os.path.join(ROOT, 'content', 'wp-content'), os.path.join(OUT, 'wp-content'), dirs_exist_ok=True)
 posts = json.load(open(f'{D}/posts.json')); pages = json.load(open(f'{D}/pages.json'))
 cats = {c['id']: c for c in json.load(open(f'{D}/categories.json'))}
 HIDDEN_CATS = {107, 341, 342, 294}  # chuyên mục gỡ khỏi website: Tổng quan công ty (→ trang Giới thiệu); Giám sát nhiệt độ, Độ ẩm, Tổng quan (trống, gỡ 12/2026, URL trả 404)
