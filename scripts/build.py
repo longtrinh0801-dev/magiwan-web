@@ -972,12 +972,19 @@ for _rp in _pages:
 def _fix_imgs(soup, page_dir):
     _h1 = soup.find('h1'); _h1t = ' '.join(_h1.get_text(' ').split()) if _h1 else ''
     for im in soup.find_all('img'):
+        if im.get('alt') and re.fullmatch(r'[\w.]+(?:[-_][\w.]+)+|.*\.(?:jpe?g|png|gif|webp)|(?:img|image|dsc|ảnh)[\s_-]*\d*', im['alt'].strip(), re.I): del im['alt']  # alt kiểu tên file
         if not im.get('alt'):
             _card = im.find_parent('a', class_='card')
             _src = im.get('src', '')
             if _card is not None and _card.find('h3'): im['alt'] = ' '.join(_card.find('h3').get_text(' ').split())
             elif im.find_parent(class_='prose') is not None and _h1t and '/ic_' not in _src and 'symbol.png' not in _src and not (im.get('width') and str(im.get('width')).isdigit() and int(im['width']) <= 48):
-                im['alt'] = _h1t
+                # alt riêng cho từng ảnh (12/2026): chú thích ảnh > tiêu đề mục gần nhất > tên bài
+                _fig = im.find_parent('figure'); _cap = _fig.find('figcaption') if _fig is not None else None
+                _hd = im.find_previous(['h2', 'h3'])
+                if _hd is not None and _hd.find_parent(class_='prose') is None: _hd = None
+                if _cap is not None and _cap.get_text(strip=True): im['alt'] = ' '.join(_cap.get_text(' ').split())[:125]
+                elif _hd is not None: im['alt'] = (' '.join(_hd.get_text(' ').split()) + ' – ' + _h1t)[:125]
+                else: im['alt'] = _h1t
         src = im.get('src', '')
         if not _is_rel(src): continue
         p = _resolve(page_dir, src)
