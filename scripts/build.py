@@ -93,6 +93,16 @@ def descendants(cid):
     return s
 CAT_ICON = {}
 
+# Gộp chuyên mục (12/2026): Video - hình ảnh (92) gộp vào Chuyên mục khác (1); URL chuyên mục cũ chuyển hướng
+MERGED_CATS = {92: 1}
+EX_MERGED = set()  # bài chuyển từ mục đã gộp: giữ nguyên trạng thái lập chỉ mục như trước
+for p in posts:
+    if set(p['categories']) & set(MERGED_CATS):
+        EX_MERGED.add(p['slug'])
+        p['categories'] = list(dict.fromkeys(MERGED_CATS.get(c, c) for c in p['categories']))
+HIDDEN_CATS |= set(MERGED_CATS)
+NEWS_SUB = (69, 332, 60, 1)  # mục con Tin tức theo menu (Chuyên mục khác ở cuối)
+
 # ---------------- Posts ----------------
 for p in posts:
     p['title_t'] = html.unescape(txt(p['title']['rendered']))
@@ -301,7 +311,7 @@ NAV = [
  ('Sản phẩm', cat_url(94), [None] + [(cn(c), cat_url(c)) for c in (336, 345, 344, 100, 101, 102, 103) if c in cats]),
  ('Dịch vụ', 'dich-vu/', ['Phần mềm'] + [(t, U(s)) for t, s in (('DragonFly - Giám sát phương tiện', 'dragonfly'), ('Quản lý truy cập mạng WiFi', 'v4-wifi'), ('Gia công phần mềm', 'giacongphanmem')) if U(s)]
    + [('Tất cả phần mềm', cat_url(95)), 'Dịch vụ khác'] + ([('Xuất nhập khẩu', U('xuat-nhap-khau'))] if U('xuat-nhap-khau') else [])),
- ('Tin tức', 'tin-tuc/', [None] + [(cn(c), cat_url(c)) for c in (69, 332, 60, 92, 1) if c in cats]),
+ ('Tin tức', 'tin-tuc/', [None] + [(cn(c), cat_url(c)) for c in NEWS_SUB if c in cats]),
  ('Liên hệ', 'lien-he/', [None, ('Trụ sở TP.HCM', 'lien-he/#tru-so'), ('Chi nhánh Hà Nội', 'lien-he/#ha-noi'), ('Chi nhánh Đà Nẵng', 'lien-he/#da-nang')]),
 ]
 
@@ -444,7 +454,7 @@ def related(p, n=5):
 def sidebar(p=None, cid=None):
     cid = cid or (p and p['pcat'])
     sec = top_section(cid) if cid else ''
-    if sec == 'Tin tức': group = [69, 332, 60, 92, 1]
+    if sec == 'Tin tức': group = list(NEWS_SUB)
     elif sec == 'Sản phẩm': group = [336, 345, 344, 100, 101, 102, 103]
     elif sec == 'Giải pháp': group = [98, 99]
     elif sec == 'Giới thiệu': group = [110, 109, 91]
@@ -577,8 +587,10 @@ def listing(base, title, plist, active, crumb, intro='', chips='', subcats='', e
 def chips_for(cid):
     ch = cat_chain(cid); par = ch[-2]['id'] if len(ch) > 1 else None
     sibs = [c for c in cats.values() if c['parent'] == (cats[cid]['parent'] if cid in cats else 0) and any(set(q['categories']) & descendants(c['id']) for q in posts)]
-    if par is None and cid not in (8,): return ''
-    ORDER = {69: 0, 332: 1, 60: 2, 92: 3, 1: 4}  # thứ tự mục con Tin tức theo menu
+    if cid in NEWS_SUB or (cid in cats and cats[cid]['parent'] == 8):  # mục con Tin tức: cùng bộ chip với menu
+        sibs = [cats[c] for c in NEWS_SUB if c in cats and any(set(q['categories']) & descendants(c) for q in posts)]
+    elif par is None and cid not in (8,): return ''
+    ORDER = {c: i for i, c in enumerate(NEWS_SUB)}  # thứ tự mục con Tin tức theo menu
     sibs.sort(key=lambda c: (ORDER.get(c['id'], 9), c['name']))
     return '<div class="chips">' + ''.join(f'<a class="{"on" if c["id"]==cid else ""}" href="{{{{R}}}}{cat_url(c["id"])}">{esc(cn(c["id"]))}</a>' for c in sibs) + '</div>'
 
@@ -596,7 +608,7 @@ for cid, c in cats.items():
 
 # Tin tức hub (tất cả tin + chuyên mục khác)
 news = [p for p in posts if set(p['categories']) & (descendants(8) | {1})]
-chips = '<div class="chips">' + ''.join(f'<a href="{{{{R}}}}{cat_url(c)}">{esc(cn(c))}</a>' for c in (69, 332, 60, 92, 1) if c in cats) + '</div>'
+chips = '<div class="chips">' + ''.join(f'<a href="{{{{R}}}}{cat_url(c)}">{esc(cn(c))}</a>' for c in NEWS_SUB if c in cats) + '</div>'
 listing('tin-tuc/', 'Tin tức & Bản tin', news, 'Tin tức', [('Tin tức', None)], INTRO[8], chips, eyebrow='Tin tức')
 
 # ---------------- Giới thiệu ----------------
@@ -648,6 +660,8 @@ for sl, dst in OLD_SLUG.items():  # URL cũ có dấu tổ hợp → slug ASCII 
 for sl, dst in PAGE_MAP.items():
     if sl and '#' not in sl and dst and dst.rstrip('/') != sl:
         alias(sl + '/', dst, sl)
+for _c, _to in MERGED_CATS.items():  # URL chuyên mục đã gộp → chuyên mục mới
+    if _c in cats and _to in cats: alias(cat_url(_c), cat_url(_to), cn(_to))
 for _c in HIDDEN_CATS & {107}:  # URL chuyên mục cũ chuyển về trang Giới thiệu
     if _c in cats: alias(cat_url(_c), 'gioi-thieu/', 'Giới thiệu')
 
@@ -729,7 +743,7 @@ body = f'''<section class="dark lines hero"><div class="wrap hg">
 <div class="aud-panel" id="doi-tac" role="tabpanel"><div><h3>Hợp tác phân phối & tích hợp</h3><p>Dành cho đại lý, nhà thầu và đơn vị tích hợp muốn đưa giải pháp Magiwan đến khách hàng của mình.</p><a class="btn btn-o arrow" href="{{{{R}}}}lien-he/">Liên hệ kinh doanh</a></div>
 <div class="links-grid"><a class="lk" href="{{{{R}}}}{U('giacongphanmem') or cat_url(95)}">Gia công phần mềm<small>Phát triển theo yêu cầu</small></a><a class="lk" href="{{{{R}}}}{U('xuat-nhap-khau') or 'dich-vu/'}">Xuất nhập khẩu<small>Nhập khẩu, phân phối thiết bị</small></a><a class="lk" href="{{{{R}}}}{cat_url(345)}">Phụ kiện camera<small>Camera chuyên dụng cho xe</small></a><a class="lk" href="{{{{R}}}}{cat_url(69)}">Tin tức chuyên ngành<small>Văn bản pháp quy vận tải</small></a></div></div>
 <div class="aud-panel" id="noi-bo" role="tabpanel"><div><h3>Góc nhân viên Magiwan</h3><p>Bản tin, văn hóa, sự kiện và cơ hội nghề nghiệp trong công ty.</p><a class="btn btn-o arrow" href="{{{{R}}}}{cat_url(91)}">Xem vị trí tuyển dụng</a></div>
-<div class="links-grid"><a class="lk" href="{{{{R}}}}{cat_url(60)}">Bản tin nội bộ<small>Bản tin Magiwan hàng tháng</small></a><a class="lk" href="{{{{R}}}}{cat_url(110)}">Văn hóa Magiwan<small>Giá trị & con người</small></a><a class="lk" href="{{{{R}}}}{cat_url(109)}">Sự kiện<small>Hoạt động, du lịch, triển lãm</small></a><a class="lk" href="{{{{R}}}}{cat_url(92)}">Video – hình ảnh<small>Khoảnh khắc Magiwan</small></a></div></div>
+<div class="links-grid"><a class="lk" href="{{{{R}}}}{cat_url(60)}">Bản tin nội bộ<small>Bản tin Magiwan hàng tháng</small></a><a class="lk" href="{{{{R}}}}{cat_url(110)}">Văn hóa Magiwan<small>Giá trị & con người</small></a><a class="lk" href="{{{{R}}}}{cat_url(109)}">Sự kiện<small>Hoạt động, du lịch, triển lãm</small></a><a class="lk" href="{{{{R}}}}{cat_url(1)}">Chuyên mục khác<small>Khoảnh khắc Magiwan</small></a></div></div>
 </div></section>
 
 <section class="sec dark lines"><div class="wrap">
@@ -848,7 +862,7 @@ except Exception:
     _PIL = None
 OG_DEFAULT = 'assets/img/og-default.png'
 NOINDEX_CATS = {1, 60}  # Chuyên mục khác, Bản tin nội bộ: giữ trên web nhưng không cho Google lập chỉ mục (ngoài chủ đề)
-_NOINDEX_URLS = {p['url'].strip('/') + '/' for p in posts if p['categories'] and set(p['categories']) <= NOINDEX_CATS}
+_NOINDEX_URLS = {p['url'].strip('/') + '/' for p in posts if p['categories'] and set(p['categories']) <= NOINDEX_CATS and p['slug'] not in EX_MERGED}
 _NOINDEX_URLS |= {k.strip('/') + '/' for k, v in OLD_POSTS.items() if v.get('noindex')}
 _NOINDEX_PREFIX = tuple(cat_url(c) for c in NOINDEX_CATS if c in cats)  # trang chuyên mục tương ứng (kể cả phân trang)
 _DESC_SEEN = set()
