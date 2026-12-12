@@ -301,7 +301,7 @@ NAV = [
  ('Sản phẩm', cat_url(94), [None] + [(cn(c), cat_url(c)) for c in (336, 345, 344, 100, 101, 102, 103) if c in cats]),
  ('Dịch vụ', 'dich-vu/', ['Phần mềm'] + [(t, U(s)) for t, s in (('DragonFly - Giám sát phương tiện', 'dragonfly'), ('Quản lý truy cập mạng WiFi', 'v4-wifi'), ('Gia công phần mềm', 'giacongphanmem')) if U(s)]
    + [('Tất cả phần mềm', cat_url(95)), 'Dịch vụ khác'] + ([('Xuất nhập khẩu', U('xuat-nhap-khau'))] if U('xuat-nhap-khau') else [])),
- ('Tin tức', 'tin-tuc/', [None] + [(cn(c), cat_url(c)) for c in (60, 69, 332, 92, 1) if c in cats]),
+ ('Tin tức', 'tin-tuc/', [None] + [(cn(c), cat_url(c)) for c in (69, 332, 60, 92, 1) if c in cats]),
  ('Liên hệ', 'lien-he/', [None, ('Trụ sở TP.HCM', 'lien-he/#tru-so'), ('Chi nhánh Hà Nội', 'lien-he/#ha-noi'), ('Chi nhánh Đà Nẵng', 'lien-he/#da-nang')]),
 ]
 
@@ -444,7 +444,7 @@ def related(p, n=5):
 def sidebar(p=None, cid=None):
     cid = cid or (p and p['pcat'])
     sec = top_section(cid) if cid else ''
-    if sec == 'Tin tức': group = [60, 69, 332, 92, 1]
+    if sec == 'Tin tức': group = [69, 332, 60, 92, 1]
     elif sec == 'Sản phẩm': group = [336, 345, 344, 100, 101, 102, 103]
     elif sec == 'Giải pháp': group = [98, 99]
     elif sec == 'Giới thiệu': group = [110, 109, 91]
@@ -595,7 +595,7 @@ for cid, c in cats.items():
 
 # Tin tức hub (tất cả tin + chuyên mục khác)
 news = [p for p in posts if set(p['categories']) & (descendants(8) | {1})]
-chips = '<div class="chips">' + ''.join(f'<a href="{{{{R}}}}{cat_url(c)}">{esc(cn(c))}</a>' for c in (60, 69, 332, 92, 1) if c in cats) + '</div>'
+chips = '<div class="chips">' + ''.join(f'<a href="{{{{R}}}}{cat_url(c)}">{esc(cn(c))}</a>' for c in (69, 332, 60, 92, 1) if c in cats) + '</div>'
 listing('tin-tuc/', 'Tin tức & Bản tin', news, 'Tin tức', [('Tin tức', None)], INTRO[8], chips, eyebrow='Tin tức')
 
 # ---------------- Giới thiệu ----------------
