@@ -730,6 +730,15 @@ print('built', len(posts), 'posts', len(cats), 'cats')
 # ---------------- Gộp chuỗi tiếng Anh bổ sung vào i18n-en.js ----------------
 _ip = os.path.join(OUT, 'assets', 'js', 'i18n-en.js')
 EN_EXTRA_SEO = {
+ 'Nghị định 319/2026/NĐ-CP: chủ xe, tài xế cần biết': 'Decree 319/2026: essentials for owners and drivers',
+ 'Cảm biến nhiệt độ, độ ẩm LoRa, gateway 4G': 'LoRa temperature & humidity sensors, 4G gateway',
+ 'Cảm biến nhiệt độ, độ ẩm LoRa, gateway WiFi': 'LoRa temperature & humidity sensors, WiFi gateway',
+ 'Cảm biến nhiệt độ, độ ẩm RF, gateway 4G cho kho': 'RF temperature & humidity sensors, 4G gateway',
+ 'Cảm biến nhiệt độ, độ ẩm RF, gateway WiFi cho kho': 'RF temperature & humidity sensors, WiFi gateway',
+ 'Định vị chống trộm J710 cho xe máy, xe đạp điện': 'J710 anti-theft tracker for motorbikes and e-bikes',
+ 'Giải pháp quản lý phương tiện theo Nghị định 319/2026': 'Fleet solution for Decree 319/2026/ND-CP',
+ 'MDVR giám sát hành trình, camera AI theo NĐ 319': 'MDVR tracker with AI cameras for Decree 319',
+ 'Dashcam giám sát hành trình, camera AI theo NĐ 319': 'AI dashcam tracker for Decree 319',
  'Website dùng Google Analytics để thống kê lượt truy cập.': 'This website uses Google Analytics to measure visits.',
  'Thiết bị giám sát hành trình, camera AI | Magiwan': 'Vehicle trackers and AI cameras | Magiwan',
  'Magiwan (A.D.A, từ 2003): thiết bị giám sát hành trình, camera AI theo Nghị định 319/2026, giám sát nhiệt độ, nhiên liệu, phần mềm DragonFly.': 'Magiwan (A.D.A, since 2003): vehicle trackers and AI cameras for Decree 319/2026, temperature and fuel monitoring, and DragonFly fleet management software.',
@@ -949,6 +958,34 @@ def _fix_imgs(soup, page_dir):
 
 # Tiêu đề quá ngắn, thiếu từ khoá (SEO 12/2026)
 TITLE_FIX = {
+ 'nghi-dinh-319-2026-chu-xe-tai-xe-can-biet/': 'Nghị định 319/2026/NĐ-CP: chủ xe, tài xế cần biết',
+ '3-sai-lam-nguoi-su-dung-hay-mac-phai-khi-su-dung-khoa-cua-thong-minh/': '3 sai lầm hay gặp khi dùng khoá cửa thông minh',
+ 'bao-cao-ra-soat-va-hoan-thien-du-thao-nghi-dinh-thay-the-nghi-dinh-so-862014nd-cp-ngay-1092014-cua-chinh-phu/': 'Dự thảo nghị định thay thế Nghị định 86/2014 (2019)',
+ 'bat-buoc-lap-camera-giam-sat-cho-xe-khach-trong-thoi-gian-sap-toi/': 'Bắt buộc lắp camera giám sát cho xe khách',
+ 'bo-cong-canh-sat-khong-duoc-dung-xe-chi-de-kiem-tra-chinh-chu/': 'CSGT không được dừng xe chỉ để kiểm tra chính chủ',
+ 'bo-gtvt-tuong-minh-nhieu-van-de-nong-cua-nghi-dinh-ve-kinh-doanh-van-tai/': 'Bộ GTVT giải đáp nghị định kinh doanh vận tải',
+ 'cac-cau-hoi-thuong-gap-ve-thiet-bi-dinh-vi-xe-may-j610-j611/': 'Hỏi đáp định vị xe máy J610, J611',
+ 'cach-cham-soc-suc-khoe-cho-nguoi-cao-tuoi-tim-huyet-ap-di-chuyen-thuong-xuyen-theo-doi-quan-sat/': 'Chăm sóc sức khoẻ người cao tuổi: tim, huyết áp',
+ 'cam-bien-nhiet-do-do-am-lora-gateway-4g/': 'Cảm biến nhiệt độ, độ ẩm LoRa, gateway 4G',
+ 'cam-bien-nhiet-do-do-am-lora-gateway-wifi/': 'Cảm biến nhiệt độ, độ ẩm LoRa, gateway WiFi',
+ 'cam-bien-nhiet-do-do-am-rf-gateway-4g/': 'Cảm biến nhiệt độ, độ ẩm RF, gateway 4G cho kho',
+ 'cam-bien-nhiet-do-do-am-rf-gateway-wifi/': 'Cảm biến nhiệt độ, độ ẩm RF, gateway WiFi cho kho',
+ 'chi-10-ngay-nua-nguoi-dieu-khien-xe-may-o-co-se-bi-phat-boi-nhung-loi-vi-pham-quy-dinh-moi-nay/': 'Những lỗi vi phạm mới khiến xe máy, ô tô bị phạt',
+ 'csgt-truy-bat-doi-tuong-trom-xe-may-nho-dinh-vi-tren-chiec-xe/': 'CSGT bắt trộm xe máy nhờ định vị gắn trên xe',
+ 'dinh-vi-chong-trom-xe-may-j610/': 'Định vị chống trộm J710 cho xe máy, xe đạp điện',
+ 'giai-phap-quan-ly-phuong-tien-danh-cho-cac-doanh-nghiep-san-xuat-tong-thuong-pham/': 'Quản lý đội xe cho doanh nghiệp bê tông thương phẩm',
+ 'giai-phap-quan-ly-phuong-tien-nghi-dinh-319-2026/': 'Giải pháp quản lý phương tiện theo Nghị định 319/2026',
+ 'het-tranh-cai-chuyen-ai-dieu-hanh-lai-xe-quyet-dinh-gia-cuoc-van-tai/': 'Ai điều hành lái xe, quyết định giá cước vận tải?',
+ 'khong-con-phai-lo-lang-tinh-trang-suc-khoe-cua-nguoi-khi-xa-nha/': 'Theo dõi sức khoẻ người thân khi ở xa',
+ 'lo-trinh-lap-dat-thiet-bi-giam-sat-hanh-trinh-tu-172016-da-den/': 'Lộ trình lắp giám sát hành trình từ 1/7/2016',
+ 'loi-khong-gat-chan-chong-xe-may-khi-luu-thong-bi-phat-den-3-trieu-dong/': 'Không gạt chân chống xe máy bị phạt đến 3 triệu',
+ 'nhieu-nguoi-da-bi-phat-vi-khong-hieu-y-nghia-vach-mat-vong-tren-duong/': 'Vạch mắt võng trên đường nghĩa là gì?',
+ 'nhung-ly-hop-ly-ban-nen-chon-dong-ho-thong-minh-theo-doi-suc-khoe/': 'Vì sao nên chọn đồng hồ thông minh theo dõi sức khoẻ',
+ 'phat-toi-12-trieu-voi-hanh-vi-tat-lam-sai-lech-du-lieu-giam-sat-hanh-trinh/': 'Phạt tới 12 triệu khi tắt, sai lệch dữ liệu hộp đen',
+ 'thiet-bi-giam-sat-hanh-trinh-camera-ai-nghi-dinh-319/': 'MDVR giám sát hành trình, camera AI theo NĐ 319',
+ 'thiet-bi-giam-sat-hanh-trinh-dashcam-camera-ai-nghi-dinh-319/': 'Dashcam giám sát hành trình, camera AI theo NĐ 319',
+ 'thong-tin-bao-chi-ve-nghi-dinh-so-102020nd-cp-ngay-17012020-cua-chinh-phu-quy-dinh-ve-kinh-doanh-va-dieu-kien-kinh-doanh-van-tai-bang-xe-o-to-thay-the-nghi-dinh-so-862014nd-cp-ngay-1092014-c/': 'Thông cáo báo chí về Nghị định 10/2020/NĐ-CP',
+ 'thong-tu-122020tt-bgtvt-huong-dan-thuc-hien-nghi-dinh-102020nd-cp-ve-kinh-doanh-va-dieu-kien-kinh-doanh-van-tai/': 'Thông tư 12/2020/TT-BGTVT hướng dẫn Nghị định 10/2020',
  'chong-trom-xe-may/': 'Chống trộm xe máy bằng định vị GPS – Magiwan',
  'danh-muc/dich-vu/giai-phap/': 'Giải pháp quản lý phương tiện theo loại xe, chức năng – Magiwan',
  'danh-muc/dich-vu/': 'Dịch vụ, sản phẩm giám sát phương tiện – Magiwan',
@@ -1028,7 +1065,9 @@ for _rp in sorted(_pages):
     soup = BeautifulSoup(_h, 'lxml')
     if not _robots and _u.startswith('danh-muc/') and not soup.select('a.card') and not soup.select_one('article.prose') and not soup.select_one('.lang-vi') and len((soup.find('main') or soup).get_text(' ', strip=True)) < 600:
         _robots = 'noindex,follow'  # chuyên mục trống
-    _title = _seo_title(TITLE_FIX.get(_u) or (soup.title.get_text() if soup.title else 'Magiwan'))
+    _tf = TITLE_FIX.get(_u)
+    if _tf and 'Magiwan' not in _tf and len(_tf) + 10 <= 60: _tf += ' – Magiwan'
+    _title = _seo_title(_tf or (soup.title.get_text() if soup.title else 'Magiwan'))
     _dm = soup.find('meta', attrs={'name': 'description'}); _desc_vi = _dm['content'] if _dm and _dm.get('content') else ''
     if _u and (not _desc_vi or _desc_vi.startswith('Magiwan – Công ty TNHH A.D.A: giải pháp giám sát hành trình')):
         _pr = soup.select_one('article.prose .lang-vi') or soup.select_one('article.prose') or soup.select_one('main .lang-vi') or soup.select_one('main')
@@ -1100,6 +1139,7 @@ for _rp in sorted(_pages):
                     continue  # trang đích có bản tiếng Anh: giữ nguyên đường dẫn tương đối (trỏ sang /en/...)
                 el[attr] = '../' + v
         _t_en = _tr(TITLE_FIX.get(_u) or soup.title.get_text()) or _title
+        if TITLE_FIX.get(_u) and 'Magiwan' not in _t_en and len(_t_en) + 10 <= 60: _t_en += ' – Magiwan'
         _t_en = _seo_title(_t_en)
         _d_en = _post.get('excerpt_en') if _post and _post.get('excerpt_en') else _tr(_desc_vi)
         if not _d_en:
