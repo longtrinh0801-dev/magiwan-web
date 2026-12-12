@@ -578,7 +578,8 @@ def chips_for(cid):
     ch = cat_chain(cid); par = ch[-2]['id'] if len(ch) > 1 else None
     sibs = [c for c in cats.values() if c['parent'] == (cats[cid]['parent'] if cid in cats else 0) and any(set(q['categories']) & descendants(c['id']) for q in posts)]
     if par is None and cid not in (8,): return ''
-    sibs.sort(key=lambda c: c['name'])
+    ORDER = {69: 0, 332: 1, 60: 2, 92: 3, 1: 4}  # thứ tự mục con Tin tức theo menu
+    sibs.sort(key=lambda c: (ORDER.get(c['id'], 9), c['name']))
     return '<div class="chips">' + ''.join(f'<a class="{"on" if c["id"]==cid else ""}" href="{{{{R}}}}{cat_url(c["id"])}">{esc(cn(c["id"]))}</a>' for c in sibs) + '</div>'
 
 for cid, c in cats.items():
