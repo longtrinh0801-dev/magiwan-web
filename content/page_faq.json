@@ -1,0 +1,91 @@
+{
+ "_ghi_chu": "Hỏi đáp cuối trang danh mục, trang hub (12/2026). Chỉ dùng số liệu đã có trong các bài sản phẩm, giải pháp trên site. 'en' chỉ dùng cho trang đã có bản tiếng Anh.",
+ "danh-muc/dich-vu/san-pham/gsm-modem/": {
+  "vi": [
+   ["Modem GSM 2G cũ còn dùng được không?", "Không. Các nhà mạng Việt Nam đã dừng phát sóng 2G từ 15/9/2026, modem GSM, GPRS cũ không còn đăng ký được vào mạng. Modem 4G của Magiwan thay thế trực tiếp."],
+   ["Đổi sang modem 4G có phải viết lại phần mềm không?", "Phần lớn là không. Modem 4G dùng lệnh AT kế thừa từ chuẩn GSM 07.05, 07.07 cho SMS và cuộc gọi, phần mềm cũ thường chỉ cần chỉnh nhỏ."],
+   ["Modem 4G kết nối với thiết bị nào?", "Máy tính qua cổng USB, PLC và thiết bị nhúng qua RS-232; hỗ trợ SMS, gọi thoại và truyền dữ liệu TCP/IP, hoạt động 24/7."]
+  ],
+  "en": [
+   ["Can old 2G GSM modems still be used?", "No. Vietnamese carriers switched off 2G on 15 September 2026, so old GSM/GPRS modems can no longer register on the network. Magiwan 4G modems are a direct replacement."],
+   ["Do I need to rewrite my software to switch to 4G?", "Usually not. The 4G modems keep the AT commands from GSM 07.05 and 07.07 for SMS and calls, so most existing software needs only minor changes."],
+   ["What can the 4G modem connect to?", "Computers via USB, PLCs and embedded devices via RS-232; it supports SMS, voice calls and TCP/IP data and runs 24/7."]
+  ]
+ },
+ "danh-muc/dich-vu/san-pham/cam-bien-do-luong/": {
+  "vi": [
+   ["Cảm biến đo lường gửi dữ liệu về đâu?", "Cảm biến nối vào thiết bị giám sát hành trình trên xe; số liệu được gửi về nền tảng Magiwan kèm vị trí, thời gian, xem trên web và ứng dụng."],
+   ["Nên chọn cảm biến nhiên liệu đo mức hay đo lưu lượng?", "Đo mức cho biết số lít trong thùng, lần đổ dầu và hụt dầu, phù hợp xe một thùng. Đo lưu lượng cho biết lượng dầu động cơ thực tiêu thụ, giờ chạy và giờ chờ, phù hợp máy công trình, tàu, máy phát."],
+   ["Có cảnh báo khi vượt ngưỡng không?", "Có. Khi nhiên liệu giảm đột ngột, xe quá tải trục hoặc nhiệt độ thùng lạnh vượt ngưỡng, hệ thống gửi cảnh báo ngay."]
+  ],
+  "en": [
+   ["Where does sensor data go?", "Sensors connect to the vehicle's tracking device; readings are sent to the Magiwan platform with position and time, viewable on web and mobile."],
+   ["Level sensor or flow sensor for fuel?", "A level sensor shows litres in the tank, refuels and losses, suited to single-tank vehicles. A flow sensor measures what the engine actually burns plus running and idle hours, suited to construction machines, vessels and generators."],
+   ["Are there threshold alerts?", "Yes. Sudden fuel drops, axle overload or reefer temperature out of range trigger an immediate alert."]
+  ]
+ },
+ "danh-muc/dich-vu/san-pham/thiet-bi-gps-ca-nhan/": {
+  "vi": [
+   ["Định vị chống trộm J710 dùng cho xe nào?", "Xe máy và xe đạp điện. Thiết bị kết nối 4G, cho xem vị trí xe và ngắt máy từ xa trên điện thoại."],
+   ["Khoá thẻ từ chống trộm xe máy hoạt động thế nào?", "Xe chỉ nổ máy được khi có chip thẻ của chủ xe ở gần; người lạ không có chip không khởi động được xe."],
+   ["Móc chìa khoá thông minh tìm đồ bằng cách nào?", "Móc chìa khoá kết nối điện thoại qua Bluetooth, giúp tìm chìa khoá, túi, ví khi để quên hoặc thất lạc gần đó."]
+  ],
+  "en": [
+   ["Which vehicles is the J710 anti-theft tracker for?", "Motorbikes and e-bikes. It connects over 4G so you can see the bike's location and cut the engine remotely from your phone."],
+   ["How does the smart-card motorbike lock work?", "The bike starts only when the owner's chip card is nearby; without the chip, nobody can start it."],
+   ["How does the smart key finder work?", "It pairs with your phone over Bluetooth to help you find keys, bags or wallets left nearby."]
+  ]
+ },
+ "danh-muc/dich-vu/san-pham/thiet-bi-gsht-gps-tracker/": {
+  "vi": [
+   ["Xe nào phải lắp thiết bị tích hợp camera AI theo Nghị định 319/2026?", "Xe thuộc diện phải ghi hình người lái theo Nghị định 319/2026; mốc áp dụng bắt đầu từ 01/7/2027. Từng loại xe có lộ trình riêng, xem bài Nghị định 319/2026: chủ xe, tài xế cần biết."],
+   ["Nên chọn MDVR hay Dashcam AI?", "MDVR có 4–12 kênh camera, DMS, ADAS, BSD, phù hợp xe khách và đội xe cần nhiều camera. Dashcam AI gọn, tích hợp DMS và ADAS, phù hợp xe tải, đầu kéo, taxi và xe dưới 16 chỗ."],
+   ["Thiết bị giám sát hành trình 4G hiện tại còn dùng được không?", "Các thiết bị 4G nhỏ gọn, có màn hình thẻ IC, thẻ RFID vẫn phục vụ quản lý hành trình và lái xe cho đội xe đang sử dụng; khi đến mốc của Nghị định 319, xe thuộc diện phải chuyển sang thiết bị tích hợp camera AI."]
+  ],
+  "en": [
+   ["Which vehicles need an AI-camera device under Decree 319/2026?", "Vehicles required to record the driver under Decree 319/2026; obligations start from 1 July 2027, with a separate timeline for each vehicle type."],
+   ["MDVR or AI Dashcam?", "The MDVR takes 4–12 cameras with DMS, ADAS and BSD, suited to coaches and fleets needing many cameras. The AI Dashcam is compact with built-in DMS and ADAS, suited to trucks, tractor units, taxis and vehicles under 16 seats."],
+   ["Can current 4G trackers still be used?", "The compact 4G trackers and units with IC or RFID card displays keep serving existing fleets for journey and driver management; vehicles covered by Decree 319 move to an AI-camera device by their deadline."]
+  ]
+ },
+ "danh-muc/dich-vu/san-pham/giam-sat-nhiet-do-do-am/": {
+  "vi": [
+   ["Cảm biến nhiệt độ chính xác đến đâu, pin dùng bao lâu?", "Độ chính xác ±0,3 °C, pin cảm biến dùng khoảng 3 năm."],
+   ["Kho không có Internet thì giám sát thế nào?", "Dùng gateway di động gửi dữ liệu qua 4G. Kho đã có WiFi, LAN thì dùng gateway WiFi."],
+   ["Nhiều kho, nhà xưởng cách xa nhau thì chọn loại nào?", "Chọn cảm biến LoRa: một gateway phủ sóng đến 5 km cho nhiều kho, nhà xưởng, nhà kính. Kho, phòng bảo quản đơn lẻ dùng sóng RF phạm vi 300 m."]
+  ],
+  "en": [
+   ["How accurate are the sensors and how long does the battery last?", "Accuracy is ±0.3 °C and the sensor battery lasts about 3 years."],
+   ["What if the warehouse has no Internet?", "Use the cellular gateway, which sends data over 4G. Sites with WiFi or LAN use the WiFi gateway."],
+   ["Which option for several buildings far apart?", "LoRa sensors: one gateway covers up to 5 km across warehouses, factories and greenhouses. A single store room uses RF sensors with a 300 m range."]
+  ]
+ },
+ "danh-muc/dich-vu/san-pham/camera-hanh-trinh-4ggps/": {
+  "vi": [
+   ["Camera hành trình 4G/GPS của Magiwan khác camera hành trình thông thường thế nào?", "Thiết bị gộp giám sát hành trình, camera người lái và cảnh báo AI tại xe, gửi dữ liệu qua 4G về nền tảng Magiwan để xem trực tiếp, xem lại từ xa."],
+   ["Đầu ghi MDVR có bao nhiêu kênh camera?", "4–12 kênh camera AHD và IP, lưu trữ 2–8 TB bằng ổ cứng hoặc SSD, thêm 2 thẻ SD."],
+   ["Xe tải, taxi nên dùng loại nào?", "AI Dashcam gắn kính lái, gộp giám sát hành trình, camera DMS và ADAS, mở rộng thêm 2 kênh camera, dành cho xe tải, đầu kéo, taxi và xe dưới 16 chỗ."]
+  ]
+ },
+ "danh-muc/dich-vu/phan-mem/": {
+  "vi": [
+   ["DragonFly là gì?", "Nền tảng đám mây của ADA cho chủ phương tiện đang dùng thiết bị GPS, MDVR camera AI và cảm biến do ADA cung cấp: vị trí, hành trình, video, cảnh báo, nhiên liệu, giấy tờ, bảo dưỡng và chi phí trên một tài khoản, xem trên web và app iOS, Android."],
+   ["Có cần cài máy chủ riêng để dùng DragonFly không?", "Không. DragonFly chạy trên cloud 24/7, chỉ cần đăng nhập web hoặc ứng dụng."],
+   ["Magiwan có nhận làm phần mềm theo yêu cầu không?", "Có. Magiwan nhận gia công phần mềm trọn gói từ ý tưởng, thiết kế, phát triển, kiểm thử đến triển khai, bảo trì cho IoT, web, mobile và cloud."]
+  ]
+ },
+ "danh-muc/dich-vu/giai-phap/giai-phap-theo-chuc-nang/giam-sat-nhien-lieu/": {
+  "vi": [
+   ["Giám sát nhiên liệu phát hiện được những gì?", "Lượng dầu thực tế, các lần đổ thêm để đối chiếu hoá đơn, hút trộm, xả dầu khi xe đỗ và thời gian nổ máy chờ không di chuyển; tất cả gắn với vị trí, thời điểm."],
+   ["Sai số đo nhiên liệu là bao nhiêu?", "Giải pháp giám sát nhiên liệu của Magiwan có sai số ≤ 3 %; cảm biến đo mức có sai số 1 % khi xe đứng yên."],
+   ["Máy công trình tính nhiên liệu thế nào?", "Theo giờ máy, không theo km: cảm biến lưu lượng lắp trên đường dầu đo lượng dầu động cơ tiêu thụ, thiết bị giám sát ghi giờ làm việc, giờ nổ máy chờ và vị trí công trường."]
+  ]
+ },
+ "dich-vu/": {
+  "vi": [
+   ["Magiwan cung cấp những gì?", "Thiết bị giám sát hành trình, camera AI 4G/GPS, cảm biến nhiên liệu, tải trọng, nhiệt độ, modem 4G; nền tảng DragonFly; phần mềm quản lý truy cập WiFi và gia công phần mềm theo yêu cầu."],
+   ["Magiwan có giải pháp đáp ứng Nghị định 319/2026 không?", "Có. Thiết bị MDVR và AI Dashcam tích hợp giám sát hành trình, camera người lái và cảnh báo AI, kèm giải pháp theo từng loại xe."],
+   ["Làm sao để được tư vấn cấu hình?", "Gọi hotline 1900 6061, nhắn Zalo 0906 997 565 hoặc gửi email contact@magiwan.com. Văn phòng tại TP.HCM, Hà Nội và Đà Nẵng."]
+  ]
+ }
+}

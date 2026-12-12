@@ -378,9 +378,21 @@ GA_TAG = '''<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KQ
   gtag('js', new Date());
 </script>'''
 
+_pf = os.path.join(ROOT, 'content', 'page_faq.json')
+PAGE_FAQ = {k: v for k, v in (json.load(open(_pf, encoding='utf-8')) if os.path.isfile(_pf) else {}).items() if not k.startswith('_')}
+def _faq_html(path, body):
+    f = PAGE_FAQ.get(path)
+    if not f: return ''
+    blk = lambda items, h: f'<h2>{h}</h2>' + ''.join(f'<div class="faq-item"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>' for q, a in items)
+    if f.get('en') and 'class="lang-en"' in body:
+        inner = f'<div class="lang-vi">{blk(f["vi"], "Câu hỏi thường gặp")}</div><div class="lang-en" hidden>{blk(f["en"], "Frequently asked questions")}</div>'
+    else: inner = blk(f['vi'], 'Câu hỏi thường gặp')
+    return f'<section class="faq"><div class="wrap">{inner}</div></section>'
+
 def page(path, title, body, active='', desc='', depth=None, og=None, cta=True):
     depth = path.count('/') if depth is None else depth
     r = rel(depth)
+    body = body + _faq_html(path, body)
     body = body.replace('{{R}}', r)
     desc = esc((desc or 'Magiwan – Công ty TNHH A.D.A: giải pháp giám sát hành trình, camera 4G/GPS, giám sát nhiệt độ, phần mềm quản lý phương tiện từ 2003.')[:200])
     full = f'''<!DOCTYPE html>
@@ -1094,7 +1106,17 @@ def _faq_ld(root, lang):
     if root is None: return None
     lab = 'Short answer' if lang == 'en' else 'Trả lời ngắn'
     bq = next((b for b in root.find_all('blockquote') if lab.lower() in b.get_text(' ').lower()[:40]), None)
-    if bq is None: return None
+    if bq is None:
+        top = root.find_parent('body') or root
+        qa = []
+        for it in top.select('.faq .faq-item'):
+            inen = it.find_parent(class_='lang-en') is not None
+            if inen != (lang == 'en'): continue
+            q = ' '.join(it.find('h3').get_text(' ').split()); a = ' '.join(it.find('p').get_text(' ').split())
+            if q and a: qa.append((q, a))
+        if not qa: return None
+        return {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': lang,
+                'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in qa]}
     qa = []
     h1 = root.find('h1') or (root.find_parent('html') or root).find('h1')
     a0 = re.sub(r'^\s*' + lab + r'\s*:\s*', '', ' '.join(bq.get_text(' ').split()), flags=re.I)
