@@ -1,7 +1,7 @@
 """Sinh website tĩnh Magiwan từ dữ liệu WordPress đã tải (data/*.json)."""
 import time as _t
 ASSET_V = _t.strftime('%Y%m%d%H%M')
-import json, os, re, html, math, shutil, datetime, urllib.parse
+import json, os, re, html, math, shutil, datetime, urllib.parse, collections
 from bs4 import BeautifulSoup, Comment, NavigableString
 SITE = 'https://magiwan.com/'  # tên miền chính (trùng file CNAME)
 GSC_VERIFY = os.environ.get('GSC_VERIFY', '')  # mã xác minh Google Search Console; đặt biến môi trường hoặc điền trực tiếp
@@ -466,6 +466,31 @@ for p in posts:
     if p.get('excerpt_en') and p['exc']:
         ee = p['excerpt_en']
         EN_EXTRA[p['exc']] = ee if len(ee) <= 220 else ee[:217].rsplit(' ', 1)[0] + '…'
+# Bài viết liên quan (12/2026): 4 bài cùng chủ đề cuối mỗi bài, chọn theo chuyên mục chung + từ khoá tiêu đề, bỏ bài ẩn khỏi Google
+_RSTOP = set('và của cho các những với trong theo khi là có được một tại từ đến về này thì bị để như không đã sẽ hay mới nhất xe magiwan giám sát giải pháp thiết bị máy quản lý'.split())
+_NOIDX = {q['slug'] for q in posts if (q['categories'] and set(q['categories']) <= {1, 60}) or OLD_POSTS.get(q['slug'], {}).get('noindex')}
+def _rtok(t): return {w for w in re.findall(r'\w+', (t or '').lower()) if len(w) > 1 and w not in _RSTOP and not w.isdigit()}
+for _q in posts: _q['_tok'] = _rtok(_q['title_t'])
+_DF = collections.Counter(w for _q in posts for w in _q['_tok'])
+def _idf(w): return math.log(len(posts) / (1 + _DF[w]))
+def related_box(p, n=4):
+    if p['slug'] in _NOIDX or OLD_POSTS.get(p['slug'], {}).get('bottom'): return ''
+    cs = set(p['categories']); sc = []
+    for q in posts:
+        if q is p or q['slug'] in _NOIDX: continue
+        shared = cs & set(q['categories'])
+        kw = sum(_idf(w) for w in p['_tok'] & q['_tok'])
+        s1 = 2.5 * len(shared - {8, 42, 93, 94, 95, 106}) + 0.5 * len(shared) + kw
+        if q['id'] >= 9000000: s1 += 2.5   # bài mới viết lại trong repo
+        if q['date'][:4] < '2021': s1 -= 4
+        _sp = len(shared - {8, 42, 93, 94, 95, 106})
+        if (_sp == 0 and kw < 3.5) or (kw == 0 and _sp < 2): continue
+        if s1 >= 4: sc.append((s1, q['date'], q))
+    sc.sort(key=lambda x: (x[0], x[1]), reverse=True)
+    rs = [x[2] for x in sc[:n]]
+    if len(rs) < 2: return ''
+    return '<section class="relposts"><h2>Bài viết liên quan</h2><ul>' + ''.join(f'<li><a href="{{{{R}}}}{q["url"]}">{esc(q["title_t"])}</a></li>' for q in rs) + '</ul></section>'
+EN_EXTRA['Bài viết liên quan'] = 'Related articles'
 for i, p in enumerate(posts):
     body_html = clean(p['content']['rendered'])
     p['clean'] = body_html
@@ -484,7 +509,7 @@ for i, p in enumerate(posts):
 <h1>{esc(p["title_t"])}</h1><div class="meta"><span>{vdate(p["date"])}</span><span>{catlinks}</span></div></div></section>
 <div class="wrap layout full"><article class="prose">{lead}{body_html if body_html else '<p><em>Nội dung bài viết đang được cập nhật.</em></p>'}
 <div class="share"><span>Chia sẻ:</span><a href="https://www.facebook.com/sharer/sharer.php?u={SITE}{p["slug"]}/" target="_blank" rel="noopener">Facebook</a><a href="https://zalo.me/share?u={SITE}{p["slug"]}/" target="_blank" rel="noopener">Zalo</a><a href="mailto:?subject={urllib.parse.quote(p["title_t"])}&body={SITE}{p["slug"]}/">Email</a></div>
-{pn}</article></div>'''
+{related_box(p)}{pn}</article></div>'''
     page(p['url'], f'{p["title_t"]} – Magiwan', body, top_section(p['pcat']), p['exc'], og=fm_url(p, 'large'))
 
 # ---------------- Trang riêng trong repo (content/pages/<slug>/) ----------------
