@@ -1,0 +1,13 @@
+{
+ "id": 840,
+ "slug": "giam-sat-tau-keo-xa-lan",
+ "date": "2016-08-16T17:59:22",
+ "title": "Giám sát tàu kéo, xà lan: vị trí, giờ máy, nhiên liệu",
+ "excerpt": "Giám sát tàu kéo, xà lan, tàu vận tải thuỷ: vị trí, hành trình, trạng thái máy, hầm hàng, cẩu, bơm và lít dầu máy chính, máy đèn đo riêng bằng lưu lượng kế.",
+ "categories": [
+  99
+ ],
+ "title_en": "Tug and barge monitoring: position, engine hours, fuel",
+ "excerpt_en": "Monitoring for tugs, barges and inland cargo vessels: position, route, engine, hold, crane and pump status, and fuel for main engine and generator measured separately with flow meters.",
+ "featured": "img/nl_luuluong_hero.jpg"
+}

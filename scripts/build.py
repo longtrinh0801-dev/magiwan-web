@@ -986,7 +986,6 @@ TITLE_FIX = {
  'thiet-bi-giam-sat-hanh-trinh-dashcam-camera-ai-nghi-dinh-319/': 'Dashcam giám sát hành trình, camera AI theo NĐ 319',
  'thong-tin-bao-chi-ve-nghi-dinh-so-102020nd-cp-ngay-17012020-cua-chinh-phu-quy-dinh-ve-kinh-doanh-va-dieu-kien-kinh-doanh-van-tai-bang-xe-o-to-thay-the-nghi-dinh-so-862014nd-cp-ngay-1092014-c/': 'Thông cáo báo chí về Nghị định 10/2020/NĐ-CP',
  'thong-tu-122020tt-bgtvt-huong-dan-thuc-hien-nghi-dinh-102020nd-cp-ve-kinh-doanh-va-dieu-kien-kinh-doanh-van-tai/': 'Thông tư 12/2020/TT-BGTVT hướng dẫn Nghị định 10/2020',
- 'chong-trom-xe-may/': 'Chống trộm xe máy bằng định vị GPS – Magiwan',
  'danh-muc/dich-vu/giai-phap/': 'Giải pháp quản lý phương tiện theo loại xe, chức năng – Magiwan',
  'danh-muc/dich-vu/': 'Dịch vụ, sản phẩm giám sát phương tiện – Magiwan',
  'danh-muc/dich-vu/phan-mem/': 'Phần mềm quản lý đội xe, giám sát phương tiện – Magiwan',
@@ -997,10 +996,7 @@ TITLE_FIX = {
  'danh-muc/gioi-thieu/van-hoa-2/': 'Văn hoá doanh nghiệp Công ty TNHH A.D.A – Magiwan',
  'danh-muc/tin-tuc/': 'Tin tức vận tải, giám sát hành trình – Magiwan',
  'danh-muc/tuyen-dung/': 'Tuyển dụng kỹ thuật, kinh doanh – Magiwan',
- 'giam-sat-xe-ben-xe-bon/': 'Giám sát xe ben, xe bồn: hành trình, nhiên liệu – Magiwan',
- 'giam-sat-xe-dong-lanh/': 'Giám sát xe đông lạnh: nhiệt độ, hành trình – Magiwan',
  'gian-sat-nhien-lieu-bang-cam-bien-luu-luong/': 'Giám sát nhiên liệu xe công trình bằng lưu lượng kế – Magiwan',
- 'xuat-nhap-khau/': 'Xuất nhập khẩu thiết bị điện tử, viễn thông – Magiwan',
 }
 
 def _head_seo(soup, url, lang, title, desc, og_img, kind, alts, extra_ld, robots=None):
