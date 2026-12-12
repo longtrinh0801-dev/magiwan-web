@@ -646,8 +646,8 @@ latest = [p for p in posts if set(p['categories']) & descendants(8)][:6]
 sp = [p for p in posts if set(p['categories']) & descendants(94)][:4]
 n_posts = len(posts); n_prod = len([p for p in posts if set(p['categories']) & descendants(94)])
 body = f'''<section class="dark lines hero"><div class="wrap hg">
-<div><span class="pill"><b></b> Giải pháp giám sát & điều phối phương tiện từ 2003</span>
-<h1>Phát triển cộng đồng bằng <em>giải pháp không dây</em></h1>
+<div><span class="pill"><b></b> Phát triển cộng đồng bằng giải pháp không dây</span>
+<h1>Giám sát hành trình và <em>camera AI</em> cho đội xe</h1>
 <p class="lead">Camera hành trình 4G/GPS, thiết bị giám sát hành trình, giám sát nhiệt độ – độ ẩm và dịch vụ giám sát phương tiện DragonFly. Một đối tác cho toàn bộ đội xe và tài sản di động của bạn.</p>
 <div class="ctas"><a class="btn btn-p arrow" href="{{{{R}}}}lien-he/">Nhận tư vấn giải pháp</a><a class="btn btn-g" href="{{{{R}}}}{cat_url(94)}">Xem sản phẩm</a></div></div>
 <div class="hero-art" aria-hidden="true"><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="core"></span><span class="sig"></span><span class="sig s2"></span><img src="{{{{R}}}}assets/img/symbol.png" alt=""></div>
@@ -688,7 +688,7 @@ body = f'''<section class="dark lines hero"><div class="wrap hg">
 <section class="sec"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Tin tức & Bản tin</span><h2>Cập nhật từ Magiwan</h2></div><a class="btn btn-o arrow" href="{{{{R}}}}tin-tuc/">Tất cả {len(news)} bài viết</a></div>
 <div class="cards">{''.join(card(p) for p in latest)}</div></div></section>'''
-page('index.html', 'Magiwan – Wireless World | Giải pháp giám sát & quản lý phương tiện – Công ty TNHH A.D.A', body, '', depth=0)
+page('index.html', 'Thiết bị giám sát hành trình, camera AI | Magiwan', body, '', 'Magiwan (A.D.A, từ 2003): thiết bị giám sát hành trình, camera AI theo Nghị định 319/2026, giám sát nhiệt độ, nhiên liệu, phần mềm DragonFly.', depth=0)
 
 # ---------------- 404 + search index + sitemap ----------------
 page('404.html', 'Không tìm thấy trang – Magiwan', f'''<section class="dark lines hero" style="min-height:0;padding:120px 0"><div class="wrap" style="display:block;text-align:center"><span class="pill"><b></b> Lỗi 404</span><h1>Trang bạn tìm <em>không tồn tại</em></h1><p class="lead" style="margin:0 auto 30px">Đường dẫn có thể đã thay đổi trong lần làm mới website. Hãy dùng ô tìm kiếm hoặc quay về trang chủ.</p><div class="ctas" style="justify-content:center"><button class="btn btn-p" data-search>Tìm kiếm</button><a class="btn btn-g" href="index.html">Về trang chủ</a></div></div></section>''', depth=0)
@@ -706,6 +706,20 @@ print('built', len(posts), 'posts', len(cats), 'cats')
 
 # ---------------- Gộp chuỗi tiếng Anh bổ sung vào i18n-en.js ----------------
 _ip = os.path.join(OUT, 'assets', 'js', 'i18n-en.js')
+EN_EXTRA_SEO = {
+ 'Thiết bị giám sát hành trình, camera AI | Magiwan': 'Vehicle trackers and AI cameras | Magiwan',
+ 'Magiwan (A.D.A, từ 2003): thiết bị giám sát hành trình, camera AI theo Nghị định 319/2026, giám sát nhiệt độ, nhiên liệu, phần mềm DragonFly.': 'Magiwan (A.D.A, since 2003): vehicle trackers and AI cameras for Decree 319/2026, temperature and fuel monitoring, and DragonFly fleet management software.',
+ 'Giám sát hành trình và': 'Vehicle tracking and', 'camera AI': 'AI cameras', 'cho đội xe': 'for your fleet',
+ 'Phát triển cộng đồng bằng giải pháp không dây': 'Developing communities with wireless solutions',
+ 'Giải pháp quản lý phương tiện theo loại xe, chức năng – Magiwan': 'Fleet solutions by vehicle type and function – Magiwan',
+ 'Dịch vụ, sản phẩm giám sát phương tiện – Magiwan': 'Vehicle monitoring services and products – Magiwan',
+ 'Phần mềm quản lý đội xe, giám sát phương tiện – Magiwan': 'Fleet management and vehicle monitoring software – Magiwan',
+ 'Modem 4G công nghiệp, nhắn tin SMS tự động – Magiwan': 'Industrial 4G modems and automatic SMS – Magiwan',
+ 'Sản phẩm: thiết bị GSHT, camera AI, cảm biến – Magiwan': 'Products: vehicle trackers, AI cameras, sensors – Magiwan',
+ 'Tin tức vận tải, giám sát hành trình – Magiwan': 'Transport and vehicle tracking news – Magiwan',
+ 'Giám sát nhiên liệu xe công trình bằng lưu lượng kế – Magiwan': 'Construction machinery fuel monitoring with flow meters – Magiwan',
+}
+EN_EXTRA.update(EN_EXTRA_SEO)
 if EN_EXTRA and os.path.isfile(_ip):
     _t = open(_ip).read(); _d = json.loads(_t[_t.index('{'):_t.rindex('}') + 1])
     _d.update({' '.join(k.split()): v for k, v in EN_EXTRA.items()})
@@ -908,6 +922,25 @@ def _fix_imgs(soup, page_dir):
             d = _img_info(p)
             if d and d[0] and d[1]: im['width'], im['height'] = str(d[0]), str(d[1])
 
+# Tiêu đề quá ngắn, thiếu từ khoá (SEO 12/2026)
+TITLE_FIX = {
+ 'chong-trom-xe-may/': 'Chống trộm xe máy bằng định vị GPS – Magiwan',
+ 'danh-muc/dich-vu/giai-phap/': 'Giải pháp quản lý phương tiện theo loại xe, chức năng – Magiwan',
+ 'danh-muc/dich-vu/': 'Dịch vụ, sản phẩm giám sát phương tiện – Magiwan',
+ 'danh-muc/dich-vu/phan-mem/': 'Phần mềm quản lý đội xe, giám sát phương tiện – Magiwan',
+ 'danh-muc/dich-vu/san-pham/gsm-modem/': 'Modem 4G công nghiệp, nhắn tin SMS tự động – Magiwan',
+ 'danh-muc/dich-vu/san-pham/': 'Sản phẩm: thiết bị GSHT, camera AI, cảm biến – Magiwan',
+ 'danh-muc/gioi-thieu/': 'Giới thiệu Công ty TNHH A.D.A – Magiwan',
+ 'danh-muc/gioi-thieu/su-kien/': 'Sự kiện Công ty TNHH A.D.A – Magiwan',
+ 'danh-muc/gioi-thieu/van-hoa-2/': 'Văn hoá doanh nghiệp Công ty TNHH A.D.A – Magiwan',
+ 'danh-muc/tin-tuc/': 'Tin tức vận tải, giám sát hành trình – Magiwan',
+ 'danh-muc/tuyen-dung/': 'Tuyển dụng kỹ thuật, kinh doanh – Magiwan',
+ 'giam-sat-xe-ben-xe-bon/': 'Giám sát xe ben, xe bồn: hành trình, nhiên liệu – Magiwan',
+ 'giam-sat-xe-dong-lanh/': 'Giám sát xe đông lạnh: nhiệt độ, hành trình – Magiwan',
+ 'gian-sat-nhien-lieu-bang-cam-bien-luu-luong/': 'Giám sát nhiên liệu xe công trình bằng lưu lượng kế – Magiwan',
+ 'xuat-nhap-khau/': 'Xuất nhập khẩu thiết bị điện tử, viễn thông – Magiwan',
+}
+
 def _head_seo(soup, url, lang, title, desc, og_img, kind, alts, extra_ld, robots=None):
     head = soup.head
     for t in head.find_all(['link'], rel=['canonical', 'alternate']): t.decompose()
@@ -970,7 +1003,7 @@ for _rp in sorted(_pages):
     soup = BeautifulSoup(_h, 'lxml')
     if not _robots and _u.startswith('danh-muc/') and not soup.select('a.card') and not soup.select_one('article.prose') and not soup.select_one('.lang-vi') and len((soup.find('main') or soup).get_text(' ', strip=True)) < 600:
         _robots = 'noindex,follow'  # chuyên mục trống
-    _title = _seo_title(soup.title.get_text() if soup.title else 'Magiwan')
+    _title = _seo_title(TITLE_FIX.get(_u) or (soup.title.get_text() if soup.title else 'Magiwan'))
     _dm = soup.find('meta', attrs={'name': 'description'}); _desc_vi = _dm['content'] if _dm and _dm.get('content') else ''
     if _u and (not _desc_vi or _desc_vi.startswith('Magiwan – Công ty TNHH A.D.A: giải pháp giám sát hành trình')):
         _pr = soup.select_one('article.prose .lang-vi') or soup.select_one('article.prose') or soup.select_one('main .lang-vi') or soup.select_one('main')
@@ -1005,6 +1038,10 @@ for _rp in sorted(_pages):
             L.append({'@context': 'https://schema.org', '@type': 'Article', 'headline': re.sub(r' – Magiwan$', '', title)[:110], 'description': desc,
                       'image': [SITE + _ogp], 'datePublished': _post['date'][:19] + '+07:00', 'inLanguage': lang,
                       'mainEntityOfPage': SITE + url, 'author': {'@id': SITE + '#org'}, 'publisher': {'@id': SITE + '#org'}})
+        elif _u:
+            _wt = 'AboutPage' if _u.startswith('gioi-thieu/') else ('ContactPage' if _u.startswith('lien-he/') else ('CollectionPage' if (_u.startswith('danh-muc/') or soup.select('a.card, a.gcard, a.tile')) else 'WebPage'))
+            L.append({'@context': 'https://schema.org', '@type': _wt, 'name': re.sub(r' – Magiwan$', '', title), 'description': desc, 'url': SITE + url,
+                      'inLanguage': lang, 'isPartOf': {'@type': 'WebSite', 'url': SITE, 'name': 'Magiwan'}, 'publisher': {'@id': SITE + '#org'}})
         return L
     # bản tiếng Anh tĩnh
     if _has_en:
@@ -1037,7 +1074,7 @@ for _rp in sorted(_pages):
                 if tag == 'a' and tgt is not None and _href_url(_dir, v) in _EN_URLS:
                     continue  # trang đích có bản tiếng Anh: giữ nguyên đường dẫn tương đối (trỏ sang /en/...)
                 el[attr] = '../' + v
-        _t_en = _tr(soup.title.get_text()) or _title
+        _t_en = _tr(TITLE_FIX.get(_u) or soup.title.get_text()) or _title
         _t_en = _seo_title(_t_en)
         _d_en = _post.get('excerpt_en') if _post and _post.get('excerpt_en') else _tr(_desc_vi)
         if not _d_en:
