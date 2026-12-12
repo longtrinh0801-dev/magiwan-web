@@ -939,6 +939,24 @@ def _img_info(path_in_out):
 def _webp_for(path_in_out):
     if path_in_out in _WEBP: return _WEBP[path_in_out]
     out = None; fp = os.path.join(OUT, path_in_out)
+    if _PIL and re.search(r'\.gif$', fp, re.I) and os.path.isfile(fp) and os.path.getsize(fp) > 300_000:
+        wp = fp[:-4] + '.webp'
+        try:
+            if not os.path.isfile(wp):
+                with _PIL.open(fp) as im:
+                    fr, du = [], []
+                    try:
+                        while True:
+                            f = im.convert('RGBA')
+                            if f.width > 1000: f = f.resize((1000, round(f.height * 1000 / f.width)), _PIL.LANCZOS)
+                            fr.append(f); du.append(im.info.get('duration', 100)); im.seek(im.tell() + 1)
+                    except EOFError: pass
+                    fr[0].save(wp, 'WEBP', save_all=True, append_images=fr[1:], duration=du, loop=0, quality=70, method=4)
+            if os.path.getsize(wp) < os.path.getsize(fp): out = path_in_out[:-4] + '.webp'
+        except Exception:
+            out = None
+        _WEBP[path_in_out] = out
+        return out
     if _PIL and re.search(r'\.(png|jpe?g)$', fp, re.I) and os.path.isfile(fp) and os.path.getsize(fp) > 150_000:
         wp = re.sub(r'\.(png|jpe?g)$', '.webp', fp, flags=re.I)
         try:
@@ -952,6 +970,38 @@ def _webp_for(path_in_out):
             out = None
     _WEBP[path_in_out] = out
     return out
+
+def _og_light(path_in_out):
+    """Ảnh chia sẻ mạng xã hội: SVG không hỗ trợ -> ảnh mặc định; ảnh > 300 KB -> bản JPG 1200px (~100–200 KB)."""
+    if not path_in_out: return OG_DEFAULT
+    if path_in_out.lower().endswith('.svg'): return OG_DEFAULT
+    fp = os.path.join(OUT, path_in_out)
+    if not _PIL or not os.path.isfile(fp) or os.path.getsize(fp) <= 300_000 or not re.search(r'\.(png|jpe?g)$', fp, re.I): return path_in_out
+    op = re.sub(r'\.(png|jpe?g)$', '_og.jpg', path_in_out, flags=re.I)
+    try:
+        if not os.path.isfile(os.path.join(OUT, op)):
+            with _PIL.open(fp) as im:
+                if im.mode in ('RGBA', 'LA', 'P'):
+                    im = im.convert('RGBA'); bg = _PIL.new('RGB', im.size, (255, 255, 255)); bg.paste(im, mask=im.split()[3]); im = bg
+                else: im = im.convert('RGB')
+                if im.width > 1200: im = im.resize((1200, round(im.height * 1200 / im.width)), _PIL.LANCZOS)
+                im.save(os.path.join(OUT, op), 'JPEG', quality=82, optimize=True, progressive=True)
+        return op
+    except Exception:
+        return path_in_out
+
+# Ảnh nhúng từ web ngoài qua http:// (trình duyệt chặn vì không bảo mật) hoặc từ domain đã chết: gỡ khỏi bài
+_DEAD_IMG_HOSTS = ('chiliweb.org', 'powernet.club', 'photobucket.com', 'zadn.vn', 'giamsatgps.vn', 'anh.24h.com.vn')
+def _drop_bad_ext_imgs(soup):
+    n = 0
+    for im in soup.find_all('img'):
+        src = im.get('src', '')
+        if src.startswith('http://') or any(h in src for h in _DEAD_IMG_HOSTS):
+            par = im.parent; im.decompose(); n += 1
+            while par is not None and par.name in ('a', 'figure', 'p', 'span') and not par.get_text(strip=True) and not par.find(['img', 'video', 'iframe']):
+                nxt = par.parent; par.decompose(); par = nxt
+    return n
+_DROPPED = [0]
 
 # --- 2. Duyệt các trang ---
 _pages = []
@@ -1148,6 +1198,8 @@ for _rp in sorted(_pages):
         _desc_vi = f'Trang {_pg.group(1)}. ' + _desc_vi
     _og = soup.find('meta', attrs={'property': 'og:image'}); _ogp = _resolve(_dir, _og['content']) if _og and _is_rel(_og.get('content', '')) else None
     _ogp = _ogp if _ogp and os.path.isfile(os.path.join(OUT, _ogp)) else OG_DEFAULT
+    _ogp = _og_light(_ogp)
+    _DROPPED[0] += _drop_bad_ext_imgs(soup)
     _post = POSTS_BY_URL.get(_u)
     _kind = 'article' if _post else 'website'
     _has_en = _u in _EN_URLS
@@ -1242,6 +1294,21 @@ for _rp in sorted(_pages):
     _SM.append((_u, _post['date'][:10] if _post else None, _alts))
     if _has_en: _SM.append((_EN_URLS[_u], _post['date'][:10] if _post else None, _alts))
 
+# Trang tương tác (tuong-tac, không lập chỉ mục) cũng dùng ảnh WebP nhẹ
+for _rp in _pages:
+    if '/tuong-tac' not in _rp: continue
+    _fp = os.path.join(OUT, _rp); _h = open(_fp, encoding='utf-8').read()
+    _dir = os.path.dirname(_rp); _chg = False
+    def _sw(m):
+        global _chg
+        src = m.group(2)
+        if not _is_rel(src) or '?' in src: return m.group(0)
+        pth = _resolve(_dir, src)
+        wp = _webp_for(pth) if pth else None
+        if not wp: return m.group(0)
+        return m.group(1) + src[:len(src) - len(os.path.basename(src))] + os.path.basename(wp) + m.group(3)
+    _h2 = re.sub(r'(<img\b[^>]*?\ssrc=")([^"]+)(")', _sw, _h)
+    if _h2 != _h: open(_fp, 'w', encoding='utf-8').write(_h2)
 def _sm_entry(u, lm, alts):
     x = f'<url><loc>{SITE}{u}</loc>' + (f'<lastmod>{lm}</lastmod>' if lm else '')
     x += ''.join(f'<xhtml:link rel="alternate" hreflang="{hl}" href="{SITE}{au}"/>' for hl, au in alts)
@@ -1249,4 +1316,4 @@ def _sm_entry(u, lm, alts):
 open(f'{OUT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
                                       + '\n'.join(_sm_entry(*e) for e in _SM) + '\n</urlset>\n')
 open(f'{OUT}/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
-print('seo', len(_DUP), 'dup redirects;', len(_NOINDEX_URLS), 'noindex posts;', len(_SM), 'urls in sitemap;', len(_EN_URLS), 'EN pages;', sum(1 for v in _WEBP.values() if v), 'webp')
+print('img: dropped ext', _DROPPED[0]); print('seo', len(_DUP), 'dup redirects;', len(_NOINDEX_URLS), 'noindex posts;', len(_SM), 'urls in sitemap;', len(_EN_URLS), 'EN pages;', sum(1 for v in _WEBP.values() if v), 'webp')
