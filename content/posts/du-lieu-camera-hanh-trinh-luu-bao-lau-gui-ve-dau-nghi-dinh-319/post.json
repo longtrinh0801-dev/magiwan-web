@@ -1,0 +1,14 @@
+{
+ "id": 9000106,
+ "slug": "du-lieu-camera-hanh-trinh-luu-bao-lau-gui-ve-dau-nghi-dinh-319",
+ "date": "2026-12-12T14:00:00",
+ "title": "Dữ liệu camera hành trình lưu bao lâu, gửi về đâu?",
+ "excerpt": "Theo Điều 6 Nghị định 319: dữ liệu hành trình lưu trên thiết bị 30 ngày, máy chủ dịch vụ 1 năm, máy chủ Cục CSGT 3 năm; hình ảnh người lái lưu trên thiết bị 3 ngày, khoang khách 10 ngày.",
+ "categories": [
+  8,
+  69
+ ],
+ "featured": "img/k29_scan.jpg",
+ "title_en": "How long is vehicle camera data kept, and where?",
+ "excerpt_en": "Under Article 6 of Decree 319: journey data is kept 30 days on the device, 1 year on the service server, 3 years at the Traffic Police; driver footage 3 days and cabin footage 10 days on the device."
+}
