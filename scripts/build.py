@@ -10,6 +10,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(ROOT, os.environ.get('DATA', 'data')); OUT = os.path.join(ROOT, os.environ.get('OUT', 'public'))
 os.makedirs(OUT, exist_ok=True)
 shutil.copytree(os.path.join(ROOT, 'assets'), os.path.join(OUT, 'assets'), dirs_exist_ok=True)
+# Tệp đặt ở gốc website (xác minh Google Search Console…)
+if os.path.isdir(os.path.join(ROOT, 'content', 'root')):
+    shutil.copytree(os.path.join(ROOT, 'content', 'root'), OUT, dirs_exist_ok=True)
 # Ảnh bài cũ (WordPress magiwan.vn) lưu trong repo: magiwan.vn đã chuyển sang magiwan.com, không tải lại được
 if os.path.isdir(os.path.join(ROOT, 'content', 'wp-content')):
     shutil.copytree(os.path.join(ROOT, 'content', 'wp-content'), os.path.join(OUT, 'wp-content'), dirs_exist_ok=True)
@@ -894,7 +897,7 @@ _pages = []
 for _dp, _dn, _fn in os.walk(OUT):
     _dn[:] = [x for x in _dn if x not in ('assets', 'wp-content', 'en')]
     for _f in _fn:
-        if _f.endswith('.html'): _pages.append(os.path.relpath(os.path.join(_dp, _f), OUT).replace(os.sep, '/'))
+        if _f.endswith('.html') and not (_dp == OUT and _f.startswith('google')): _pages.append(os.path.relpath(os.path.join(_dp, _f), OUT).replace(os.sep, '/'))
 _EN_URLS = {}   # url VI -> url EN (chỉ trang có bản tiếng Anh thật)
 _HAS_EN = lambda h: 'class="lang-en"' in h
 _LANG_PAGES = {'', 'lien-he/'}  # trang không có khối lang-en nhưng giao diện đã dịch đủ bằng từ điển
