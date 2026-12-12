@@ -358,11 +358,19 @@ def footer(r, cta=True):
   <li><a href="tel:{HOT_RAW}" style="color:var(--orange-l);font-weight:700">Hotline {HOT}</a></li>
   <li><a href="mailto:contact@magiwan.com">contact@magiwan.com</a></li></ul></div>
 </div>
-<div class="ftr-bot"><span>© 2003–{YEAR} Công ty TNHH A.D.A – Magiwan. Bảo lưu mọi quyền.</span><span>Magiwan · Wireless World</span></div>
+<div class="ftr-bot"><span>© 2003–{YEAR} Công ty TNHH A.D.A – Magiwan. Bảo lưu mọi quyền.</span><span>Website dùng Google Analytics để thống kê lượt truy cập.</span><span>Magiwan · Wireless World</span></div>
 </div></footer>
 <button class="totop" aria-label="Lên đầu trang">↑</button>
 <div class="search-ov" role="dialog" aria-label="Tìm kiếm"><div class="search-box"><input type="search" placeholder="Tìm sản phẩm, giải pháp, bài viết…" aria-label="Từ khóa"><div class="search-res"></div></div></div>
 <script src="{r}assets/js/magiwan.js?v={ASSET_V}" defer></script>'''
+
+# Thẻ Google (GA4 tài sản "Magiwan – magiwan.com", luồng web magiwan.com)
+GA_TAG = '''<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KQF29H9G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>'''
 
 def page(path, title, body, active='', desc='', depth=None, og=None, cta=True):
     depth = path.count('/') if depth is None else depth
@@ -372,6 +380,7 @@ def page(path, title, body, active='', desc='', depth=None, og=None, cta=True):
     full = f'''<!DOCTYPE html>
 <html lang="vi" data-root="{r}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+{GA_TAG}
 <title>{esc(title)}</title><meta name="description" content="{desc}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{desc}"><meta property="og:site_name" content="Magiwan">
 {f'<meta property="og:image" content="{r}{og}">' if og else ''}
@@ -713,6 +722,7 @@ print('built', len(posts), 'posts', len(cats), 'cats')
 # ---------------- Gộp chuỗi tiếng Anh bổ sung vào i18n-en.js ----------------
 _ip = os.path.join(OUT, 'assets', 'js', 'i18n-en.js')
 EN_EXTRA_SEO = {
+ 'Website dùng Google Analytics để thống kê lượt truy cập.': 'This website uses Google Analytics to measure visits.',
  'Thiết bị giám sát hành trình, camera AI | Magiwan': 'Vehicle trackers and AI cameras | Magiwan',
  'Magiwan (A.D.A, từ 2003): thiết bị giám sát hành trình, camera AI theo Nghị định 319/2026, giám sát nhiệt độ, nhiên liệu, phần mềm DragonFly.': 'Magiwan (A.D.A, since 2003): vehicle trackers and AI cameras for Decree 319/2026, temperature and fuel monitoring, and DragonFly fleet management software.',
  'Giám sát hành trình và': 'Vehicle tracking and', 'camera AI': 'AI cameras', 'cho đội xe': 'for your fleet',
