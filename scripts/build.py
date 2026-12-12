@@ -491,6 +491,7 @@ def related_box(p, n=4):
     if len(rs) < 2: return ''
     return '<section class="relposts"><h2>Bài viết liên quan</h2><ul>' + ''.join(f'<li><a href="{{{{R}}}}{q["url"]}">{esc(q["title_t"])}</a></li>' for q in rs) + '</ul></section>'
 EN_EXTRA['Bài viết liên quan'] = 'Related articles'
+EN_EXTRA.update({'Giờ làm việc:': 'Office hours:', 'Thứ Hai – Thứ Sáu 8:00–12:00, 13:00–17:00 · Thứ Bảy 8:00–12:00 · Chủ Nhật nghỉ': 'Monday – Friday 8:00–12:00, 13:00–17:00 · Saturday 8:00–12:00 · Closed on Sunday'})
 for i, p in enumerate(posts):
     body_html = clean(p['content']['rendered'])
     p['clean'] = body_html
@@ -653,7 +654,7 @@ body = f'''<section class="dark lines phero sm"><div class="wrap">{crumbs([('Li�
 </div>
 <div class="loc">
 <div class="loc-list">
-<div class="loc-head"><span class="eyebrow">Văn phòng</span><h2>Hệ thống văn phòng Magiwan</h2><p>Chọn một văn phòng để xem vị trí trên bản đồ.</p></div>
+<div class="loc-head"><span class="eyebrow">Văn phòng</span><h2>Hệ thống văn phòng Magiwan</h2><p>Chọn một văn phòng để xem vị trí trên bản đồ.</p><p class="hours"><strong>Giờ làm việc:</strong> Thứ Hai – Thứ Sáu 8:00–12:00, 13:00–17:00 · Thứ Bảy 8:00–12:00 · Chủ Nhật nghỉ</p></div>
 <div class="office main rv on" id="tru-so" data-map="{MAPQ['tru-so']}" data-label="Trụ sở chính – TP.HCM" tabindex="0" role="button" aria-pressed="true"><span class="oi">{ic("pin")}</span><span class="ob"><span class="tag">Trụ sở chính</span><h3>Công ty TNHH A.D.A</h3><span class="addr">106-108 Thống Nhất, P. Phú Thọ Hoà, TP.HCM</span></span><span class="mapbtn">Xem bản đồ</span></div>
 <div class="office rv" id="ha-noi" data-map="{MAPQ['ha-noi']}" data-label="Chi nhánh Hà Nội" tabindex="0" role="button" aria-pressed="false"><span class="oi">{ic("pin")}</span><span class="ob"><span class="tag">Chi nhánh</span><h3>Hà Nội</h3><span class="addr">28 Ngõ 210 Hoàng Quốc Việt, P. Nghĩa Đô, TP. Hà Nội</span></span><span class="mapbtn">Xem bản đồ</span></div>
 <div class="office rv" id="da-nang" data-map="{MAPQ['da-nang']}" data-label="Chi nhánh Đà Nẵng" tabindex="0" role="button" aria-pressed="false"><span class="oi">{ic("pin")}</span><span class="ob"><span class="tag">Chi nhánh</span><h3>Đà Nẵng</h3><span class="addr">39 Nguyễn Khoái, P. Hoà Cường, TP. Đà Nẵng</span></span><span class="mapbtn">Xem bản đồ</span></div>
@@ -851,13 +852,20 @@ def _seo_title(t, n=60):
     if len(t) > n and t.endswith(' – Magiwan'): t = t[:-len(' – Magiwan')]
     if len(t) > n: t = t[:n - 1].rsplit(' ', 1)[0].rstrip(',.;:–-| ') + '…'
     return t
+# Giờ làm việc 3 văn phòng (12/2026): T2–T6 8:00–12:00, 13:00–17:00; T7 8:00–12:00; CN nghỉ
+_WD = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']
+OPEN_HRS = [{'@type': 'OpeningHoursSpecification', 'dayOfWeek': _WD, 'opens': '08:00', 'closes': '12:00'},
+            {'@type': 'OpeningHoursSpecification', 'dayOfWeek': _WD, 'opens': '13:00', 'closes': '17:00'},
+            {'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Saturday'], 'opens': '08:00', 'closes': '12:00'}]
 ORG = {'@type': 'Organization', '@id': SITE + '#org', 'name': 'Magiwan – Công ty TNHH A.D.A',
        'alternateName': ['Magiwan', 'A.D.A Company Limited', 'Asian Dragon Company Limited'], 'url': SITE,
        'logo': SITE + 'assets/img/logo-light.png', 'email': 'contact@magiwan.com', 'foundingDate': '2003-10-28',
        'contactPoint': [{'@type': 'ContactPoint', 'telephone': '+84-1900-6061', 'contactType': 'customer service',
                          'areaServed': 'VN', 'availableLanguage': ['Vietnamese', 'English']}],
        'department': [{'@type': 'LocalBusiness', 'name': 'Magiwan – ' + n, 'telephone': '+84-1900-6061', 'url': SITE + 'lien-he/',
-                       'address': {'@type': 'PostalAddress', 'streetAddress': a, 'addressLocality': c, 'addressCountry': 'VN'}}
+                       'email': 'contact@magiwan.com', 'image': SITE + 'assets/img/og-default.png',
+                       'address': {'@type': 'PostalAddress', 'streetAddress': a, 'addressLocality': c, 'addressCountry': 'VN'},
+                       'openingHoursSpecification': OPEN_HRS}
                       for n, a, c in (('Trụ sở TP.HCM', '106-108 Thống Nhất, P. Phú Thọ Hoà', 'TP. Hồ Chí Minh'),
                                       ('Chi nhánh Hà Nội', '28 Ngõ 210 Hoàng Quốc Việt, P. Nghĩa Đô', 'Hà Nội'),
                                       ('Chi nhánh Đà Nẵng', '39 Nguyễn Khoái, P. Hoà Cường', 'Đà Nẵng'))]}
@@ -1024,6 +1032,29 @@ TITLE_FIX = {
  'gian-sat-nhien-lieu-bang-cam-bien-luu-luong/': 'Giám sát nhiên liệu xe công trình bằng lưu lượng kế – Magiwan',
 }
 
+def _faq_ld(root, lang):
+    """FAQPage từ bài hỏi đáp: câu hỏi = H1 + 'Trả lời ngắn', và các H2 kết thúc bằng '?'."""
+    if root is None: return None
+    lab = 'Short answer' if lang == 'en' else 'Trả lời ngắn'
+    bq = next((b for b in root.find_all('blockquote') if lab.lower() in b.get_text(' ').lower()[:40]), None)
+    if bq is None: return None
+    qa = []
+    h1 = root.find('h1') or (root.find_parent('html') or root).find('h1')
+    a0 = re.sub(r'^\s*' + lab + r'\s*:\s*', '', ' '.join(bq.get_text(' ').split()), flags=re.I)
+    if h1: qa.append((' '.join(h1.get_text(' ').split()), a0))
+    for h in root.find_all('h2'):
+        q = ' '.join(h.get_text(' ').split())
+        if not q.endswith('?'): continue
+        parts = []
+        for sib in h.find_next_siblings():
+            if sib.name in ('h2', 'h1'): break
+            if sib.name in ('p', 'ul', 'ol', 'table', 'blockquote'): parts.append(' '.join(sib.get_text(' ').split()))
+        a = ' '.join(parts).strip()
+        if a: qa.append((q, a[:900]))
+    if not qa: return None
+    return {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': lang,
+            'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in qa]}
+
 def _head_seo(soup, url, lang, title, desc, og_img, kind, alts, extra_ld, robots=None):
     head = soup.head
     for t in head.find_all(['link'], rel=['canonical', 'alternate']): t.decompose()
@@ -1183,6 +1214,8 @@ for _rp in sorted(_pages):
                     vu = it['item'][len(SITE):]
                     if vu in _EN_URLS: it['item'] = SITE + _EN_URLS[vu]
             _lds_en.append(cb)
+        _fq = _faq_ld(en.select_one('.lang-en') or en.body, 'en')
+        if _fq: _lds_en.append(_fq)
         _head_seo(en, _EN_URLS[_u], 'en', _t_en, _d_en, _ogp, _kind, _alts, _lds_en)
         efp = os.path.join(OUT, 'en', _rp); os.makedirs(os.path.dirname(efp), exist_ok=True)
         open(efp, 'w').write(str(en))
@@ -1194,6 +1227,8 @@ for _rp in sorted(_pages):
     _lds_vi = _lds('vi', _u, _title, _d_vi)
     cb = _crumb_ld(soup, _dir, 'vi')
     if cb: _lds_vi.append(cb)
+    _fq = _faq_ld(soup.select_one('article.prose') or soup.body, 'vi')
+    if _fq: _lds_vi.append(_fq)
     _head_seo(soup, _u, 'vi', _title, _d_vi, _ogp, _kind, _alts, _lds_vi, _robots)
     open(_fp, 'w').write(str(soup))
     if _robots: continue
