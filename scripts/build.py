@@ -30,6 +30,12 @@ def _ascii_slug(sl):
 for _p in posts:
     if '%' in _p['slug']:
         _n = _ascii_slug(_p['slug']); OLD_SLUG[urllib.parse.unquote(_p['slug'])] = _n; _p['slug'] = _n
+# Bài cũ đã rà soát (12/2026, content/old_posts.json): ghi chú pháp lý đầu bài, link xem thêm cuối bài, không cho Google lập chỉ mục
+_op = os.path.join(ROOT, 'content', 'old_posts.json')
+OLD_POSTS = json.load(open(_op)) if os.path.isfile(_op) else {}
+for _p in posts:
+    _o = OLD_POSTS.get(_p['slug'])
+    if _o: _p['content']['rendered'] = _o.get('top', '') + _p['content']['rendered'] + _o.get('bottom', '')
 
 # ---------------- Bài viết bổ sung (content/posts/<slug>/) ----------------
 # Bài mới viết trực tiếp trong repo, không qua WordPress: post.json + content.html + img/ (+ bản tương tác tuỳ chọn)
@@ -597,7 +603,9 @@ def alias(src, dst, title):
 for sl, dst in REDIRECTS.items():
     alias(sl + '/', dst + '/', by_slug[dst]['title_t'] if dst in by_slug else dst)
 for sl, dst in OLD_SLUG.items():  # URL cũ có dấu tổ hợp → slug ASCII mới
-    alias(sl + '/', dst + '/', by_slug[dst]['title_t'] if dst in by_slug else dst)
+    dst = REDIRECTS.get(dst, dst)
+    if dst in REMOVED or dst not in by_slug: continue
+    alias(sl + '/', dst + '/', by_slug[dst]['title_t'])
 for sl, dst in PAGE_MAP.items():
     if sl and '#' not in sl and dst and dst.rstrip('/') != sl:
         alias(sl + '/', dst, sl)
@@ -793,6 +801,7 @@ except Exception:
 OG_DEFAULT = 'assets/img/og-default.png'
 NOINDEX_CATS = {1, 60}  # Chuyên mục khác, Bản tin nội bộ: giữ trên web nhưng không cho Google lập chỉ mục (ngoài chủ đề)
 _NOINDEX_URLS = {p['url'].strip('/') + '/' for p in posts if p['categories'] and set(p['categories']) <= NOINDEX_CATS}
+_NOINDEX_URLS |= {k.strip('/') + '/' for k, v in OLD_POSTS.items() if v.get('noindex')}
 _NOINDEX_PREFIX = tuple(cat_url(c) for c in NOINDEX_CATS if c in cats)  # trang chuyên mục tương ứng (kể cả phân trang)
 _DESC_SEEN = set()
 _DUP = {}  # bài trùng tiêu đề (bản '-2' từ web cũ) -> bài gốc
