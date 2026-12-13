@@ -53,7 +53,8 @@ for _slug in sorted(os.listdir(CDIR)) if os.path.isdir(CDIR) else []:
                   'fm_local': (_m['slug'] + '/' + _m['featured']) if _m.get('featured') else None,
                   'full': _m.get('layout', 'full') == 'full', 'nolead': _m.get('lead') is False,  # bài viết trong repo: mặc định bỏ cột phải
                   'content_en': open(os.path.join(_d, 'content_en.html')).read() if os.path.isfile(os.path.join(_d, 'content_en.html')) else None,
-                  'title_en': _m.get('title_en'), 'excerpt_en': _m.get('excerpt_en')})
+                  'title_en': _m.get('title_en'), 'excerpt_en': _m.get('excerpt_en'),
+                  'draft': _m.get('draft') is True})  # bản nháp (luồng đăng bài qua Google Drive): có trang để duyệt, không liệt kê, không lập chỉ mục
     if os.path.isdir(os.path.join(_d, 'img')):
         shutil.copytree(os.path.join(_d, 'img'), os.path.join(OUT, _m['slug'], 'img'), dirs_exist_ok=True)
     if _m.get('interactive'):
@@ -499,7 +500,7 @@ def related_box(p, n=4):
     if p['slug'] in _NOIDX or OLD_POSTS.get(p['slug'], {}).get('bottom'): return ''
     cs = set(p['categories']); sc = []
     for q in posts:
-        if q is p or q['slug'] in _NOIDX: continue
+        if q is p or q['slug'] in _NOIDX or q.get('draft'): continue
         shared = cs & set(q['categories'])
         kw = sum(_idf(w) for w in p['_tok'] & q['_tok'])
         s1 = 2.5 * len(shared - {8, 42, 93, 94, 95, 106}) + 0.5 * len(shared) + kw
@@ -514,6 +515,8 @@ def related_box(p, n=4):
     return '<section class="relposts"><h2>Bài viết liên quan</h2><ul>' + ''.join(f'<li><a href="{{{{R}}}}{q["url"]}">{esc(q["title_t"])}</a></li>' for q in rs) + '</ul></section>'
 EN_EXTRA['Bài viết liên quan'] = 'Related articles'
 EN_EXTRA.update({'Giờ làm việc:': 'Office hours:', 'Thứ Hai – Thứ Sáu 8:00–12:00, 13:00–17:00 · Thứ Bảy 8:00–12:00 · Chủ Nhật nghỉ': 'Monday – Friday 8:00–12:00, 13:00–17:00 · Saturday 8:00–12:00 · Closed on Sunday'})
+_PUB = [q for q in posts if not q.get('draft')]; _PUB_I = {id(q): k for k, q in enumerate(_PUB)}
+DRAFT_BANNER = '<div class="mgw-draft" data-mgw-draft="1" style="background:#FDEBDD;border:2px dashed #EB7F2F;color:#383B3E;border-radius:10px;padding:12px 16px;margin:0 0 20px;font-weight:600">BẢN NHÁP – chưa xuất bản. Trang này không có trong danh sách bài, menu, tìm kiếm, sitemap và không cho Google lập chỉ mục; link chỉ dùng để duyệt bài.</div>'
 for i, p in enumerate(posts):
     body_html = clean(p['content']['rendered'])
     p['clean'] = body_html
@@ -525,15 +528,20 @@ for i, p in enumerate(posts):
         lead = f'<figure class="lead-img"><img src="{{{{R}}}}{esc(fu)}" alt="{esc(p["title_t"])}"></figure>'
     ch = cat_chain(p['pcat'])
     cr = [(cn(c['id']), cat_url(c['id'])) for c in ch] + [(p['title_t'][:60] + ('…' if len(p['title_t']) > 60 else ''), None)]
-    prv = posts[i + 1] if i + 1 < len(posts) else None; nxt = posts[i - 1] if i > 0 else None
+    _k = _PUB_I.get(id(p))
+    prv = _PUB[_k + 1] if _k is not None and _k + 1 < len(_PUB) else None; nxt = _PUB[_k - 1] if _k else None
     pn = '<div class="pn">' + (f'<a href="{{{{R}}}}{prv["url"]}"><small>← Bài trước</small>{esc(prv["title_t"])}</a>' if prv else '<span></span>') + (f'<a class="nx" href="{{{{R}}}}{nxt["url"]}"><small>Bài sau →</small>{esc(nxt["title_t"])}</a>' if nxt else '') + '</div>'
     catlinks = ' · '.join(f'<a href="{{{{R}}}}{cat_url(c)}">{esc(cn(c))}</a>' for c in p['categories'] if c in cats)
     body = f'''<section class="dark lines phero"><div class="wrap">{crumbs(cr)}
 <h1>{esc(p["title_t"])}</h1><div class="meta"><span>{vdate(p["date"])}</span><span>{catlinks}</span></div></div></section>
-<div class="wrap layout full"><article class="prose">{lead}{body_html if body_html else '<p><em>Nội dung bài viết đang được cập nhật.</em></p>'}
+<div class="wrap layout full"><article class="prose">{DRAFT_BANNER if p.get('draft') else ''}{lead}{body_html if body_html else '<p><em>Nội dung bài viết đang được cập nhật.</em></p>'}
 <div class="share"><span>Chia sẻ:</span><a href="https://www.facebook.com/sharer/sharer.php?u={SITE}{p["slug"]}/" target="_blank" rel="noopener">Facebook</a><a href="https://zalo.me/share?u={SITE}{p["slug"]}/" target="_blank" rel="noopener">Zalo</a><a href="mailto:?subject={urllib.parse.quote(p["title_t"])}&body={SITE}{p["slug"]}/">Email</a></div>
 {related_box(p)}{pn}</article></div>'''
     page(p['url'], f'{p["title_t"]} – Magiwan', body, top_section(p['pcat']), p['exc'], og=fm_url(p, 'large'))
+
+DRAFT_URLS = {q['url'] for q in posts if q.get('draft')}
+if DRAFT_URLS: print('draft pages:', ', '.join(sorted(DRAFT_URLS)))
+posts = [q for q in posts if not q.get('draft')]; by_slug = {q['slug']: q for q in posts}
 
 # ---------------- Trang riêng trong repo (content/pages/<slug>/) ----------------
 PDIR = os.path.join(ROOT, 'content', 'pages')
@@ -864,6 +872,7 @@ OG_DEFAULT = 'assets/img/og-default.png'
 NOINDEX_CATS = {1, 60}  # Chuyên mục khác, Bản tin nội bộ: giữ trên web nhưng không cho Google lập chỉ mục (ngoài chủ đề)
 _NOINDEX_URLS = {p['url'].strip('/') + '/' for p in posts if p['categories'] and set(p['categories']) <= NOINDEX_CATS and p['slug'] not in EX_MERGED}
 _NOINDEX_URLS |= {k.strip('/') + '/' for k, v in OLD_POSTS.items() if v.get('noindex')}
+_NOINDEX_URLS |= DRAFT_URLS
 _NOINDEX_PREFIX = tuple(cat_url(c) for c in NOINDEX_CATS if c in cats)  # trang chuyên mục tương ứng (kể cả phân trang)
 _DESC_SEEN = set()
 _DUP = {}  # bài trùng tiêu đề (bản '-2' từ web cũ) -> bài gốc
@@ -1312,7 +1321,7 @@ for _rp in sorted(_pages):
             _lds_en.append(cb)
         _fq = _faq_ld(en.select_one('.lang-en') or en.body, 'en')
         if _fq: _lds_en.append(_fq)
-        _head_seo(en, _EN_URLS[_u], 'en', _t_en, _d_en, _ogp, _kind, _alts, _lds_en)
+        _head_seo(en, _EN_URLS[_u], 'en', _t_en, _d_en, _ogp, _kind, _alts, _lds_en, 'noindex,nofollow' if _u in DRAFT_URLS else None)
         efp = os.path.join(OUT, 'en', _rp); os.makedirs(os.path.dirname(efp), exist_ok=True)
         open(efp, 'w').write(str(en))
         # bản tiếng Việt: bỏ khối tiếng Anh ẩn (đã có URL riêng)
