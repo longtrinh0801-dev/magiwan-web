@@ -1,0 +1,13 @@
+{
+ "id": 9999901,
+ "slug": "test-luong-dang-bai-drive",
+ "date": "2026-12-14T09:00:00",
+ "title": "[TEST] Đăng bài magiwan.com từ Google Drive – không xuất bản",
+ "excerpt": "Bài thử luồng đăng bài tự động qua Google Drive. Chỉ dùng để kiểm tra bản nháp, sẽ huỷ sau khi kiểm tra.",
+ "categories": [
+  8
+ ],
+ "featured": "img/anh-dai-dien.webp",
+ "lead": false,
+ "draft": true
+}
