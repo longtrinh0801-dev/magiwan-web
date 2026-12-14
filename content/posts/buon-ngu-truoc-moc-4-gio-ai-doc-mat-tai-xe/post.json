@@ -9,7 +9,8 @@
   332,
   69
  ],
- "featured": "img/anh-dai-dien.jpg",
+ "featured": "img/anh-dai-dien.svg",
+ "og": "img/anh-dai-dien.jpg",
  "lead": false,
  "title_en": "Drowsiness before the 4-hour mark: how AI reads driver eyes",
  "excerpt_en": "Vietnam caps continuous driving at 4 hours, yet drowsiness can set in earlier. New DMS cameras read blinking, eye closure and head nods to warn sooner.",
