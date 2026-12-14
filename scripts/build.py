@@ -51,6 +51,7 @@ for _slug in sorted(os.listdir(CDIR)) if os.path.isdir(CDIR) else []:
                   'title': {'rendered': html.escape(_m['title'])}, 'excerpt': {'rendered': html.escape(_m.get('excerpt', ''))},
                   'content': {'rendered': open(os.path.join(_d, 'content.html')).read()},
                   'fm_local': (_m['slug'] + '/' + _m['featured']) if _m.get('featured') else None,
+                  'og_local': (_m['slug'] + '/' + _m['og']) if _m.get('og') else None,  # ảnh chia sẻ riêng (JPG/PNG) khi featured là SVG động
                   'full': _m.get('layout', 'full') == 'full', 'nolead': _m.get('lead') is False,  # bài viết trong repo: mặc định bỏ cột phải
                   'content_en': open(os.path.join(_d, 'content_en.html')).read() if os.path.isfile(os.path.join(_d, 'content_en.html')) else None,
                   'title_en': _m.get('title_en'), 'excerpt_en': _m.get('excerpt_en'),
@@ -537,7 +538,7 @@ for i, p in enumerate(posts):
 <div class="wrap layout full"><article class="prose">{DRAFT_BANNER if p.get('draft') else ''}{lead}{body_html if body_html else '<p><em>Nội dung bài viết đang được cập nhật.</em></p>'}
 <div class="share"><span>Chia sẻ:</span><a href="https://www.facebook.com/sharer/sharer.php?u={SITE}{p["slug"]}/" target="_blank" rel="noopener">Facebook</a><a href="https://zalo.me/share?u={SITE}{p["slug"]}/" target="_blank" rel="noopener">Zalo</a><a href="mailto:?subject={urllib.parse.quote(p["title_t"])}&body={SITE}{p["slug"]}/">Email</a></div>
 {related_box(p)}{pn}</article></div>'''
-    page(p['url'], f'{p["title_t"]} – Magiwan', body, top_section(p['pcat']), p['exc'], og=fm_url(p, 'large'))
+    page(p['url'], f'{p["title_t"]} – Magiwan', body, top_section(p['pcat']), p['exc'], og=p.get('og_local') or fm_url(p, 'large'))
 
 DRAFT_URLS = {q['url'] for q in posts if q.get('draft')}
 if DRAFT_URLS: print('draft pages:', ', '.join(sorted(DRAFT_URLS)))
@@ -586,7 +587,7 @@ def listing(base, title, plist, active, crumb, intro='', chips='', subcats='', e
         chunk = plist[(n - 1) * PER: n * PER]
         grid = ''.join(card(p) for p in chunk) or '<p>Chưa có bài viết trong chuyên mục này.</p>'
         path = base + (f'page/{n}/' if n > 1 else '')
-        body = f'''<section class="dark lines phero"><div class="wrap">{crumbs(crumb)}<span class="eyebrow" style="margin-top:18px">{esc(eyebrow)}</span>
+        body = f'''<section class="dark lines phero cat"><div class="wrap">{crumbs(crumb)}<span class="eyebrow" style="margin-top:18px">{esc(eyebrow)}</span>
 <h1>{esc(title)}{f" <span style='color:var(--txt-d2);font-weight:500;font-size:.5em'>– trang {n}</span>" if n > 1 else ''}</h1>
 {f'<p class="muted" style="max-width:680px;margin:0">{esc(intro)}</p>' if intro else ''}<div class="meta" style="margin-top:12px"><span>{len(plist)} bài viết</span></div>{chips}</div></section>
 <div class="wrap list-wrap">{subcats if n == 1 else ''}<div class="cards">{grid}</div>{pager(base, n, total)}</div>'''
