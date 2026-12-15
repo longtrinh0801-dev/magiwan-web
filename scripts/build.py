@@ -355,26 +355,18 @@ def footer(r, cta=True):
 </div></section>''' if cta else ''
     return cta_h + f'''<footer class="ftr" style="margin-top:{24 if cta else 32}px"><div class="wrap">
 <div class="ftr-top">
- <div><img class="lg" src="{r}assets/img/logo-white.png" alt="Magiwan – Wireless World" width="228" height="44" loading="lazy">
+ <div class="ftr-brand">
+  <div class="ftr-id"><img class="lg" src="{r}assets/img/logo-white.png" alt="Magiwan – Wireless World" width="228" height="44" loading="lazy">
+   <div class="ftr-co"><b>Công ty TNHH A.D.A</b><span>Asian Dragon Co., Ltd</span></div></div>
   <p class="tagline">Phát triển cộng đồng bằng giải pháp không dây.</p>
-  <p>Công ty TNHH A.D.A (Asian Dragon Company Limited) – thành lập từ năm 2003.</p>
-  <div class="soc"><a href="https://www.facebook.com/magiwan.ada" target="_blank" rel="noopener" aria-label="Facebook">{s("fb")}</a><a href="{ZALO_URL}" target="_blank" rel="noopener" aria-label="Zalo 0906 997 565">{s("zl")}</a></div>
+  <div class="ftr-row"><div class="soc"><a href="https://www.facebook.com/magiwan.ada" target="_blank" rel="noopener" aria-label="Facebook">{s("fb")}</a><a href="{ZALO_URL}" target="_blank" rel="noopener" aria-label="Zalo 0906 997 565">{s("zl")}</a></div>
+   <div class="ftr-eco"><a href="https://v4.adagps.com/" target="_blank" rel="noopener">v4.adagps.com</a><a href="https://www.adstechnology.vn/" target="_blank" rel="noopener">adstechnology.vn</a></div></div>
  </div>
- <div><h5>Giải pháp & Sản phẩm</h5><ul>
-  <li><a href="{r}{HUB}/">Theo loại phương tiện</a></li><li><a href="{r}{cat_url(98)}">Theo chức năng</a></li>
-  <li><a href="{r}{cat_url(336)}">Camera hành trình 4G/GPS</a></li><li><a href="{r}{cat_url(344)}">Giám sát nhiệt độ, độ ẩm</a></li>
-  <li><a href="{r}{cat_url(100)}">Thiết bị GSHT – GPS Tracker</a></li><li><a href="{r}{cat_url(95)}">Phần mềm</a></li></ul></div>
- <div><h5>Công ty</h5><ul>
-  <li><a href="{r}gioi-thieu/">Giới thiệu</a></li><li><a href="{r}{cat_url(110)}">Văn hóa</a></li><li><a href="{r}{cat_url(109)}">Sự kiện</a></li>
-  <li><a href="{r}tin-tuc/">Tin tức</a></li><li><a href="{r}{cat_url(91)}">Tuyển dụng</a></li></ul>
-  <h5 style="margin-top:26px">Hệ sinh thái</h5><ul>
-  <li><a href="https://v4.adagps.com/" target="_blank" rel="noopener">v4.adagps.com</a></li><li><a href="https://www.adstechnology.vn/" target="_blank" rel="noopener">adstechnology.vn</a></li></ul></div>
- <div><h5>Liên hệ</h5><ul>
+ <ul class="ftr-ct">
   <li><b style="color:#fff">Trụ sở:</b> 106-108 Thống Nhất, P. Phú Thọ Hoà, TP.HCM</li>
   <li><b style="color:#fff">Hà Nội:</b> 28 Ngõ 210 Hoàng Quốc Việt, P. Nghĩa Đô, TP. Hà Nội</li>
   <li><b style="color:#fff">Đà Nẵng:</b> 39 Nguyễn Khoái, P. Hoà Cường, TP. Đà Nẵng</li>
-  <li><a href="tel:{HOT_RAW}" style="color:var(--orange-l);font-weight:700">Hotline {HOT}</a></li>
-  <li><a href="mailto:contact@magiwan.com">contact@magiwan.com</a></li></ul></div>
+  <li><a href="tel:{HOT_RAW}" style="color:var(--orange-l);font-weight:700">Hotline {HOT}</a><span class="sep">·</span><a href="mailto:contact@magiwan.com">contact@magiwan.com</a></li></ul>
 </div>
 <div class="ftr-bot"><span>© 2003–{YEAR} Công ty TNHH A.D.A – Magiwan. Bảo lưu mọi quyền.</span><span>Website dùng Google Analytics để thống kê lượt truy cập.</span><span>Magiwan · Wireless World</span></div>
 </div></footer>
