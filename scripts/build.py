@@ -10,6 +10,35 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(ROOT, os.environ.get('DATA', 'data')); OUT = os.path.join(ROOT, os.environ.get('OUT', 'public'))
 os.makedirs(OUT, exist_ok=True)
 shutil.copytree(os.path.join(ROOT, 'assets'), os.path.join(OUT, 'assets'), dirs_exist_ok=True)
+
+def _hero_bus():
+    """Ảnh hero trang chủ (12/2026): cắt xe khách từ ảnh bìa bài NĐ 319, tách nền sáng -> assets/img/hero-bus.webp"""
+    dst = os.path.join(OUT, 'assets', 'img', 'hero-bus.webp')
+    src = os.path.join(ROOT, 'content', 'posts', 'giai-phap-quan-ly-phuong-tien-nghi-dinh-319-2026', 'img', '01_anh_bia.png')
+    if os.path.isfile(dst) or not os.path.isfile(src): return
+    try:
+        from PIL import Image as _I, ImageFilter as _F
+        from collections import deque
+        c = _I.open(src).convert('RGB').crop((1160, 240, 2340, 1000)); w, h = c.size
+        s = 4; sm = c.resize((w // s, h // s)); W, H = sm.size; px = sm.load()
+        bg = [[False] * W for _ in range(H)]; q = deque()
+        for x in range(W): q += [(0, x), (H - 1, x)]
+        for y in range(H): q += [(y, 0), (y, W - 1)]
+        for y, x in q: bg[y][x] = True
+        while q:
+            y, x = q.popleft(); a0 = px[x, y]
+            for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                if 0 <= ny < H and 0 <= nx < W and not bg[ny][nx]:
+                    b0 = px[nx, ny]
+                    if abs(b0[0] - a0[0]) + abs(b0[1] - a0[1]) + abs(b0[2] - a0[2]) <= 9 and sum(b0) > 600:
+                        bg[ny][nx] = True; q.append((ny, nx))
+        m = _I.new('L', (W, H)); m.putdata([0 if bg[y][x] else 255 for y in range(H) for x in range(W)])
+        m = m.resize((w, h), _I.BILINEAR).filter(_F.MaxFilter(5)).filter(_F.GaussianBlur(6))
+        o = c.convert('RGBA'); o.putalpha(m); o = o.crop(m.point(lambda v: 255 if v > 20 else 0).getbbox())
+        o = o.resize((960, round(960 * o.size[1] / o.size[0])), _I.LANCZOS)
+        o.save(dst, 'WEBP', quality=82, method=6)
+    except Exception as e: print('hero-bus:', e)
+_hero_bus()
 # Tệp đặt ở gốc website (xác minh Google Search Console…)
 if os.path.isdir(os.path.join(ROOT, 'content', 'root')):
     shutil.copytree(os.path.join(ROOT, 'content', 'root'), OUT, dirs_exist_ok=True)
@@ -351,7 +380,7 @@ def footer(r, cta=True):
     s = lambda k: f'<svg viewBox="0 0 24 24">{SOC[k]}</svg>'
     cta_h = f'''<section class="sec-sm" style="padding-top:24px;padding-bottom:0"><div class="wrap">
 <div class="cta-band rv"><div><span class="eyebrow">Tư vấn giải pháp</span><h2>Cần giải pháp giám sát cho đội xe, kho lạnh hay dự án IoT?</h2><p>Đội ngũ kỹ thuật Magiwan tư vấn, khảo sát và đề xuất cấu hình phù hợp với quy định và ngân sách của doanh nghiệp.</p></div>
-<div class="act"><a class="tel" href="tel:{HOT_RAW}">{HOT}</a><a class="btn btn-p arrow" href="{r}lien-he/">Gửi yêu cầu tư vấn</a></div></div>
+<div class="act"><a class="tel" href="tel:{HOT_RAW}">{HOT}</a><a class="btn btn-p arrow" href="{r}lien-he/#bao-gia">Gửi yêu cầu báo giá</a></div></div>
 </div></section>''' if cta else ''
     return cta_h + f'''<footer class="ftr" style="margin-top:{24 if cta else 32}px"><div class="wrap">
 <div class="ftr-top">
@@ -371,6 +400,7 @@ def footer(r, cta=True):
 <div class="ftr-bot"><span>© 2003–{YEAR} Công ty TNHH A.D.A – Magiwan. Bảo lưu mọi quyền.</span><span>Website dùng Google Analytics để thống kê lượt truy cập.</span><span>Magiwan · Wireless World</span></div>
 </div></footer>
 <button class="totop" aria-label="Lên đầu trang">↑</button>
+<nav class="mbar" aria-label="Liên hệ nhanh"><a href="tel:{HOT_RAW}" data-ev="click_call">{ic("phone")}<span>Gọi {HOT}</span></a><a href="{ZALO_URL}" target="_blank" rel="noopener" data-ev="click_zalo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{SOC["zl"]}</svg><span>Zalo</span></a><a class="q" href="{r}lien-he/#bao-gia" data-ev="click_quote">{ic("news")}<span>Báo giá</span></a></nav>
 <div class="search-ov" role="dialog" aria-label="Tìm kiếm"><div class="search-box"><input type="search" placeholder="Tìm sản phẩm, giải pháp, bài viết…" aria-label="Từ khóa"><div class="search-res"></div></div></div>
 <script src="{r}assets/js/magiwan.js?v={ASSET_V}" defer></script>'''
 
@@ -666,6 +696,35 @@ for _c, _to in MERGED_CATS.items():  # URL chuyên mục đã gộp → chuyên 
 for _c in HIDDEN_CATS & {107}:  # URL chuyên mục cũ chuyển về trang Giới thiệu
     if _c in cats: alias(cat_url(_c), 'gioi-thieu/', 'Giới thiệu')
 
+# ---------------- Form báo giá (12/2026) ----------------
+# LEAD_ENDPOINT: URL web app Apps Script ghi vào Google Sheet "Magiwan – Yêu cầu báo giá". Để trống: form mở email gửi contact@magiwan.com.
+LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzrTC4T4eAU4N-OFMhVky_UTp7VONS0ChPc7AtherAwBhAIw2I0Kx8h4c_uRc0GW0IeOw/exec'
+def lead_form(tag='section', cls='sec bg-soft'):
+    opt = lambda xs: ''.join(f'<option>{esc(x)}</option>' for x in xs)
+    veh_o = opt(['Xe khách trên 29 chỗ, xe giường nằm', 'Xe khách 8–29 chỗ, limousine', 'Xe tải hàng hoá', 'Xe đầu kéo, container', 'Taxi, xe công nghệ dưới 8 chỗ', 'Xe nội bộ, cứu thương, cứu hộ', 'Xe công trình, xe bồn', 'Kho lạnh, chuỗi lạnh', 'Khác'])
+    qty_o = opt(['1–5 xe', '6–20 xe', '21–50 xe', '51–200 xe', 'Trên 200 xe'])
+    need_o = opt(['Lắp mới theo Nghị định 319/2026', 'Nâng cấp thiết bị đang dùng', 'Giám sát nhiệt độ, độ ẩm', 'Giám sát nhiên liệu', 'Phần mềm DragonFly', 'Khác'])
+    return f'''<{tag} class="{cls} lead-sec" id="bao-gia"><div class="wrap"><div class="lead-grid">
+<div class="lead-intro"><span class="eyebrow">Báo giá theo loại xe</span><h2>Nhận cấu hình và báo giá cho đội xe của bạn</h2>
+<p>Cho Magiwan biết loại xe, số lượng và nhu cầu. Kỹ sư của chúng tôi sẽ liên hệ lại để tư vấn cấu hình đúng quy định và phù hợp ngân sách.</p>
+<ul class="lead-ul"><li>Cấu hình theo từng mốc của Nghị định 319/2026</li><li>Thiết bị, phần mềm DragonFly và lắp đặt tại TP.HCM, Hà Nội, Đà Nẵng</li><li>Cần gấp? Gọi <a href="tel:{HOT_RAW}">{HOT}</a> hoặc Zalo <a href="{ZALO_URL}" target="_blank" rel="noopener">{ZALO}</a></li></ul></div>
+<form class="lead-form" novalidate data-endpoint="{LEAD_ENDPOINT}">
+<div class="lf2"><label>Họ và tên<input name="name" autocomplete="name" placeholder="Nguyễn Văn A"></label>
+<label><span>Số điện thoại <b>*</b></span><input name="phone" type="tel" autocomplete="tel" required placeholder="09xx xxx xxx"></label></div>
+<div class="lf2"><label>Công ty, nhà xe<input name="company" autocomplete="organization" placeholder="Tên doanh nghiệp (nếu có)"></label>
+<label>Tỉnh, thành phố<input name="province" placeholder="TP.HCM"></label></div>
+<div class="lf2"><label>Loại phương tiện<select name="vehicle">{veh_o}</select></label>
+<label>Số lượng<select name="qty">{qty_o}</select></label></div>
+<label>Nhu cầu<select name="need">{need_o}</select></label>
+<label>Ghi chú<textarea name="note" rows="3" placeholder="Thiết bị đang dùng, thời điểm cần lắp, yêu cầu khác…"></textarea></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="lf-ok"><input type="checkbox" name="consent" required> <span>Tôi đồng ý để Magiwan (Công ty TNHH A.D.A) dùng thông tin trên để liên hệ tư vấn, báo giá.</span></label>
+<button class="btn btn-p arrow" type="submit">Gửi yêu cầu báo giá</button>
+<p class="lf-msg" role="status" aria-live="polite"></p>
+</form></div></div></{tag}>'''
+LEAD_FORM = lead_form()
+LEAD_FORM_C = lead_form('div', 'lead-c')
+
 # ---------------- Liên hệ ----------------
 MAIL_I = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
 MAPQ = {k: 'https://www.google.com/maps?q=' + urllib.parse.quote(v) + '&output=embed' for k, v in {'tru-so': '106-108 Thống Nhất, Phú Thọ Hòa, Tân Phú, TP. Hồ Chí Minh', 'ha-noi': '28 Ngõ 210 Hoàng Quốc Việt, Nghĩa Đô, Hà Nội', 'da-nang': '39 Nguyễn Khoái, Hòa Cường, Đà Nẵng'}.items()}
@@ -680,6 +739,7 @@ body = f'''<section class="dark lines phero sm"><div class="wrap">{crumbs([('Li�
 <a class="qc" href="mailto:contact@magiwan.com"><span class="qi">{MAIL_I}</span><span><b>contact@magiwan.com</b><small>Gửi yêu cầu báo giá, tư vấn</small></span></a>
 <a class="qc" href="https://www.facebook.com/magiwan.ada" target="_blank" rel="noopener"><span class="qi">{SOCI("fb")}</span><span><b>Facebook Magiwan</b><small>Cập nhật hoạt động và sản phẩm mới</small></span></a>
 </div>
+{LEAD_FORM_C}
 <div class="loc">
 <div class="loc-list">
 <div class="loc-head"><span class="eyebrow">Văn phòng</span><h2>Hệ thống văn phòng Magiwan</h2><p>Chọn một văn phòng để xem vị trí trên bản đồ.</p><p class="hours"><strong>Giờ làm việc:</strong> Thứ Hai – Thứ Sáu 8:00–12:00, 13:00–17:00 · Thứ Bảy 8:00–12:00 · Chủ Nhật nghỉ</p></div>
@@ -712,44 +772,47 @@ body = f'''<section class="dark lines phero" style="padding-bottom:96px"><div cl
 page('dich-vu/', 'Sản phẩm, phần mềm & dịch vụ – Magiwan', body, 'Dịch vụ')
 
 # ---------------- Trang chủ ----------------
+cards_home = ''.join(gcard(a, b, c, d, f'0{i+1}', e) for i, (a, b, c, d, e) in enumerate(SERV[:4]))
+def cut(t, n):
+    return t if len(t) <= n else t[:n].rsplit(' ', 1)[0].rstrip(',;:–-') + '…'
+
 def tile(cid):
     n = sum(1 for q in posts if set(q['categories']) & descendants(cid))
     return f'<a class="tile rv" href="{{{{R}}}}{cat_url(cid)}">{ic(CAT_ICON.get(cid, "grid"), "ic")}<div><h3>{esc(cn(cid))}</h3><span>{n} sản phẩm & bài viết</span></div></a>'
 prod_tiles = ''.join(tile(c) for c in (336, 345, 344, 100, 101, 102, 103, 95) if c in cats)
 veh = [p for p in posts if 99 in p['categories']]
 func = [p for p in posts if 98 in p['categories']]
-sol_cards = ''.join(f'<a class="gcard rv" href="{{{{R}}}}{p["url"]}"><span class="ic">{ic("track" if i % 2 == 0 else "route")}</span><h3>{esc(p["title_t"])}</h3><p>{esc(p["exc"][:140])}</p><span class="more">Xem giải pháp →</span></a>' for i, p in enumerate(veh[:6]))
+sol_cards = ''.join(f'<a class="gcard rv" href="{{{{R}}}}{p["url"]}"><span class="ic">{ic("track" if i % 2 == 0 else "route")}</span><h3>{esc(p["title_t"])}</h3><p>{esc(cut(p["exc"], 140))}</p><span class="more">Xem giải pháp →</span></a>' for i, p in enumerate(veh[:6]))
 latest = [p for p in posts if set(p['categories']) & descendants(8)][:6]
-sp = [p for p in posts if set(p['categories']) & descendants(94)][:4]
+sp = [p for p in posts if set(p['categories']) & descendants(94) and p['date'][:4] >= '2023'][:4]
 n_posts = len(posts); n_prod = len([p for p in posts if set(p['categories']) & descendants(94)])
 body = f'''<section class="dark lines hero"><div class="wrap hg">
-<div><span class="pill"><b></b> Phát triển cộng đồng bằng giải pháp không dây</span>
+<div><span class="pill"><b></b> Sẵn sàng đáp ứng Nghị định 319/2026/NĐ-CP</span>
 <h1>Giám sát hành trình và <em>camera AI</em> cho đội xe</h1>
 <p class="lead">Camera hành trình 4G/GPS, thiết bị giám sát hành trình, giám sát nhiệt độ – độ ẩm và dịch vụ giám sát phương tiện DragonFly. Một đối tác cho toàn bộ đội xe và tài sản di động của bạn.</p>
-<div class="ctas"><a class="btn btn-p arrow" href="{{{{R}}}}lien-he/">Nhận tư vấn giải pháp</a><a class="btn btn-g" href="{{{{R}}}}{cat_url(94)}">Xem sản phẩm</a></div></div>
-<div class="hero-art" aria-hidden="true"><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="core"></span><span class="sig"></span><span class="sig s2"></span><img src="{{{{R}}}}assets/img/symbol.png" alt=""></div>
+<div class="ctas"><a class="btn btn-p arrow" href="#bao-gia">Nhận báo giá theo loại xe</a><a class="btn btn-g" href="{{{{R}}}}{cat_url(99)}">Xem giải pháp theo loại xe</a></div></div>
+<div class="hero-visual"><img src="{{{{R}}}}assets/img/hero-bus.webp" width="960" height="607" fetchpriority="high" alt="Xe khách lắp thiết bị giám sát hành trình, camera AI người lái và camera khoang khách Magiwan"></div>
 </div>
 <div class="wrap"><div class="trust">
 <div><b>2003</b><span>Năm thành lập Công ty TNHH A.D.A</span></div>
-<div><b>3<i>+</i></b><span>Văn phòng: TP.HCM, Hà Nội, Đà Nẵng</span></div>
-<div><b>{n_prod}<i>+</i></b><span>Sản phẩm & giải pháp đã giới thiệu</span></div>
-<div><b style="font-size:26px">{HOT}</b><span>Hotline tư vấn & hỗ trợ kỹ thuật</span></div>
+<div><b>6.000<i>+</i></b><span>Khách hàng trên toàn quốc</span></div>
+<div><b>100.000<i>+</i></b><span>Thuê bao dịch vụ cloud</span></div>
+<div><b>3</b><span>Văn phòng: TP.HCM, Hà Nội, Đà Nẵng</span></div>
 </div></div></section>
 
 <section class="sec" id="doi-tuong"><div class="wrap">
-<div class="sec-head"><div><span class="eyebrow">Bạn là ai?</span><h2>Lối tắt theo nhu cầu</h2></div><p>Chọn nhóm phù hợp để đến thẳng thông tin bạn cần – khách hàng doanh nghiệp, đối tác phân phối hay thành viên Magiwan.</p></div>
-<div class="aud-tabs" role="tablist"><button role="tab" aria-selected="true" aria-controls="khach-hang">Khách hàng</button><button role="tab" aria-selected="false" aria-controls="doi-tac">Đối tác</button><button role="tab" aria-selected="false" aria-controls="noi-bo">Nội bộ</button></div>
-<div class="aud-panel on" id="khach-hang" role="tabpanel"><div><h3>Quản lý đội xe của bạn</h3><p>Theo dõi, xem lại hành trình, giám sát hàng hóa và nhận báo giá thiết bị cho từng loại phương tiện.</p><a class="btn btn-o arrow" href="tel:{HOT_RAW}">Gọi {HOT}</a></div>
-<div class="links-grid"><a class="lk" href="{{{{R}}}}{cat_url(336)}">Camera hành trình 4G/GPS<small>Thiết bị theo Nghị định 10/2020/NĐ-CP</small></a><a class="lk" href="{{{{R}}}}{cat_url(99)}">Giải pháp theo loại phương tiện<small>Xe khách, xe tải, container, xe cơ giới…</small></a><a class="lk" href="{{{{R}}}}{U('dragonfly') or cat_url(95)}">DragonFly - Giám sát phương tiện<small>Theo dõi, quản lý đội xe trên web và app</small></a><a class="lk" href="{{{{R}}}}{cat_url(344)}">Giám sát nhiệt độ, độ ẩm<small>Kho lạnh, thực phẩm, dược phẩm</small></a></div></div>
+<div class="sec-head"><div><span class="eyebrow">Bạn là ai?</span><h2>Lối tắt theo nhu cầu</h2></div><p>Chọn nhóm phù hợp để đến thẳng thông tin bạn cần – chủ phương tiện, doanh nghiệp vận tải hay đối tác phân phối.</p></div>
+<div class="aud-tabs" role="tablist"><button role="tab" aria-selected="true" aria-controls="khach-hang">Khách hàng</button><button role="tab" aria-selected="false" aria-controls="doi-tac">Đối tác</button></div>
+<div class="aud-panel on" id="khach-hang" role="tabpanel"><div><h3>Quản lý đội xe của bạn</h3><p>Theo dõi, xem lại hành trình, giám sát hàng hóa và nhận báo giá thiết bị cho từng loại phương tiện.</p><a class="btn btn-o arrow" href="#bao-gia">Nhận báo giá</a></div>
+<div class="links-grid"><a class="lk" href="{{{{R}}}}{cat_url(336)}">Camera hành trình 4G/GPS/AI<small>AI Dashcam, MDVR theo Nghị định 319/2026</small></a><a class="lk" href="{{{{R}}}}{cat_url(99)}">Giải pháp theo loại phương tiện<small>Xe khách, xe tải, container, xe cơ giới…</small></a><a class="lk" href="{{{{R}}}}{U('dragonfly') or cat_url(95)}">DragonFly - Giám sát phương tiện<small>Theo dõi, quản lý đội xe trên web và app</small></a><a class="lk" href="{{{{R}}}}{cat_url(344)}">Giám sát nhiệt độ, độ ẩm<small>Kho lạnh, thực phẩm, dược phẩm</small></a></div></div>
 <div class="aud-panel" id="doi-tac" role="tabpanel"><div><h3>Hợp tác phân phối & tích hợp</h3><p>Dành cho đại lý, nhà thầu và đơn vị tích hợp muốn đưa giải pháp Magiwan đến khách hàng của mình.</p><a class="btn btn-o arrow" href="{{{{R}}}}lien-he/">Liên hệ kinh doanh</a></div>
 <div class="links-grid"><a class="lk" href="{{{{R}}}}{U('giacongphanmem') or cat_url(95)}">Gia công phần mềm<small>Phát triển theo yêu cầu</small></a><a class="lk" href="{{{{R}}}}{U('xuat-nhap-khau') or 'dich-vu/'}">Xuất nhập khẩu<small>Nhập khẩu, phân phối thiết bị</small></a><a class="lk" href="{{{{R}}}}{cat_url(345)}">Phụ kiện camera<small>Camera chuyên dụng cho xe</small></a><a class="lk" href="{{{{R}}}}{cat_url(69)}">Tin tức chuyên ngành<small>Văn bản pháp quy vận tải</small></a></div></div>
-<div class="aud-panel" id="noi-bo" role="tabpanel"><div><h3>Góc nhân viên Magiwan</h3><p>Bản tin, văn hóa, sự kiện và cơ hội nghề nghiệp trong công ty.</p><a class="btn btn-o arrow" href="{{{{R}}}}{cat_url(91)}">Xem vị trí tuyển dụng</a></div>
-<div class="links-grid"><a class="lk" href="{{{{R}}}}{cat_url(60)}">Bản tin nội bộ<small>Bản tin Magiwan hàng tháng</small></a><a class="lk" href="{{{{R}}}}{cat_url(110)}">Văn hóa Magiwan<small>Giá trị & con người</small></a><a class="lk" href="{{{{R}}}}{cat_url(109)}">Sự kiện<small>Hoạt động, du lịch, triển lãm</small></a><a class="lk" href="{{{{R}}}}{cat_url(1)}">Chuyên mục khác<small>Khoảnh khắc Magiwan</small></a></div></div>
 </div></section>
 
 <section class="sec dark lines"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Hệ sinh thái giải pháp</span><h2 style="color:#fff">Từ thiết bị đến phần mềm,<br>từ camera đến dữ liệu</h2></div><p>Magiwan thiết kế, cung cấp và vận hành trọn vẹn chuỗi giải pháp giám sát – điều phối phương tiện và IoT.</p></div>
-<div class="gcards">{cards_h}</div></div></section>
+<div class="gcards">{cards_home}</div>
+<p class="svc-more">Dịch vụ khác: <a href="{{{{R}}}}{U('giacongphanmem') or cat_url(95)}">Gia công phần mềm</a> · <a href="{{{{R}}}}{U('xuat-nhap-khau') or 'dich-vu/'}">Xuất nhập khẩu</a></p></div></section>
 
 <section class="sec bg-soft"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Danh mục sản phẩm</span><h2>Thiết bị cho mọi bài toán giám sát</h2></div><a class="btn btn-o arrow" href="{{{{R}}}}{cat_url(94)}">Tất cả sản phẩm</a></div>
@@ -761,6 +824,8 @@ body = f'''<section class="dark lines hero"><div class="wrap hg">
 <div class="gcards">{sol_cards}</div>
 <div class="chips" style="margin-top:30px">{''.join(f'<a href="{{{{R}}}}{p["url"]}">{esc(p["title_t"])}</a>' for p in func)}</div>
 </div></section>
+
+{LEAD_FORM}
 
 <section class="sec"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Tin tức & Bản tin</span><h2>Cập nhật từ Magiwan</h2></div><a class="btn btn-o arrow" href="{{{{R}}}}tin-tuc/">Tất cả {len(news)} bài viết</a></div>
@@ -784,6 +849,60 @@ print('built', len(posts), 'posts', len(cats), 'cats')
 # ---------------- Gộp chuỗi tiếng Anh bổ sung vào i18n-en.js ----------------
 _ip = os.path.join(OUT, 'assets', 'js', 'i18n-en.js')
 EN_EXTRA_SEO = {
+ "Sẵn sàng đáp ứng Nghị định 319/2026/NĐ-CP": "Ready for Decree 319/2026/ND-CP",
+ "Nhận báo giá theo loại xe": "Get a quote by vehicle type",
+ "Xem giải pháp theo loại xe": "Solutions by vehicle type",
+ "Xe khách lắp thiết bị giám sát hành trình, camera AI người lái và camera khoang khách Magiwan": "Coach fitted with a Magiwan vehicle tracker, AI driver camera and passenger-cabin camera",
+ "Khách hàng trên toàn quốc": "Customers nationwide",
+ "Thuê bao dịch vụ cloud": "Cloud service subscriptions",
+ "Chọn nhóm phù hợp để đến thẳng thông tin bạn cần – chủ phương tiện, doanh nghiệp vận tải hay đối tác phân phối.": "Pick your group to go straight to what you need – vehicle owners, transport companies or distribution partners.",
+ "Nhận báo giá": "Get a quote",
+ "Camera hành trình 4G/GPS/AI": "4G/GPS/AI cameras",
+ "AI Dashcam, MDVR theo Nghị định 319/2026": "AI dashcams and MDVRs for Decree 319/2026",
+ "Dịch vụ khác:": "Other services:",
+ "Gia công phần mềm": "Software outsourcing",
+ "Xuất nhập khẩu": "Import & export",
+ "Báo giá theo loại xe": "Quote by vehicle type",
+ "Nhận cấu hình và báo giá cho đội xe của bạn": "Get a configuration and quote for your fleet",
+ "Cho Magiwan biết loại xe, số lượng và nhu cầu. Kỹ sư của chúng tôi sẽ liên hệ lại để tư vấn cấu hình đúng quy định và phù hợp ngân sách.": "Tell Magiwan your vehicle type, fleet size and needs. Our engineers will get back to you with a compliant setup that fits your budget.",
+ "Cấu hình theo từng mốc của Nghị định 319/2026": "Setups matched to every Decree 319/2026 deadline",
+ "Thiết bị, phần mềm DragonFly và lắp đặt tại TP.HCM, Hà Nội, Đà Nẵng": "Devices, DragonFly software and installation in HCMC, Hanoi and Da Nang",
+ "Cần gấp? Gọi": "In a hurry? Call",
+ "hoặc Zalo": "or Zalo",
+ "Họ và tên": "Full name",
+ "Số điện thoại": "Phone number",
+ "Công ty, nhà xe": "Company",
+ "Tỉnh, thành phố": "Province / city",
+ "Tên doanh nghiệp (nếu có)": "Company name (optional)",
+ "Loại phương tiện": "Vehicle type",
+ "Số lượng": "Fleet size",
+ "Nhu cầu": "Need",
+ "Ghi chú": "Notes",
+ "Thiết bị đang dùng, thời điểm cần lắp, yêu cầu khác…": "Current devices, installation date, other requirements…",
+ "Xe khách trên 29 chỗ, xe giường nằm": "Coaches over 29 seats, sleeper buses",
+ "Xe khách 8–29 chỗ, limousine": "8–29 seat buses, limousines",
+ "Xe tải hàng hoá": "Cargo trucks",
+ "Xe đầu kéo, container": "Tractor units, containers",
+ "Taxi, xe công nghệ dưới 8 chỗ": "Taxis and ride-hailing cars under 8 seats",
+ "Xe nội bộ, cứu thương, cứu hộ": "In-house, ambulance and rescue vehicles",
+ "Xe công trình, xe bồn": "Construction vehicles, tankers",
+ "Kho lạnh, chuỗi lạnh": "Cold storage, cold chain",
+ "Khác": "Other",
+ "1–5 xe": "1–5 vehicles",
+ "6–20 xe": "6–20 vehicles",
+ "21–50 xe": "21–50 vehicles",
+ "51–200 xe": "51–200 vehicles",
+ "Trên 200 xe": "Over 200 vehicles",
+ "Lắp mới theo Nghị định 319/2026": "New installation for Decree 319/2026",
+ "Nâng cấp thiết bị đang dùng": "Upgrade existing devices",
+ "Giám sát nhiệt độ, độ ẩm": "Temperature & humidity monitoring",
+ "Giám sát nhiên liệu": "Fuel monitoring",
+ "Phần mềm DragonFly": "DragonFly software",
+ "Tôi đồng ý để Magiwan (Công ty TNHH A.D.A) dùng thông tin trên để liên hệ tư vấn, báo giá.": "I agree that Magiwan (A.D.A Co., Ltd.) may use this information to contact me with advice and a quote.",
+ "Gửi yêu cầu báo giá": "Send quote request",
+ "Liên hệ nhanh": "Quick contact",
+ "Báo giá": "Quote",
+ "Zalo": "Zalo",
  'Nghị định 319/2026/NĐ-CP: chủ xe, tài xế cần biết': 'Decree 319/2026: essentials for owners and drivers',
  'Cảm biến nhiệt độ, độ ẩm LoRa, gateway 4G': 'LoRa temperature & humidity sensors, 4G gateway',
  'Cảm biến nhiệt độ, độ ẩm LoRa, gateway WiFi': 'LoRa temperature & humidity sensors, WiFi gateway',
