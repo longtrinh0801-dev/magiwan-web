@@ -818,3 +818,6 @@ html[data-mode=warm] .lead-form{background:#fffdfb}
 .prose table td,.prose table th{overflow-wrap:normal;word-break:normal;hyphens:none}
 @media (max-width:640px){.prose table{font-size:13.5px}.prose table td,.prose table th{padding:8px 9px}.prose table th{white-space:nowrap}}
 @media (max-width:640px){.mgw-box,.prose blockquote,.prose table,.ck-box,.relposts{margin-left:5px;margin-right:5px}.mgw-box,.prose blockquote{padding:18px 16px 16px}}
+/* Header màn hình hẹp: không tràn ngang */
+@media (max-width:400px){.hdr .wrap{padding-left:12px;padding-right:12px;gap:6px}.hdr .brand img{height:26px;width:auto}}
+@media (max-width:340px){.hdr .brand img{height:22px}.hdr .tools{gap:0}}
