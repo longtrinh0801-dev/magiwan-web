@@ -256,6 +256,8 @@ def clean(h):
         if t.name == 'div' and 'blk' in cls: keep['class'] = 'blk'
         if 'wp-video' in cls: keep['class'] = 'vbox'
         if 'gallery' in cls: keep['class'] = 'gallery'
+        _mc = [c for c in cls if c.startswith(('mgw-', 'bx-', 'b-'))]  # box 3D chuẩn ADA
+        if _mc: keep['class'] = ' '.join(_mc)
         t.attrs = keep
     for t in s.find_all('span'): t.unwrap()
     for t in s.find_all('div'):
