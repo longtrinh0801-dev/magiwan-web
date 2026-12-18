@@ -1475,3 +1475,20 @@ open(f'{OUT}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<
                                       + '\n'.join(_sm_entry(*e) for e in _SM) + '\n</urlset>\n')
 open(f'{OUT}/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
 print('img: dropped ext', _DROPPED[0]); print('seo', len(_DUP), 'dup redirects;', len(_NOINDEX_URLS), 'noindex posts;', len(_SM), 'urls in sitemap;', len(_EN_URLS), 'EN pages;', sum(1 for v in _WEBP.values() if v), 'webp')
+
+# ---------------- 404 thông minh (12/2026) ----------------
+# GA4 cho thấy nhiều lượt vào 404 từ link cũ: /en/<trang chỉ có bản VI>, /<slug>/<chuyên mục>, thiếu dấu "/",
+# link dán kèm chữ phía sau. Trang 404 thử các biến thể này trên danh sách URL có thật rồi chuyển hướng.
+_urls = sorted({os.path.relpath(_dp, OUT).replace(os.sep, '/').strip('.').strip('/') for _dp, _dn, _fn in os.walk(OUT) if 'index.html' in _fn and '/img' not in _dp and 'wp-content' not in _dp})
+open(os.path.join(OUT, 'assets', 'js', 'urls.js'), 'w').write('window.MGW_URLS=' + json.dumps([u for u in _urls if u], ensure_ascii=False, separators=(',', ':')) + ';')
+_SMART404 = """<script>(function(){var s=document.createElement('script');s.src='/assets/js/urls.js';s.onload=function(){
+var U={};(window.MGW_URLS||[]).forEach(function(u){U[u]=1});
+var p=decodeURIComponent(location.pathname).split(/\\s|%20/)[0].replace(/^\\/+|\\/+$/g,'');
+p=p.replace(/(^|\\/)index\\.php(?=\\/|$)/g,'').replace(/^\\/+/,'');
+var c=[p],seg=p.split('/');if(seg[0]==='en')c.push(seg.slice(1).join('/'));
+c.slice().forEach(function(x){var g=x.split('/');for(var k=g.length-1;k>=1;k--)c.push(g.slice(0,k).join('/'))});
+for(var i=0;i<c.length;i++){if(c[i]&&U[c[i]]){try{(window.dataLayer=window.dataLayer||[]).push({event:'redirect_404',from:p,to:c[i]})}catch(e){}location.replace('/'+c[i]+'/'+location.hash);return}}
+};document.head.appendChild(s)})();</script>"""
+_f4 = os.path.join(OUT, '404.html'); _h4 = open(_f4).read()
+if 'MGW_URLS' not in _h4: open(_f4, 'w').write(_h4.replace('</head>', _SMART404 + '</head>', 1))
+print('smart404', len(_urls), 'urls')
