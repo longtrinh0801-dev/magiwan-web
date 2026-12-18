@@ -789,3 +789,9 @@ html[data-mode=warm] .lead-form{background:#fffdfb}
 .ck-box .lf-msg a{color:var(--orange-text);text-decoration:underline}
 .prose .ck-box h3{margin-top:8px}
 @media (max-width:900px){.ck-in{grid-template-columns:1fr;gap:14px}.ck-box{padding:18px}}
+
+/* 12/2026: trang Đăng nhập DragonFly */
+.login-card{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;background:#fff;border:1px solid #f0dccb;border-radius:18px;padding:28px;box-shadow:8px 10px 0 -2px rgba(235,127,47,.18)}
+.login-card h2{margin:0 0 10px}.login-card p{margin:0 0 18px;color:#4a4f55}
+@media (max-width:900px){.login-card{grid-template-columns:1fr;gap:20px;padding:20px}}
+@media (max-width:640px){.hdr-cta .tools a.icon-btn{display:none}}

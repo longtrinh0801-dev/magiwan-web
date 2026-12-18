@@ -310,6 +310,7 @@ I = {
  'star': '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
  'search': '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
  'menu': '<path d="M4 7h16M4 12h16M4 17h16"/>',
+ 'user': '<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>',
  'phone': '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
 }
 def ic(n, cls='', size=None):
@@ -340,7 +341,7 @@ NAV = [
    + [(t, U(sl), 'ind') for t, sl in MENU_GSHT if U(sl)]
    + [(t, U(sl)) for t, sl in (('Giám sát nhiệt độ, độ ẩm', TEMP_SOL),) if U(sl)] + [('Theo chức năng', cat_url(98))]),
  ('Sản phẩm', cat_url(94), [None] + [(cn(c), cat_url(c)) for c in (336, 345, 344, 100, 101, 102, 103) if c in cats]),
- ('Dịch vụ', 'dich-vu/', ['Phần mềm'] + [(t, U(s)) for t, s in (('DragonFly - Giám sát phương tiện', 'dragonfly'), ('Quản lý truy cập mạng WiFi', 'v4-wifi'), ('Gia công phần mềm', 'giacongphanmem')) if U(s)]
+ ('Dịch vụ', 'dich-vu/', ['Phần mềm'] + [(t, U(s)) for t, s in (('DragonFly - Giám sát phương tiện', 'dragonfly'), ('Quản lý truy cập mạng WiFi', 'v4-wifi'), ('Gia công phần mềm', 'giacongphanmem')) if U(s)] + [('Đăng nhập DragonFly (v4.adagps.com)', 'dang-nhap-dragonfly/')]
    + [('Tất cả phần mềm', cat_url(95)), 'Dịch vụ khác'] + ([('Xuất nhập khẩu', U('xuat-nhap-khau'))] if U('xuat-nhap-khau') else [])),
  ('Tin tức', 'tin-tuc/', [None] + [(cn(c), cat_url(c)) for c in NEWS_SUB if c in cats]),
  ('Liên hệ', 'lien-he/', [None, ('Trụ sở TP.HCM', 'lien-he/#tru-so'), ('Chi nhánh Hà Nội', 'lien-he/#ha-noi'), ('Chi nhánh Đà Nẵng', 'lien-he/#da-nang')]),
@@ -364,7 +365,7 @@ def header(r, active):
  <a class="brand" href="{r}index.html" aria-label="Magiwan – Trang chủ"><img src="{r}assets/img/logo-light.png" alt="Magiwan – Wireless World" width="207" height="40"></a>
  <ul class="nav" id="nav">{"".join(lis)}</ul>
  <div class="hdr-cta">
-  <div class="tools"><button class="icon-btn" data-search aria-label="Tìm kiếm (Ctrl+K)">{ic("search")}</button></div>
+  <div class="tools"><button class="icon-btn" data-search aria-label="Tìm kiếm (Ctrl+K)">{ic("search")}</button><a class="icon-btn" href="https://v4.adagps.com/" target="_blank" rel="noopener" data-ev="click_login" aria-label="Đăng nhập DragonFly (v4.adagps.com)" title="Đăng nhập DragonFly">{ic("user")}</a></div>
   <a class="btn btn-p btn-sm" href="{r}lien-he/">Nhận tư vấn</a>
   <a class="hdr-hot" href="tel:{HOT_RAW}" aria-label="Gọi hotline {HOT}"><small>Hotline</small><b>{HOT}</b></a>
   <button class="icon-btn menu-btn" aria-controls="nav" aria-expanded="false" aria-label="Mở menu">{ic("menu")}</button>
@@ -389,7 +390,7 @@ def footer(r, cta=True):
    <div class="ftr-co"><b>Công ty TNHH A.D.A</b><span>Asian Dragon Co., Ltd</span></div></div>
   <p class="tagline">Phát triển cộng đồng bằng giải pháp không dây.</p>
   <div class="ftr-row"><div class="soc"><a href="https://www.facebook.com/magiwan.ada" target="_blank" rel="noopener" aria-label="Facebook">{s("fb")}</a><a href="{ZALO_URL}" target="_blank" rel="noopener" aria-label="Zalo 0906 997 565">{s("zl")}</a></div>
-   <div class="ftr-eco"><a href="https://v4.adagps.com/" target="_blank" rel="noopener">v4.adagps.com</a><a href="https://www.adstechnology.vn/" target="_blank" rel="noopener">adstechnology.vn</a></div></div>
+   <div class="ftr-eco"><a href="https://v4.adagps.com/" target="_blank" rel="noopener">v4.adagps.com</a><a href="https://www.adstechnology.vn/" target="_blank" rel="noopener">adstechnology.vn</a><a href="https://omiz.vn/" target="_blank" rel="noopener">omiz.vn</a></div></div>
  </div>
  <ul class="ftr-ct">
   <li><b style="color:#fff">Trụ sở:</b> 106-108 Thống Nhất, P. Phú Thọ Hoà, TP.HCM</li>
@@ -849,6 +850,17 @@ body = f'''<section class="dark lines hero"><div class="wrap hg">
 <div class="cards">{''.join(card(p) for p in latest)}</div></div></section>'''
 page('index.html', 'Thiết bị giám sát hành trình, camera AI | Magiwan', body, '', 'Magiwan (A.D.A, từ 2003): thiết bị giám sát hành trình, camera AI theo Nghị định 319/2026, giám sát nhiệt độ, nhiên liệu, phần mềm DragonFly.', depth=0)
 
+# ---------------- Đăng nhập DragonFly (12/2026) ----------------
+# Search Console: nhiều lượt tìm "v4.adagps", "v4adagps", "dragonfly gps" ra magiwan.com nhưng không ai nhấp -> trang đích riêng.
+body = f'''<section class="dark lines phero sm"><div class="wrap">{crumbs([('Dịch vụ', 'dich-vu/'), ('Đăng nhập DragonFly', None)])}
+<h1>Đăng nhập DragonFly – v4.adagps.com</h1><p class="muted" style="max-width:720px;margin:0">Nền tảng giám sát phương tiện của Magiwan (Công ty TNHH A.D.A) cho chủ xe đang dùng thiết bị định vị GPS, MDVR camera AI và cảm biến do Magiwan cung cấp.</p></div></section>
+<section class="sec-sm"><div class="wrap"><div class="login-card">
+<div><h2>Vào trang quản lý đội xe</h2><p>Xem vị trí, hành trình, video, cảnh báo AI, nhiên liệu và báo cáo của đội xe trên máy tính.</p>
+<a class="btn btn-p arrow" href="https://v4.adagps.com/" target="_blank" rel="noopener" data-ev="click_login">Đăng nhập v4.adagps.com</a></div>
+<ul class="lead-ul"><li>Địa chỉ đăng nhập trên máy tính: <b>v4.adagps.com</b></li><li>Quên mật khẩu, cần cấp tài khoản mới hoặc thêm xe: gọi <a href="tel:{HOT_RAW}">{HOT}</a> hoặc Zalo <a href="{ZALO_URL}" target="_blank" rel="noopener">{ZALO}</a></li><li>Giờ hỗ trợ: Thứ Hai – Thứ Sáu 8:00–12:00, 13:00–17:00 · Thứ Bảy 8:00–12:00</li><li>Tìm hiểu tính năng: <a href="{{{{R}}}}{U('dragonfly') or cat_url(95)}">DragonFly – Giám sát phương tiện</a></li></ul>
+</div></div></section>'''
+page('dang-nhap-dragonfly/', 'Đăng nhập DragonFly – v4.adagps.com | Magiwan', body, 'Dịch vụ', 'Đăng nhập DragonFly tại v4.adagps.com: giám sát vị trí, hành trình, camera AI, nhiên liệu của đội xe dùng thiết bị Magiwan. Hỗ trợ tài khoản: 1900 6061.')
+
 # ---------------- 404 + search index + sitemap ----------------
 page('404.html', 'Không tìm thấy trang – Magiwan', f'''<section class="dark lines hero" style="min-height:0;padding:120px 0"><div class="wrap" style="display:block;text-align:center"><span class="pill"><b></b> Lỗi 404</span><h1>Trang bạn tìm <em>không tồn tại</em></h1><p class="lead" style="margin:0 auto 30px">Đường dẫn có thể đã thay đổi trong lần làm mới website. Hãy dùng ô tìm kiếm hoặc quay về trang chủ.</p><div class="ctas" style="justify-content:center"><button class="btn btn-p" data-search>Tìm kiếm</button><a class="btn btn-g" href="index.html">Về trang chủ</a></div></div></section>''', depth=0)
 f4 = os.path.join(OUT, '404.html'); h4 = open(f4).read()
@@ -859,13 +871,26 @@ idx = [{'t': p['title_t'], 'u': p['url'], 'c': cn(p['pcat']), 'd': vdate(p['date
 idx += [{'t': cn(c), 'u': cat_url(c), 'c': 'Chuyên mục', 'd': '', 'x': ''} for c in cats if c not in HIDDEN_CATS and any(set(q['categories']) & descendants(c) for q in posts)]
 idx += [{'t': t, 'u': u, 'c': 'Trang', 'd': '', 'x': ''} for t, u in (('Giới thiệu', 'gioi-thieu/'), ('Liên hệ', 'lien-he/'), ('Dịch vụ', 'dich-vu/'), ('Tin tức', 'tin-tuc/'))]
 open(f'{OUT}/assets/js/search-index.js', 'w').write('window.MGW_IDX=' + json.dumps(idx, ensure_ascii=False, separators=(',', ':')) + ';')
-urls = [''] + [p['url'] for p in posts] + [cat_url(c) for c in cats if c not in HIDDEN_CATS] + ['gioi-thieu/', 'lien-he/', 'dich-vu/', 'tin-tuc/']
+urls = [''] + [p['url'] for p in posts] + [cat_url(c) for c in cats if c not in HIDDEN_CATS] + ['gioi-thieu/', 'lien-he/', 'dich-vu/', 'tin-tuc/', 'dang-nhap-dragonfly/']
 SITEMAP_URLS = urls  # sitemap.xml, robots.txt: ghi ở bước SEO cuối file
 print('built', len(posts), 'posts', len(cats), 'cats')
 
 # ---------------- Gộp chuỗi tiếng Anh bổ sung vào i18n-en.js ----------------
 _ip = os.path.join(OUT, 'assets', 'js', 'i18n-en.js')
 EN_EXTRA_SEO = {
+ "Đăng nhập DragonFly (v4.adagps.com)": "DragonFly login (v4.adagps.com)",
+ "Đăng nhập DragonFly": "DragonFly login",
+ "Đăng nhập DragonFly – v4.adagps.com": "DragonFly login – v4.adagps.com",
+ "Đăng nhập DragonFly – v4.adagps.com | Magiwan": "DragonFly login – v4.adagps.com | Magiwan",
+ "Nền tảng giám sát phương tiện của Magiwan (Công ty TNHH A.D.A) cho chủ xe đang dùng thiết bị định vị GPS, MDVR camera AI và cảm biến do Magiwan cung cấp.": "Magiwan's (A.D.A Co., Ltd.) fleet monitoring platform for owners using Magiwan GPS trackers, AI-camera MDVRs and sensors.",
+ "Vào trang quản lý đội xe": "Go to your fleet dashboard",
+ "Xem vị trí, hành trình, video, cảnh báo AI, nhiên liệu và báo cáo của đội xe trên máy tính.": "View location, trips, video, AI alerts, fuel and reports for your fleet on a computer.",
+ "Đăng nhập v4.adagps.com": "Log in to v4.adagps.com",
+ "Địa chỉ đăng nhập trên máy tính:": "Login address on a computer:",
+ "Quên mật khẩu, cần cấp tài khoản mới hoặc thêm xe: gọi": "Forgot your password, need a new account or more vehicles? Call",
+ "Giờ hỗ trợ: Thứ Hai – Thứ Sáu 8:00–12:00, 13:00–17:00 · Thứ Bảy 8:00–12:00": "Support hours: Monday – Friday 8:00–12:00, 13:00–17:00 · Saturday 8:00–12:00",
+ "Tìm hiểu tính năng:": "See the features:",
+ "Đăng nhập DragonFly tại v4.adagps.com: giám sát vị trí, hành trình, camera AI, nhiên liệu của đội xe dùng thiết bị Magiwan. Hỗ trợ tài khoản: 1900 6061.": "Log in to DragonFly at v4.adagps.com: track location, trips, AI cameras and fuel for fleets using Magiwan devices. Account support: 1900 6061.",
  "Tài liệu miễn phí": "Free guide",
  "Checklist chuẩn bị Nghị định 319/2026": "Decree 319/2026 preparation checklist",
  "2 trang PDF: lộ trình lắp theo từng nhóm xe, 8 việc chủ xe cần làm ngay, bảng tự kiểm đội xe.": "2-page PDF (in Vietnamese): installation timeline by vehicle group, 8 actions for owners, fleet self-check table.",
@@ -1182,7 +1207,7 @@ for _dp, _dn, _fn in os.walk(OUT):
         if _f.endswith('.html') and not (_dp == OUT and _f.startswith('google')): _pages.append(os.path.relpath(os.path.join(_dp, _f), OUT).replace(os.sep, '/'))
 _EN_URLS = {}   # url VI -> url EN (chỉ trang có bản tiếng Anh thật)
 _HAS_EN = lambda h: 'class="lang-en"' in h
-_LANG_PAGES = {'', 'lien-he/'}  # trang không có khối lang-en nhưng giao diện đã dịch đủ bằng từ điển
+_LANG_PAGES = {'', 'lien-he/', 'dang-nhap-dragonfly/'}  # trang không có khối lang-en nhưng giao diện đã dịch đủ bằng từ điển
 for _rp in _pages:
     if '/img/' in _rp or _rp == '404.html' or '/tuong-tac' in _rp: continue
     _h = open(os.path.join(OUT, _rp), encoding='utf-8').read()
