@@ -779,3 +779,13 @@ html[data-mode=warm] .lead-form{background:#fffdfb}
   .lead-form .lf2{grid-template-columns:1fr}
 }
 #bao-gia{scroll-margin-top:96px}
+
+/* 12/2026: hộp tải Checklist NĐ 319 */
+.ck-box{margin:28px 0 8px;border-radius:18px;background:linear-gradient(135deg,#FFF4EA,#FDEBDD);border:1px solid #f3d3b8;padding:22px 24px}
+.ck-in{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px;align-items:center}
+.ck-txt h3{margin:8px 0 8px;font-size:22px;line-height:1.25}
+.ck-txt p{margin:0;color:#4a4f55}
+.ck-box .lead-form{box-shadow:none;padding:18px}
+.ck-box .lf-msg a{color:var(--orange-text);text-decoration:underline}
+.prose .ck-box h3{margin-top:8px}
+@media (max-width:900px){.ck-in{grid-template-columns:1fr;gap:14px}.ck-box{padding:18px}}

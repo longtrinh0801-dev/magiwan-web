@@ -100,7 +100,8 @@
     :{req:'Vui lòng nhập số điện thoại hợp lệ.',ok:'Vui lòng đánh dấu đồng ý để Magiwan liên hệ.',sending:'Đang gửi…',done:'Cảm ơn quý khách! Magiwan sẽ liên hệ lại sớm. Cần gấp, vui lòng gọi 1900 6061.',mail:'Ứng dụng email sẽ mở sẵn nội dung yêu cầu, quý khách chỉ cần bấm Gửi. Nếu không mở được, vui lòng gọi 1900 6061 hoặc nhắn Zalo 0906 997 565.',err:'Chưa gửi được. Vui lòng gọi 1900 6061 hoặc nhắn Zalo 0906 997 565.'};
   document.querySelectorAll('form.lead-form').forEach(function(f){
     var msg=f.querySelector('.lf-msg'),started=false;
-    f.addEventListener('focusin',function(){if(!started){started=true;ev('form_start',{form_id:'bao-gia'})}});
+    var fid=f.dataset.fid||'bao-gia',dl=f.dataset.dl;
+    f.addEventListener('focusin',function(){if(!started){started=true;ev('form_start',{form_id:fid})}});
     f.addEventListener('submit',function(e){e.preventDefault();
       var g=function(n){var x=f.elements[n];return x?(x.type==='checkbox'?x.checked:x.value.trim()):''};
       if(g('website'))return;
@@ -108,13 +109,14 @@
       if(ph.replace('+84','0').length<9){msg.textContent=T.req;msg.classList.add('bad');f.elements.phone.focus();return}
       if(!g('consent')){msg.textContent=T.ok;msg.classList.add('bad');return}
       var d={name:g('name'),phone:g('phone'),company:g('company'),province:g('province'),vehicle:g('vehicle'),qty:g('qty'),need:g('need'),note:g('note'),page:location.href,lang:en?'en':'vi',time:new Date().toISOString()};
-      ev('generate_lead',{form_id:'bao-gia',vehicle_type:d.vehicle,fleet_size:d.qty,need:d.need});
+      ev('generate_lead',{form_id:fid,vehicle_type:d.vehicle,fleet_size:d.qty,need:d.need});
+      var showDl=function(){if(!dl)return;msg.innerHTML=(en?'Thank you! Your checklist is ready: ':'Cảm ơn quý khách! Checklist đã sẵn sàng: ')+'<a href="'+dl+'" target="_blank" rel="noopener"><b>'+(en?'Download PDF (Vietnamese)':'Tải Checklist NĐ 319 (PDF)')+'</b></a>';msg.classList.add('good');ev('file_download',{form_id:fid,file_name:'checklist-nghi-dinh-319-2026.pdf'});try{window.open(dl,'_blank')}catch(e){}};
       var btn=f.querySelector('button[type=submit]'),ep=f.dataset.endpoint;
       if(ep){btn.disabled=true;msg.textContent=T.sending;
-        fetch(ep,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)}).then(function(){msg.textContent=T.done;msg.classList.add('good');f.reset()})
+        fetch(ep,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)}).then(function(){msg.textContent=T.done;msg.classList.add('good');f.reset();showDl()})
         .catch(function(){msg.textContent=T.err;msg.classList.add('bad')}).then(function(){btn.disabled=false});return}
       var body=['Họ tên: '+d.name,'Điện thoại: '+d.phone,'Công ty: '+d.company,'Tỉnh/TP: '+d.province,'Loại xe: '+d.vehicle,'Số lượng: '+d.qty,'Nhu cầu: '+d.need,'Ghi chú: '+d.note,'Trang: '+d.page].join('\n');
       location.href='mailto:contact@magiwan.com?subject='+encodeURIComponent('Yêu cầu báo giá – '+d.vehicle+' – '+d.qty)+'&body='+encodeURIComponent(body);
-      msg.textContent=T.mail;msg.classList.add('good')});
+      msg.textContent=T.mail;msg.classList.add('good');showDl()});
   });
 })();

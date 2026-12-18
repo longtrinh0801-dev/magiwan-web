@@ -538,6 +538,50 @@ def related_box(p, n=4):
     return '<section class="relposts"><h2>Bài viết liên quan</h2><ul>' + ''.join(f'<li><a href="{{{{R}}}}{q["url"]}">{esc(q["title_t"])}</a></li>' for q in rs) + '</ul></section>'
 EN_EXTRA['Bài viết liên quan'] = 'Related articles'
 EN_EXTRA.update({'Giờ làm việc:': 'Office hours:', 'Thứ Hai – Thứ Sáu 8:00–12:00, 13:00–17:00 · Thứ Bảy 8:00–12:00 · Chủ Nhật nghỉ': 'Monday – Friday 8:00–12:00, 13:00–17:00 · Saturday 8:00–12:00 · Closed on Sunday'})
+# ---------------- Form báo giá (12/2026) ----------------
+# LEAD_ENDPOINT: URL web app Apps Script ghi vào Google Sheet "Magiwan – Yêu cầu báo giá". Để trống: form mở email gửi contact@magiwan.com.
+LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzrTC4T4eAU4N-OFMhVky_UTp7VONS0ChPc7AtherAwBhAIw2I0Kx8h4c_uRc0GW0IeOw/exec'
+def lead_form(tag='section', cls='sec bg-soft'):
+    opt = lambda xs: ''.join(f'<option>{esc(x)}</option>' for x in xs)
+    veh_o = opt(['Xe khách trên 29 chỗ, xe giường nằm', 'Xe khách 8–29 chỗ, limousine', 'Xe tải hàng hoá', 'Xe đầu kéo, container', 'Taxi, xe công nghệ dưới 8 chỗ', 'Xe nội bộ, cứu thương, cứu hộ', 'Xe công trình, xe bồn', 'Kho lạnh, chuỗi lạnh', 'Khác'])
+    qty_o = opt(['1–5 xe', '6–20 xe', '21–50 xe', '51–200 xe', 'Trên 200 xe'])
+    need_o = opt(['Lắp mới theo Nghị định 319/2026', 'Nâng cấp thiết bị đang dùng', 'Giám sát nhiệt độ, độ ẩm', 'Giám sát nhiên liệu', 'Phần mềm DragonFly', 'Khác'])
+    return f'''<{tag} class="{cls} lead-sec" id="bao-gia"><div class="wrap"><div class="lead-grid">
+<div class="lead-intro"><span class="eyebrow">Báo giá theo loại xe</span><h2>Nhận cấu hình và báo giá cho đội xe của bạn</h2>
+<p>Cho Magiwan biết loại xe, số lượng và nhu cầu. Kỹ sư của chúng tôi sẽ liên hệ lại để tư vấn cấu hình đúng quy định và phù hợp ngân sách.</p>
+<ul class="lead-ul"><li>Cấu hình theo từng mốc của Nghị định 319/2026</li><li>Thiết bị, phần mềm DragonFly và lắp đặt tại TP.HCM, Hà Nội, Đà Nẵng</li><li>Cần gấp? Gọi <a href="tel:{HOT_RAW}">{HOT}</a> hoặc Zalo <a href="{ZALO_URL}" target="_blank" rel="noopener">{ZALO}</a></li></ul></div>
+<form class="lead-form" novalidate data-endpoint="{LEAD_ENDPOINT}">
+<div class="lf2"><label>Họ và tên<input name="name" autocomplete="name" placeholder="Nguyễn Văn A"></label>
+<label><span>Số điện thoại <b>*</b></span><input name="phone" type="tel" autocomplete="tel" required placeholder="09xx xxx xxx"></label></div>
+<div class="lf2"><label>Công ty, nhà xe<input name="company" autocomplete="organization" placeholder="Tên doanh nghiệp (nếu có)"></label>
+<label>Tỉnh, thành phố<input name="province" placeholder="TP.HCM"></label></div>
+<div class="lf2"><label>Loại phương tiện<select name="vehicle">{veh_o}</select></label>
+<label>Số lượng<select name="qty">{qty_o}</select></label></div>
+<label>Nhu cầu<select name="need">{need_o}</select></label>
+<label>Ghi chú<textarea name="note" rows="3" placeholder="Thiết bị đang dùng, thời điểm cần lắp, yêu cầu khác…"></textarea></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="lf-ok"><input type="checkbox" name="consent" required> <span>Tôi đồng ý để Magiwan (Công ty TNHH A.D.A) dùng thông tin trên để liên hệ tư vấn, báo giá.</span></label>
+<button class="btn btn-p arrow" type="submit">Gửi yêu cầu báo giá</button>
+<p class="lf-msg" role="status" aria-live="polite"></p>
+</form></div></div></{tag}>'''
+LEAD_FORM = lead_form()
+LEAD_FORM_C = lead_form('div', 'lead-c')
+CHECKLIST_PDF = 'tai-lieu/checklist-nghi-dinh-319-2026.pdf'
+def checklist_box():
+    opt = ''.join(f'<option>{esc(x)}</option>' for x in ['Xe khách trên 29 chỗ, xe giường nằm', 'Xe khách 8–29 chỗ, limousine', 'Xe tải hàng hoá', 'Xe đầu kéo, container', 'Taxi, xe công nghệ dưới 8 chỗ', 'Xe nội bộ, cứu thương, cứu hộ', 'Khác'])
+    return f'''<aside class="ck-box" id="checklist-319"><div class="ck-in"><div class="ck-txt"><span class="eyebrow">Tài liệu miễn phí</span><h3>Checklist chuẩn bị Nghị định 319/2026</h3>
+<p>2 trang PDF: lộ trình lắp theo từng nhóm xe, 8 việc chủ xe cần làm ngay, bảng tự kiểm đội xe.</p></div>
+<form class="lead-form ck-form" novalidate data-endpoint="{LEAD_ENDPOINT}" data-fid="checklist-319" data-dl="/{CHECKLIST_PDF}">
+<div class="lf2"><label>Họ và tên<input name="name" autocomplete="name" placeholder="Nguyễn Văn A"></label>
+<label><span>Số điện thoại / Zalo <b>*</b></span><input name="phone" type="tel" autocomplete="tel" required placeholder="09xx xxx xxx"></label></div>
+<label>Loại phương tiện<select name="vehicle">{opt}</select></label>
+<input type="hidden" name="need" value="Tải Checklist NĐ 319"><input type="hidden" name="qty" value="">
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="lf-ok"><input type="checkbox" name="consent" required> <span>Tôi đồng ý để Magiwan (Công ty TNHH A.D.A) dùng thông tin trên để gửi tài liệu và liên hệ tư vấn.</span></label>
+<button class="btn btn-p arrow" type="submit">Nhận checklist (PDF)</button>
+<p class="lf-msg" role="status" aria-live="polite"></p></form></div></aside>'''
+CHECKLIST_BOX = checklist_box()
+
 _PUB = [q for q in posts if not q.get('draft')]; _PUB_I = {id(q): k for k, q in enumerate(_PUB)}
 DRAFT_BANNER = '<div class="mgw-draft" data-mgw-draft="1" style="background:#FDEBDD;border:2px dashed #EB7F2F;color:#383B3E;border-radius:10px;padding:12px 16px;margin:0 0 20px;font-weight:600">BẢN NHÁP – chưa xuất bản. Trang này không có trong danh sách bài, menu, tìm kiếm, sitemap và không cho Google lập chỉ mục; link chỉ dùng để duyệt bài.</div>'
 for i, p in enumerate(posts):
@@ -559,7 +603,7 @@ for i, p in enumerate(posts):
 <h1>{esc(p["title_t"])}</h1><div class="meta"><span>{vdate(p["date"])}</span><span>{catlinks}</span></div></div></section>
 <div class="wrap layout full"><article class="prose">{DRAFT_BANNER if p.get('draft') else ''}{lead}{body_html if body_html else '<p><em>Nội dung bài viết đang được cập nhật.</em></p>'}
 <div class="share"><span>Chia sẻ:</span><a href="https://www.facebook.com/sharer/sharer.php?u={SITE}{p["slug"]}/" target="_blank" rel="noopener">Facebook</a><a href="https://zalo.me/share?u={SITE}{p["slug"]}/" target="_blank" rel="noopener">Zalo</a><a href="mailto:?subject={urllib.parse.quote(p["title_t"])}&body={SITE}{p["slug"]}/">Email</a></div>
-{related_box(p)}{pn}</article></div>'''
+{CHECKLIST_BOX if ('319' in p['slug'] or 99 in p['categories']) else ''}{related_box(p)}{pn}</article></div>'''
     page(p['url'], f'{p["title_t"]} – Magiwan', body, top_section(p['pcat']), p['exc'], og=p.get('og_local') or fm_url(p, 'large'))
 
 DRAFT_URLS = {q['url'] for q in posts if q.get('draft')}
@@ -696,34 +740,6 @@ for _c, _to in MERGED_CATS.items():  # URL chuyên mục đã gộp → chuyên 
 for _c in HIDDEN_CATS & {107}:  # URL chuyên mục cũ chuyển về trang Giới thiệu
     if _c in cats: alias(cat_url(_c), 'gioi-thieu/', 'Giới thiệu')
 
-# ---------------- Form báo giá (12/2026) ----------------
-# LEAD_ENDPOINT: URL web app Apps Script ghi vào Google Sheet "Magiwan – Yêu cầu báo giá". Để trống: form mở email gửi contact@magiwan.com.
-LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzrTC4T4eAU4N-OFMhVky_UTp7VONS0ChPc7AtherAwBhAIw2I0Kx8h4c_uRc0GW0IeOw/exec'
-def lead_form(tag='section', cls='sec bg-soft'):
-    opt = lambda xs: ''.join(f'<option>{esc(x)}</option>' for x in xs)
-    veh_o = opt(['Xe khách trên 29 chỗ, xe giường nằm', 'Xe khách 8–29 chỗ, limousine', 'Xe tải hàng hoá', 'Xe đầu kéo, container', 'Taxi, xe công nghệ dưới 8 chỗ', 'Xe nội bộ, cứu thương, cứu hộ', 'Xe công trình, xe bồn', 'Kho lạnh, chuỗi lạnh', 'Khác'])
-    qty_o = opt(['1–5 xe', '6–20 xe', '21–50 xe', '51–200 xe', 'Trên 200 xe'])
-    need_o = opt(['Lắp mới theo Nghị định 319/2026', 'Nâng cấp thiết bị đang dùng', 'Giám sát nhiệt độ, độ ẩm', 'Giám sát nhiên liệu', 'Phần mềm DragonFly', 'Khác'])
-    return f'''<{tag} class="{cls} lead-sec" id="bao-gia"><div class="wrap"><div class="lead-grid">
-<div class="lead-intro"><span class="eyebrow">Báo giá theo loại xe</span><h2>Nhận cấu hình và báo giá cho đội xe của bạn</h2>
-<p>Cho Magiwan biết loại xe, số lượng và nhu cầu. Kỹ sư của chúng tôi sẽ liên hệ lại để tư vấn cấu hình đúng quy định và phù hợp ngân sách.</p>
-<ul class="lead-ul"><li>Cấu hình theo từng mốc của Nghị định 319/2026</li><li>Thiết bị, phần mềm DragonFly và lắp đặt tại TP.HCM, Hà Nội, Đà Nẵng</li><li>Cần gấp? Gọi <a href="tel:{HOT_RAW}">{HOT}</a> hoặc Zalo <a href="{ZALO_URL}" target="_blank" rel="noopener">{ZALO}</a></li></ul></div>
-<form class="lead-form" novalidate data-endpoint="{LEAD_ENDPOINT}">
-<div class="lf2"><label>Họ và tên<input name="name" autocomplete="name" placeholder="Nguyễn Văn A"></label>
-<label><span>Số điện thoại <b>*</b></span><input name="phone" type="tel" autocomplete="tel" required placeholder="09xx xxx xxx"></label></div>
-<div class="lf2"><label>Công ty, nhà xe<input name="company" autocomplete="organization" placeholder="Tên doanh nghiệp (nếu có)"></label>
-<label>Tỉnh, thành phố<input name="province" placeholder="TP.HCM"></label></div>
-<div class="lf2"><label>Loại phương tiện<select name="vehicle">{veh_o}</select></label>
-<label>Số lượng<select name="qty">{qty_o}</select></label></div>
-<label>Nhu cầu<select name="need">{need_o}</select></label>
-<label>Ghi chú<textarea name="note" rows="3" placeholder="Thiết bị đang dùng, thời điểm cần lắp, yêu cầu khác…"></textarea></label>
-<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-<label class="lf-ok"><input type="checkbox" name="consent" required> <span>Tôi đồng ý để Magiwan (Công ty TNHH A.D.A) dùng thông tin trên để liên hệ tư vấn, báo giá.</span></label>
-<button class="btn btn-p arrow" type="submit">Gửi yêu cầu báo giá</button>
-<p class="lf-msg" role="status" aria-live="polite"></p>
-</form></div></div></{tag}>'''
-LEAD_FORM = lead_form()
-LEAD_FORM_C = lead_form('div', 'lead-c')
 
 # ---------------- Liên hệ ----------------
 MAIL_I = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
@@ -825,6 +841,7 @@ body = f'''<section class="dark lines hero"><div class="wrap hg">
 <div class="chips" style="margin-top:30px">{''.join(f'<a href="{{{{R}}}}{p["url"]}">{esc(p["title_t"])}</a>' for p in func)}</div>
 </div></section>
 
+<section class="sec-sm" style="padding-bottom:0"><div class="wrap">{CHECKLIST_BOX}</div></section>
 {LEAD_FORM}
 
 <section class="sec"><div class="wrap">
@@ -849,6 +866,12 @@ print('built', len(posts), 'posts', len(cats), 'cats')
 # ---------------- Gộp chuỗi tiếng Anh bổ sung vào i18n-en.js ----------------
 _ip = os.path.join(OUT, 'assets', 'js', 'i18n-en.js')
 EN_EXTRA_SEO = {
+ "Tài liệu miễn phí": "Free guide",
+ "Checklist chuẩn bị Nghị định 319/2026": "Decree 319/2026 preparation checklist",
+ "2 trang PDF: lộ trình lắp theo từng nhóm xe, 8 việc chủ xe cần làm ngay, bảng tự kiểm đội xe.": "2-page PDF (in Vietnamese): installation timeline by vehicle group, 8 actions for owners, fleet self-check table.",
+ "Số điện thoại / Zalo": "Phone / Zalo",
+ "Nhận checklist (PDF)": "Get the checklist (PDF)",
+ "Tôi đồng ý để Magiwan (Công ty TNHH A.D.A) dùng thông tin trên để gửi tài liệu và liên hệ tư vấn.": "I agree that Magiwan (A.D.A Co., Ltd.) may use this information to send the document and contact me.",
  "Sẵn sàng đáp ứng Nghị định 319/2026/NĐ-CP": "Ready for Decree 319/2026/ND-CP",
  "Nhận báo giá theo loại xe": "Get a quote by vehicle type",
  "Xem giải pháp theo loại xe": "Solutions by vehicle type",
