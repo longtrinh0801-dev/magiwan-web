@@ -400,7 +400,7 @@ def footer(r, cta=True):
   <li><b style="color:#fff">Đà Nẵng:</b> 39 Nguyễn Khoái, P. Hoà Cường, TP. Đà Nẵng</li>
   <li><a href="tel:{HOT_RAW}" style="color:var(--orange-l);font-weight:700">Hotline {HOT}</a><span class="sep">·</span><a href="mailto:contact@magiwan.com">contact@magiwan.com</a></li></ul>
 </div>
-<div class="ftr-bot"><span>© 2003–{YEAR} Công ty TNHH A.D.A – Magiwan. Bảo lưu mọi quyền.</span><span>Website dùng Google Analytics để thống kê lượt truy cập.</span><span>Magiwan · Wireless World</span></div>
+<div class="ftr-bot"><span>© 2003–{YEAR} Công ty TNHH A.D.A – Magiwan. Bảo lưu mọi quyền.</span><span><a href="{r}chinh-sach-bao-ve-du-lieu-ca-nhan/">Chính sách bảo vệ dữ liệu cá nhân</a></span><span>Website dùng Google Analytics để thống kê lượt truy cập.</span><span>Magiwan · Wireless World</span></div>
 </div></footer>
 <button class="totop" aria-label="Lên đầu trang">↑</button>
 <nav class="mbar" aria-label="Liên hệ nhanh"><a href="tel:{HOT_RAW}" data-ev="click_call">{ic("phone")}<span>Gọi {HOT}</span></a><a href="{ZALO_URL}" target="_blank" rel="noopener" data-ev="click_zalo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{SOC["zl"]}</svg><span>Zalo</span></a><a class="q" href="{r}lien-he/#bao-gia" data-ev="click_quote">{ic("news")}<span>Báo giá</span></a></nav>
@@ -963,6 +963,7 @@ EN_EXTRA_SEO = {
  'MDVR giám sát hành trình, camera AI theo NĐ 319': 'MDVR tracker with AI cameras for Decree 319',
  'Dashcam giám sát hành trình, camera AI theo NĐ 319': 'AI dashcam tracker for Decree 319',
  'Website dùng Google Analytics để thống kê lượt truy cập.': 'This website uses Google Analytics to measure visits.',
+ 'Chính sách bảo vệ dữ liệu cá nhân': 'Personal Data Protection Policy',
  'Thiết bị giám sát hành trình, camera AI | Magiwan': 'Vehicle trackers and AI cameras | Magiwan',
  'Magiwan (A.D.A, từ 2003): thiết bị giám sát hành trình, camera AI theo Nghị định 319/2026, giám sát nhiệt độ, nhiên liệu, phần mềm DragonFly.': 'Magiwan (A.D.A, since 2003): vehicle trackers and AI cameras for Decree 319/2026, temperature and fuel monitoring, and DragonFly fleet management software.',
  'Giám sát hành trình và': 'Vehicle tracking and', 'camera AI': 'AI cameras', 'cho đội xe': 'for your fleet',
