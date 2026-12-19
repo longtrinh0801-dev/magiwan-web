@@ -919,3 +919,20 @@ html .cta-band .btn-p,html[data-mode] .cta-band .btn-p{background:var(--grad);co
 .hdr-cta{flex:none}
 @media (min-width:1081px) and (max-width:1360px){.hdr-hot small{display:none}.hdr-hot{padding:0 13px}.hdr .wrap{gap:12px}.nav{margin-left:12px}.nav>li>a{padding:10px 8px;font-size:13.5px}}
 @media (min-width:1081px) and (max-width:1200px){.hdr .wrap{gap:10px;padding:0 16px}.nav{margin-left:4px}.nav>li>a{padding:10px 6px;font-size:13px}.hdr .brand img{height:30px;width:auto}.hdr-cta{gap:6px}.hdr-cta .btn-sm{padding:0 14px}.hdr-hot{padding:0 10px}}
+
+/* 19/12/2026 – thẻ Giải pháp theo loại xe (trang chủ): ảnh xe thật thay icon */
+.gcard .veh{position:relative;display:flex;align-items:flex-end;justify-content:center;height:150px;margin:-6px 0 18px;border-radius:16px;background:radial-gradient(60% 22% at 50% 88%,rgba(56,59,62,.16),transparent 70%),linear-gradient(180deg,#FFF6EE,#FDEBDD);border:1px solid #F6DCC6;padding:12px 16px 14px;overflow:hidden}
+.gcard .veh img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;transition:transform .3s;filter:drop-shadow(0 8px 10px rgba(56,59,62,.18))}
+.gcard:hover .veh img{transform:translateX(6px) scale(1.03)}
+
+/* 19/12/2026 – thẻ dịch vụ (trang chủ, /dich-vu/): ảnh minh hoạ thay icon */
+.gcard .svc-img{display:block;height:170px;margin:-4px 0 20px;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#FFF8F2,#FBEDE1);border:1px solid #F6DCC6}
+.gcard .svc-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.gcard .svc-img img[hidden]{display:none}
+.gcard .svc-img.fit{display:flex;align-items:center;padding:6px 8px;background:radial-gradient(60% 20% at 50% 90%,rgba(56,59,62,.15),transparent 70%),linear-gradient(180deg,#FFF6EE,#FDEBDD)}
+.gcard .svc-img.fit img{object-fit:contain;filter:drop-shadow(0 8px 10px rgba(56,59,62,.18))}
+.gcard:hover .svc-img img{transform:scale(1.04)}
+.gcard .svc-img.zoom{background:#fff}
+.gcard .svc-img.zoom img{transform:scale(1.5);transform-origin:97% 45%}
+.gcard:hover .svc-img.zoom img{transform:scale(1.54)}
+.gcard:has(.svc-img) .num{display:none}

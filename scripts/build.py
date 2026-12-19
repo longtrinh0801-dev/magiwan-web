@@ -609,6 +609,7 @@ def lead_form(tag='section', cls='sec bg-soft', show=''):
 </form></div></div></{tag}>'''
 LEAD_FORM = lead_form()
 LEAD_FORM_C = lead_form('div', 'lead-c', df_show())
+LEAD_FORM_HOME = lead_form(show=df_show())  # 19/12/2026: trang chủ có slideshow DragonFly như trang Liên hệ
 CHECKLIST_PDF = 'tai-lieu/checklist-nghi-dinh-319-2026.pdf'
 def checklist_box():
     opt = ''.join(f'<option>{esc(x)}</option>' for x in ['Xe khách trên 29 chỗ, xe giường nằm', 'Xe khách 8–29 chỗ, limousine', 'Xe tải hàng hoá', 'Xe đầu kéo, container', 'Taxi, xe công nghệ dưới 8 chỗ', 'Xe nội bộ, cứu thương, cứu hộ', 'Khác'])
@@ -874,8 +875,20 @@ body = f'''<section class="dark lines phero sm"><div class="wrap">{crumbs([('Li�
 page('lien-he/', 'Liên hệ – Magiwan | Công ty TNHH A.D.A', body, 'Liên hệ', 'Trụ sở 106-108 Thống Nhất, P. Phú Thọ Hoà, TP.HCM; chi nhánh Hà Nội, Đà Nẵng. Hotline 1900 6061.', cta=False)
 
 # ---------------- Dịch vụ hub ----------------
+# 19/12/2026: thẻ dịch vụ có ảnh minh hoạ thật thay icon (assets/img/svc/, DragonFly dùng df_hero VI/EN)
+SVC_IMG = {'Giải pháp quản lý phương tiện': ('assets/img/svc/svc_phuong_tien.webp', None, ''),  # ảnh banner xe đầu kéo + màn hình DragonFly do anh Long cung cấp
+           'Sản phẩm & thiết bị': ('assets/img/svc/svc_thiet_bi.webp', None, ''),
+           'DragonFly - Giám sát phương tiện': ('dragonfly/img/df_hero.svg', 'dragonfly/img/df_hero_en.svg', 'zoom'),
+           'Quản lý truy cập mạng WiFi': ('assets/img/svc/svc_wifi.webp', None, 'wifi')}
+def svc_top(icon, title):
+    m = SVC_IMG.get(title)
+    if not m: return f'<span class="ic">{ic(icon)}</span>'
+    vi, en, k = m
+    im = (f'<img class="lang-vi" src="{{{{R}}}}{vi}" alt="{esc(title)}" loading="lazy"><img class="lang-en" hidden src="{{{{R}}}}{en}" alt="{esc(title)}" loading="lazy">' if en
+          else f'<img src="{{{{R}}}}{vi}" alt="{esc(title)}" loading="lazy">')
+    return f'<span class="svc-img{" " + k if k else ""}">{im}</span>'
 def gcard(icon, title, desc, href, num='', feat=False):
-    return f'<a class="gcard rv{" feat" if feat else ""}" href="{{{{R}}}}{href}"><span class="num">{num}</span><span class="ic">{ic(icon)}</span><h3>{esc(title)}</h3><p>{esc(desc)}</p><span class="more">Tìm hiểu →</span></a>'
+    return f'<a class="gcard rv{" feat" if feat else ""}" href="{{{{R}}}}{href}"><span class="num">{num}</span>{svc_top(icon, title)}<h3>{esc(title)}</h3><p>{esc(desc)}</p><span class="more">Tìm hiểu →</span></a>'
 def first_exc(slug, fallback):
     p = by_slug.get(slug); return (p['exc'] if p and p['exc'] else fallback)
 SERV = [
@@ -903,7 +916,17 @@ def tile(cid):
 prod_tiles = ''.join(tile(c) for c in (336, 345, 344, 100, 101, 102, 103, 95) if c in cats)
 veh = [p for p in posts if 99 in p['categories']]
 func = [p for p in posts if 98 in p['categories']]
-sol_cards = ''.join(f'<a class="gcard rv" href="{{{{R}}}}{p["url"]}"><span class="ic">{ic("track" if i % 2 == 0 else "route")}</span><h3>{esc(p["title_t"])}</h3><p>{esc(cut(p["exc"], 140))}</p><span class="more">Xem giải pháp →</span></a>' for i, p in enumerate(veh[:6]))
+# 19/12/2026: thẻ giải pháp theo loại xe dùng ảnh xe thật (assets/img/veh/) thay icon
+def veh_img(t):
+    t = t.lower()
+    k = ('xe-khach-tren-29' if 'trên 29' in t else 'dau-keo' if 'đầu kéo' in t else 'tai-hang-hoa' if 'tải' in t else
+         'taxi' if 'taxi' in t else 'xe-khach-8-29' if '8' in t and '29' in t else 'noi-bo-cuu-thuong' if 'nội bộ' in t or 'cứu' in t else None)
+    return k
+def veh_top(p, i):
+    k = veh_img(p['title_t'])
+    if not k: return f'<span class="ic">{ic("track" if i % 2 == 0 else "route")}</span>'
+    return f'<span class="veh"><img src="{{{{R}}}}assets/img/veh/{k}.webp" alt="{esc(p["title_t"])}" loading="lazy"></span>'
+sol_cards = ''.join(f'<a class="gcard rv" href="{{{{R}}}}{p["url"]}">{veh_top(p, i)}<h3>{esc(p["title_t"])}</h3><p>{esc(cut(p["exc"], 140))}</p><span class="more">Xem giải pháp →</span></a>' for i, p in enumerate(veh[:6]))
 latest = [p for p in posts if set(p['categories']) & descendants(8)][:6]
 sp = [p for p in posts if set(p['categories']) & descendants(94) and p['date'][:4] >= '2023'][:4]
 n_posts = len(posts); n_prod = len([p for p in posts if set(p['categories']) & descendants(94)])
@@ -947,12 +970,12 @@ body = f'''<section class="dark lines hero"><div class="wrap hg">
 </div></section>
 
 <section class="sec-sm" style="padding-bottom:0"><div class="wrap">{CHECKLIST_BOX}</div></section>
-{LEAD_FORM}
+{LEAD_FORM_HOME}
 
 <section class="sec"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow">Tin tức & Bản tin</span><h2>Cập nhật từ Magiwan</h2></div><a class="btn btn-o arrow" href="{{{{R}}}}tin-tuc/">Tất cả {len(news)} bài viết</a></div>
 <div class="cards">{''.join(card(p) for p in latest)}</div></div></section>'''
-page('index.html', 'Thiết bị giám sát hành trình, camera AI | Magiwan', body, '', 'Magiwan (A.D.A, từ 2003): thiết bị giám sát hành trình, camera AI theo Nghị định 319/2026, giám sát nhiệt độ, nhiên liệu, phần mềm DragonFly.', depth=0)
+page('index.html', 'Thiết bị giám sát hành trình, camera AI | Magiwan', body, '', 'Magiwan (A.D.A, từ 2003): thiết bị giám sát hành trình, camera AI theo Nghị định 319/2026, giám sát nhiệt độ, nhiên liệu, phần mềm DragonFly.', depth=0, cta=False)  # 19/12/2026: bỏ khối Tư vấn giải pháp trên trang chủ (form báo giá đã đủ)
 
 # ---------------- Đăng nhập DragonFly (12/2026) ----------------
 # Search Console: nhiều lượt tìm "v4.adagps", "v4adagps", "dragonfly gps" ra magiwan.com nhưng không ai nhấp -> trang đích riêng.
