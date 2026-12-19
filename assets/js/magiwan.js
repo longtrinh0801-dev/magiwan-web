@@ -88,6 +88,9 @@
 // Đo chuyển đổi + form báo giá (12/2026): đẩy sự kiện vào dataLayer cho GTM/GA4
 (function(){
   var dl=window.dataLayer=window.dataLayer||[],en=(document.documentElement.getAttribute('data-lang')||document.documentElement.lang)==='en';
+  // Brevo: form đăng ký danh sách "Magiwan - Ban tin website" (chỉ gửi khi khách tick đồng ý nhận tin)
+  var BV='https://c1480e66.sibforms.com/serve/MUIFAC428h99t0-FWQcO7X1j08n-jGCIKWfE_zbrgArnDLV0F0ny29HPBYJm9hE3m8RhKZPMF0cQKsdLatgHZjDH1SBOuu22EB_G11lEjcQKOfrPu1xAvZkfTn3y8Hop7d_JLdAQyjo2-1gKpgbzNiKLtAgFMWJxDIlqhuDkp-8o3nWUxh8ITNS9pnEEdzfx_o3HS1QGgm74N7BhGA==';
+  function bv(em){try{fetch(BV,{method:'POST',mode:'no-cors',body:new URLSearchParams({EMAIL:em,email_address_check:'',locale:'en',html_type:'simple'})})}catch(e){}}
   function ev(name,extra){var o={event:name,page_path:location.pathname};for(var k in extra||{})o[k]=extra[k];dl.push(o);
     // gửi thẳng sang GA4 (G-KBYTMQ364K) qua Google tag đã nạp trong GTM
     try{if(typeof window.gtag==='function'){var q={};for(var j in extra||{})q[j]=extra[j];window.gtag('event',name,q)}}catch(e){}}
@@ -114,6 +117,7 @@
       var showDl=function(){if(!dl)return;msg.innerHTML=(en?'Thank you! Your checklist is ready: ':'Cảm ơn quý khách! Checklist đã sẵn sàng: ')+'<a href="'+dl+'" target="_blank" rel="noopener"><b>'+(en?'Download PDF (Vietnamese)':'Tải Checklist NĐ 319 (PDF)')+'</b></a>';msg.classList.add('good');ev('file_download',{form_id:fid,file_name:'checklist-nghi-dinh-319-2026.pdf'});try{window.open(dl,'_blank')}catch(e){}};
       var btn=f.querySelector('button[type=submit]'),ep=f.dataset.endpoint;
       if(ep){btn.disabled=true;msg.textContent=T.sending;
+        if(d.newsletter==='on')bv(d.email);
         fetch(ep,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)}).then(function(){msg.textContent=T.done;msg.classList.add('good');f.reset();showDl()})
         .catch(function(){msg.textContent=T.err;msg.classList.add('bad')}).then(function(){btn.disabled=false});return}
       var body=['Họ tên: '+d.name,'Điện thoại: '+d.phone,'Công ty: '+d.company,'Tỉnh/TP: '+d.province,'Loại xe: '+d.vehicle,'Số lượng: '+d.qty,'Nhu cầu: '+d.need,'Ghi chú: '+d.note,'Trang: '+d.page].join('\n');
@@ -131,7 +135,7 @@
       var nt=(f.querySelector('.lf-ok span')||{}).textContent||'';
       var btn=f.querySelector('button[type=submit]');btn.disabled=true;msg.textContent=T.sending;
       fetch(f.dataset.endpoint,{method:'POST',mode:'no-cors',body:new URLSearchParams({form:'newsletter',email:em,newsletter:'on',nl_text:nt,fid:'newsletter',page:location.href,lang:en?'en':'vi'})})
-        .then(function(){msg.textContent=T.nlok;msg.classList.add('good');f.reset();ev('sign_up',{method:'newsletter'})})
+        .then(function(){bv(em);msg.textContent=T.nlok;msg.classList.add('good');f.reset();ev('sign_up',{method:'newsletter'})})
         .catch(function(){msg.textContent=T.err;msg.classList.add('bad')}).then(function(){btn.disabled=false});});
   });
   // Banner cookie: chỉ bật cookie thống kê khi khách đồng ý (Consent Mode)
