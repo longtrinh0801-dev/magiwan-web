@@ -914,3 +914,8 @@ html .cta-band .btn-p,html[data-mode] .cta-band .btn-p{background:var(--grad);co
 .prose .mgw-jd .mgw-jd-task h3{margin:0}
 .prose .mgw-jd .mgw-jd-q,.prose .mgw-jd .mgw-jd-subj{width:max-content;max-width:100%}
 
+
+/* 19/12/2026 – sửa header tràn lề phải (hotline bị cắt) ở màn hình 1081–1360px */
+.hdr-cta{flex:none}
+@media (min-width:1081px) and (max-width:1360px){.hdr-hot small{display:none}.hdr-hot{padding:0 13px}.hdr .wrap{gap:12px}.nav{margin-left:12px}.nav>li>a{padding:10px 8px;font-size:13.5px}}
+@media (min-width:1081px) and (max-width:1200px){.hdr .wrap{gap:10px;padding:0 16px}.nav{margin-left:4px}.nav>li>a{padding:10px 6px;font-size:13px}.hdr .brand img{height:30px;width:auto}.hdr-cta{gap:6px}.hdr-cta .btn-sm{padding:0 14px}.hdr-hot{padding:0 10px}}
