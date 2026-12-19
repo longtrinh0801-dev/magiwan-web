@@ -391,7 +391,7 @@ def footer(r, cta=True):
     s = lambda k: f'<svg viewBox="0 0 24 24">{SOC[k]}</svg>'
     cta_h = f'''<section class="sec-sm" style="padding-top:24px;padding-bottom:0"><div class="wrap">
 <div class="cta-band rv"><div><span class="eyebrow">Tư vấn giải pháp</span><h2>Cần giải pháp giám sát cho đội xe, kho lạnh hay dự án IoT?</h2><p>Đội ngũ kỹ thuật Magiwan tư vấn, khảo sát và đề xuất cấu hình phù hợp với quy định và ngân sách của doanh nghiệp.</p></div>
-<div class="act"><a class="tel" href="tel:{HOT_RAW}">{HOT}</a><a class="btn btn-p arrow" href="{r}lien-he/#bao-gia">Gửi yêu cầu báo giá</a></div></div>
+<div class="act"><a class="tel" href="tel:{HOT_RAW}"><svg class="tel-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>{HOT}</a><a class="btn btn-p arrow" href="{r}lien-he/#bao-gia">Gửi yêu cầu báo giá</a></div></div>
 </div></section>''' if cta else ''
     return cta_h + f'''<footer class="ftr" style="margin-top:{24 if cta else 32}px"><div class="wrap">
 <div class="ftr-top">

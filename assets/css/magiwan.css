@@ -852,3 +852,17 @@ html[data-mode=warm] .df-show{background:#fffdfb}
 .dfs-tabs button:hover{border-color:#f0dccb;color:var(--orange-d)}
 .dfs-tabs button.on{background:var(--grad);color:#fff}
 @media (max-width:900px){.df-show{display:none}}
+
+/* Khối "Tư vấn giải pháp" cuối trang (12/2026): nền hồng nhạt, box 3D chuẩn ADA, gọn chiều cao, chữ rộng, icon điện thoại */
+html .cta-band,html[data-mode] .cta-band{background:linear-gradient(135deg,#FDF1E7 0%,#FBE6D6 55%,#F9DCC6 100%);color:var(--ink);border:1px solid #F3D7C1;border-radius:24px;padding:30px 48px;grid-template-columns:minmax(0,1fr) auto;gap:28px 40px;
+  box-shadow:8px 11px 0 rgba(235,127,47,.16),14px 20px 30px -12px rgba(120,60,20,.36)}
+html .cta-band::before,html[data-mode] .cta-band::before{display:none}
+html .cta-band h2,html[data-mode] .cta-band h2{color:var(--ink);margin:6px 0 10px;max-width:none}
+html .cta-band p,html[data-mode] .cta-band p{color:#4F555C;max-width:none}
+html .cta-band .eyebrow,html[data-mode] .cta-band .eyebrow{color:var(--orange-text)}
+html .cta-band .eyebrow::before,html[data-mode] .cta-band .eyebrow::before{background:var(--orange)}
+html .cta-band .tel,html[data-mode] .cta-band .tel{display:inline-flex;align-items:center;gap:12px;color:var(--orange-text);white-space:nowrap}
+html .cta-band .tel:hover,html[data-mode] .cta-band .tel:hover{color:var(--orange-d)}
+.cta-band .tel-ic{width:44px;height:44px;padding:10px;border-radius:50%;background:var(--grad);fill:#fff;flex:none;box-shadow:0 6px 14px -6px rgba(229,113,45,.6)}
+html .cta-band .btn-p,html[data-mode] .cta-band .btn-p{background:var(--grad);color:#fff;box-shadow:0 10px 22px -10px rgba(226,102,31,.7)}
+@media (max-width:900px){html .cta-band,html[data-mode] .cta-band{grid-template-columns:1fr;padding:26px 24px}.cta-band .tel-ic{width:36px;height:36px;padding:8px}}
