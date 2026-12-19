@@ -1533,7 +1533,7 @@ for _rp in sorted(_pages):
     if _fq: _lds_vi.append(_fq)
     _head_seo(soup, _u, 'vi', _title, _d_vi, _ogp, _kind, _alts, _lds_vi, _robots)
     open(_fp, 'w').write(str(soup))
-    if _robots: continue
+    if _robots or re.search(r'/page/\d+/$', _u): continue  # trang phân trang: không đưa vào sitemap
     _SM.append((_u, _post['date'][:10] if _post else None, _alts))
     if _has_en: _SM.append((_EN_URLS[_u], _post['date'][:10] if _post else None, _alts))
 
@@ -1577,3 +1577,26 @@ if(!p&&location.pathname!=='/'){location.replace('/');return}\nfor(var i=0;i<c.l
 _f4 = os.path.join(OUT, '404.html'); _h4 = open(_f4).read()
 if 'MGW_URLS' not in _h4: open(_f4, 'w').write(_h4.replace('</head>', _SMART404 + '</head>', 1))
 print('smart404', len(_urls), 'urls')
+
+# ---------------- Chuyển hướng bổ sung cho URL Google báo 404 (12/2026) ----------------
+def _redir_page(src, dst):
+    fp = os.path.join(OUT, src, 'index.html')
+    if os.path.exists(fp) or not os.path.isfile(os.path.join(OUT, dst, 'index.html')): return 0
+    os.makedirs(os.path.dirname(fp), exist_ok=True)
+    _r = '../' * src.count('/')
+    open(fp, 'w').write(f'<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Magiwan</title><meta http-equiv="refresh" content="0; url={_r}{dst}"><link rel="canonical" href="{SITE}{dst}"><meta name="robots" content="noindex,follow"></head><body><p><a href="{_r}{dst}">{dst}</a></p></body></html>')
+    return 1
+_nr = 0
+for _sl, _dst in REDIRECTS.items():  # bản tiếng Anh của bài đã chuyển hướng
+    _nr += _redir_page(f'en/{_sl}/', f'en/{_dst}/')
+for _root, _dirs, _files in os.walk(OUT):  # trang phân trang vượt quá số trang hiện có -> trang 1
+    if os.path.basename(_root) != 'page': continue
+    _ns = [int(d) for d in _dirs if d.isdigit()]
+    if not _ns: continue
+    _base = os.path.relpath(os.path.dirname(_root), OUT).replace(os.sep, '/') + '/'
+    if _base == './': _base = ''
+    for _n in range(max(_ns) + 1, max(_ns) + 16):
+        _nr += _redir_page(f'{_base}page/{_n}/', _base)
+for _src, _dst in [('danh-muc/dich-vu/giai-phap/gaii-phap-theo-loai-phuong-tien/page/2/', 'danh-muc/dich-vu/giai-phap/gaii-phap-theo-loai-phuong-tien/')]:  # Search Console báo 404
+    _nr += _redir_page(_src, _dst)
+print('extra redirects', _nr)
