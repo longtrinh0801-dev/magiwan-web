@@ -439,6 +439,8 @@ def page(path, title, body, active='', desc='', depth=None, og=None, cta=True):
 <html lang="vi" data-root="{r}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 {GA_TAG}
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>window.OneSignalDeferred=window.OneSignalDeferred||[];OneSignalDeferred.push(async function(OneSignal){{await OneSignal.init({{appId:"e830287f-5fca-4809-9ddd-03ad839c29c8"}});}});</script>
 <title>{esc(title)}</title><meta name="description" content="{desc}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{desc}"><meta property="og:site_name" content="Magiwan">
 {f'<meta property="og:image" content="{r}{og}">' if og else ''}
