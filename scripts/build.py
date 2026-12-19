@@ -739,7 +739,8 @@ def listing(base, title, plist, active, crumb, intro='', chips='', subcats='', e
     total_en = max(1, math.ceil(len(pl_en) / PER))  # bản EN phân trang riêng (12/2026): chỉ bài đã có EN, 12 bài/trang
     for n in range(1, total + 1):
         chunk = plist[(n - 1) * PER: n * PER]
-        grid = ''.join(card(p) for p in chunk) or '<p>Chưa có bài viết trong chuyên mục này.</p>'
+        _job = base.rstrip('/').endswith('tuyen-dung')
+        grid = ''.join(card(p) for p in chunk) or ('<p class="cat-empty">' + ('Hiện chưa có vị trí tuyển dụng nào đang mở.' if _job else 'Chưa có bài viết trong chuyên mục này.') + '</p>')
         path = base + (f'page/{n}/' if n > 1 else '')
         en1 = en_on and n <= total_en
         if en1 and n > 1: EN_EXTRA.setdefault(f'{title} – Trang {n} – Magiwan', f'{en_s(title)} – Page {n} – Magiwan')
@@ -747,6 +748,7 @@ def listing(base, title, plist, active, crumb, intro='', chips='', subcats='', e
         list_h = f'<div class="cards">{grid}</div>{pager(base, n, total)}'
         if en1:
             grid_en = (f'<div class="cards">{"".join(card_en(p) for p in pl_en[(n - 1) * PER: n * PER])}</div>{pager(base, n, total_en)}' if pl_en else
+                       ('<p class="muted cat-empty">' + ('There are no open positions at the moment.' if _job else 'There are no articles in this category yet.') + '</p>') if not plist else
                        f'<p class="muted">Articles in this category are available in Vietnamese. <a href="{SITE}{base}" onclick="try{{localStorage.setItem(\'mgw-lang\',\'vi\')}}catch(e){{}}">View the Vietnamese page →</a></p>')
             list_h = f'<div class="lang-vi">{list_h}</div><div class="lang-en" hidden>{grid_en}</div>'
         body = f'''<section class="dark lines phero cat"><div class="wrap">{crumbs(crumb)}<span class="eyebrow" style="margin-top:18px">{esc(eyebrow)}</span>
@@ -1498,7 +1500,7 @@ for _rp in sorted(_pages):
         continue
     _robots = 'noindex,follow' if (_u in _NOINDEX_URLS or (_NOINDEX_PREFIX and _u.startswith(_NOINDEX_PREFIX))) else None
     soup = BeautifulSoup(_h, 'lxml')
-    if not _robots and _u.startswith('danh-muc/') and not soup.select('a.card') and not soup.select_one('article.prose') and not soup.select_one('.lang-vi') and len((soup.find('main') or soup).get_text(' ', strip=True)) < 600:
+    if not _robots and _u.startswith('danh-muc/') and not soup.select('a.card') and not soup.select_one('article.prose') and (soup.select_one('.cat-empty') or (not soup.select_one('.lang-vi') and len((soup.find('main') or soup).get_text(' ', strip=True)) < 600)):
         _robots = 'noindex,follow'  # chuyên mục trống
     _tf = TITLE_FIX.get(_u)
     if _tf and 'Magiwan' not in _tf and len(_tf) + 10 <= 60: _tf += ' – Magiwan'
