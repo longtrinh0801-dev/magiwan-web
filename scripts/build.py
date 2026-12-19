@@ -1547,7 +1547,9 @@ for _rp in sorted(_pages):
     # bản tiếng Anh tĩnh
     if _has_en:
         en = BeautifulSoup(str(soup), 'lxml')
-        for b in en.select('.lang-vi'): b.decompose()
+        for b in en.select('.lang-vi'):
+            for st in b.find_all('style'): (en.head or en).append(st.extract())  # giữ CSS nhúng trong khối VI (vd. trang Giới thiệu) cho bản EN
+            b.decompose()
         for b in en.select('.lang-en'): del b['hidden']
         def _walk(n):
             for c in list(n.children):
