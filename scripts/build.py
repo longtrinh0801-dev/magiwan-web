@@ -549,7 +549,31 @@ EN_EXTRA.update({'Giờ làm việc:': 'Office hours:', 'Thứ Hai – Thứ Sá
 # ---------------- Form báo giá (12/2026) ----------------
 # LEAD_ENDPOINT: URL web app Apps Script ghi vào Google Sheet "Magiwan – Yêu cầu báo giá". Để trống: form mở email gửi contact@magiwan.com.
 LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzrTC4T4eAU4N-OFMhVky_UTp7VONS0ChPc7AtherAwBhAIw2I0Kx8h4c_uRc0GW0IeOw/exec'
-def lead_form(tag='section', cls='sec bg-soft'):
+# Khung trình chiếu animation DragonFly (cột trái form báo giá trang Liên hệ, 12/2026)
+DF_SLIDES = [('df_hero', 'Tổng quan', 'Overview', 8), ('gs_map', 'Trực tuyến', 'Live map', 8),
+             ('df_video', 'Video AI', 'AI video', 8), ('df_sensors', 'Cảm biến', 'Sensors', 25),
+             ('df_fms', 'Đội xe', 'Fleet', 8), ('gs_report', 'Báo cáo', 'Reports', 8),
+             ('df_app', 'App', 'App', 8), ('df_luong', 'NĐ 319', 'Decree 319', 8)]
+EN_EXTRA.update({vi: en for _, vi, en, _ in DF_SLIDES})
+EN_EXTRA.update({'Xem giới thiệu DragonFly': 'About DragonFly', 'DragonFly – giám sát phương tiện': 'DragonFly – vehicle monitoring'})
+def df_show():
+    def _im(cl, f, k, alt):
+        at = ('src="{{R}}dragonfly/img/' if k == 0 else 'data-src="') + f + '.svg"'
+        return f'<img class="{cl}"{" hidden" if cl == "lang-en" else ""} {at} alt="{esc(alt)}"' + (' loading="lazy"' if cl == 'lang-en' else '') + '>'
+    sl = ''.join(f'<figure class="dfs-sl{" on" if k == 0 else ""}" data-t="{t}">' + _im('lang-vi', f, k, vi) + _im('lang-en', f + '_en', k, en) + '</figure>' for k, (f, vi, en, t) in enumerate(DF_SLIDES))
+    tb = ''.join(f'<button type="button" role="tab" aria-selected="{"true" if k == 0 else "false"}"{" class=on" if k == 0 else ""}>{esc(vi)}</button>' for k, (f, vi, en, t) in enumerate(DF_SLIDES))
+    return f'''<div class="df-show" data-df-show><div class="dfs-top"><b>DragonFly – giám sát phương tiện</b><a class="arrow" href="{{{{R}}}}dragonfly/">Xem giới thiệu DragonFly</a></div>
+<div class="dfs-stage">{sl}<span class="dfs-bar"><i></i></span></div><div class="dfs-tabs" role="tablist">{tb}</div></div>
+<script>(function(){{var r=document.currentScript.previousElementSibling,ss=r.querySelectorAll('.dfs-sl'),bs=r.querySelectorAll('.dfs-tabs button'),bar=r.querySelector('.dfs-bar i'),i=0,tm,left,st,hold=false;
+var base=(ss[0].querySelector('img[src]')||{{getAttribute:function(){{return ''}}}}).getAttribute('src').replace(/[^/]*$/,'');
+function ld(k){{var f=ss[(k+ss.length)%ss.length];f.querySelectorAll('img[data-src]').forEach(function(m){{m.src=base+m.getAttribute('data-src');m.removeAttribute('data-src')}})}}
+function run(ms){{clearTimeout(tm);st=Date.now();left=ms;bar.style.transition='none';bar.style.width=(100-ms/(+ss[i].dataset.t*1000)*100)+'%';void bar.offsetWidth;bar.style.transition='width '+ms+'ms linear';bar.style.width='100%';tm=setTimeout(function(){{go(i+1)}},ms)}}
+function go(k){{k=(k+ss.length)%ss.length;ld(k);ld(k+1);ss[i].classList.remove('on');bs[i].classList.remove('on');bs[i].setAttribute('aria-selected','false');i=k;ss[i].classList.add('on');bs[i].classList.add('on');bs[i].setAttribute('aria-selected','true');left=+ss[i].dataset.t*1000;st=Date.now();bar.style.transition='none';bar.style.width='0';if(!hold)run(left)}}
+bs.forEach(function(b,k){{b.addEventListener('click',function(){{go(k)}})}});
+r.addEventListener('mouseenter',function(){{hold=true;clearTimeout(tm);left-=Date.now()-st;st=Date.now();var w=getComputedStyle(bar).width;bar.style.transition='none';bar.style.width=w}});
+r.addEventListener('mouseleave',function(){{hold=false;run(Math.max(left,800))}});
+ld(1);run(+ss[0].dataset.t*1000)}})();</script>'''
+def lead_form(tag='section', cls='sec bg-soft', show=''):
     opt = lambda xs: ''.join(f'<option>{esc(x)}</option>' for x in xs)
     veh_o = opt(['Xe khách trên 29 chỗ, xe giường nằm', 'Xe khách 8–29 chỗ, limousine', 'Xe tải hàng hoá', 'Xe đầu kéo, container', 'Taxi, xe công nghệ dưới 8 chỗ', 'Xe nội bộ, cứu thương, cứu hộ', 'Xe công trình, xe bồn', 'Kho lạnh, chuỗi lạnh', 'Khác'])
     qty_o = opt(['1–5 xe', '6–20 xe', '21–50 xe', '51–200 xe', 'Trên 200 xe'])
@@ -557,7 +581,7 @@ def lead_form(tag='section', cls='sec bg-soft'):
     return f'''<{tag} class="{cls} lead-sec" id="bao-gia"><div class="wrap"><div class="lead-grid">
 <div class="lead-intro"><span class="eyebrow">Báo giá theo loại xe</span><h2>Nhận cấu hình và báo giá cho đội xe của bạn</h2>
 <p>Cho Magiwan biết loại xe, số lượng và nhu cầu. Kỹ sư của chúng tôi sẽ liên hệ lại để tư vấn cấu hình đúng quy định và phù hợp ngân sách.</p>
-<ul class="lead-ul"><li>Cấu hình theo từng mốc của Nghị định 319/2026</li><li>Thiết bị, phần mềm DragonFly và lắp đặt tại TP.HCM, Hà Nội, Đà Nẵng</li><li>Cần gấp? Gọi <a href="tel:{HOT_RAW}">{HOT}</a> hoặc Zalo <a href="{ZALO_URL}" target="_blank" rel="noopener">{ZALO}</a></li></ul></div>
+<ul class="lead-ul"><li>Cấu hình theo từng mốc của Nghị định 319/2026</li><li>Thiết bị, phần mềm DragonFly và lắp đặt tại TP.HCM, Hà Nội, Đà Nẵng</li><li>Cần gấp? Gọi <a href="tel:{HOT_RAW}">{HOT}</a> hoặc Zalo <a href="{ZALO_URL}" target="_blank" rel="noopener">{ZALO}</a></li></ul>{show}</div>
 <form class="lead-form" novalidate data-endpoint="{LEAD_ENDPOINT}">
 <div class="lf2"><label>Họ và tên<input name="name" autocomplete="name" placeholder="Nguyễn Văn A"></label>
 <label><span>Số điện thoại <b>*</b></span><input name="phone" type="tel" autocomplete="tel" required placeholder="09xx xxx xxx"></label></div>
@@ -575,7 +599,7 @@ def lead_form(tag='section', cls='sec bg-soft'):
 <p class="lf-msg" role="status" aria-live="polite"></p>
 </form></div></div></{tag}>'''
 LEAD_FORM = lead_form()
-LEAD_FORM_C = lead_form('div', 'lead-c')
+LEAD_FORM_C = lead_form('div', 'lead-c', df_show())
 CHECKLIST_PDF = 'tai-lieu/checklist-nghi-dinh-319-2026.pdf'
 def checklist_box():
     opt = ''.join(f'<option>{esc(x)}</option>' for x in ['Xe khách trên 29 chỗ, xe giường nằm', 'Xe khách 8–29 chỗ, limousine', 'Xe tải hàng hoá', 'Xe đầu kéo, container', 'Taxi, xe công nghệ dưới 8 chỗ', 'Xe nội bộ, cứu thương, cứu hộ', 'Khác'])
