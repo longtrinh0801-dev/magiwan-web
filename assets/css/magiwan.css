@@ -821,3 +821,15 @@ html[data-mode=warm] .lead-form{background:#fffdfb}
 /* Header màn hình hẹp: không tràn ngang */
 @media (max-width:400px){.hdr .wrap{padding-left:12px;padding-right:12px;gap:6px}.hdr .brand img{height:26px;width:auto}}
 @media (max-width:340px){.hdr .brand img{height:22px}.hdr .tools{gap:0}}
+
+/* 12/2026: hộp nhận bản tin + banner cookie */
+.nl-box .nl-form{display:grid;gap:12px}
+.lf-ok a{color:var(--orange-text);text-decoration:underline}
+.ck-bar{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:760px;margin:0 auto;display:flex;gap:16px;align-items:center;justify-content:space-between;background:#fff;color:#383B3E;border:1px solid #f0dccb;border-radius:14px;padding:14px 18px;box-shadow:0 18px 40px -16px rgba(0,0,0,.35);font-size:14px;line-height:1.5}
+.ck-bar[hidden]{display:none}
+.ck-bar p{margin:0}
+.ck-bar a{color:var(--orange-text);text-decoration:underline}
+.ck-bar .ck-act{display:flex;gap:8px;flex:none}
+.ck-bar .btn{padding:9px 16px;font-size:14px}
+.ck-bar .btn-ghost{background:#fff;color:#383B3E;border:1px solid #d9dcdf}
+@media (max-width:768px){.ck-bar{flex-direction:column;align-items:stretch;bottom:84px}.ck-bar .ck-act{justify-content:flex-end}}

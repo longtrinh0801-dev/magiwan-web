@@ -400,20 +400,23 @@ def footer(r, cta=True):
   <li><b style="color:#fff">Đà Nẵng:</b> 39 Nguyễn Khoái, P. Hoà Cường, TP. Đà Nẵng</li>
   <li><a href="tel:{HOT_RAW}" style="color:var(--orange-l);font-weight:700">Hotline {HOT}</a><span class="sep">·</span><a href="mailto:contact@magiwan.com">contact@magiwan.com</a></li></ul>
 </div>
-<div class="ftr-bot"><span>© 2003–{YEAR} Công ty TNHH A.D.A – Magiwan. Bảo lưu mọi quyền.</span><span><a href="{r}chinh-sach-bao-ve-du-lieu-ca-nhan/">Chính sách bảo vệ dữ liệu cá nhân</a></span><span>Website dùng Google Analytics để thống kê lượt truy cập.</span><span>Magiwan · Wireless World</span></div>
+<div class="ftr-bot"><span>© 2003–{YEAR} Công ty TNHH A.D.A – Magiwan. Bảo lưu mọi quyền.</span><span><a href="{r}chinh-sach-bao-ve-du-lieu-ca-nhan/">Chính sách bảo vệ dữ liệu cá nhân</a></span></div>
 </div></footer>
+<div class="ck-bar" role="dialog" aria-label="Cookie" hidden><p>Magiwan dùng cookie thống kê (Google Analytics) để cải thiện website. Bạn đồng ý cho phép không? <a href="{r}chinh-sach-bao-ve-du-lieu-ca-nhan/">Chính sách bảo vệ dữ liệu cá nhân</a></p><div class="ck-act"><button type="button" class="btn btn-ghost" data-ck="denied">Từ chối</button><button type="button" class="btn btn-p" data-ck="granted">Đồng ý</button></div></div>
 <button class="totop" aria-label="Lên đầu trang">↑</button>
 <nav class="mbar" aria-label="Liên hệ nhanh"><a href="tel:{HOT_RAW}" data-ev="click_call">{ic("phone")}<span>Gọi {HOT}</span></a><a href="{ZALO_URL}" target="_blank" rel="noopener" data-ev="click_zalo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{SOC["zl"]}</svg><span>Zalo</span></a><a class="q" href="{r}lien-he/#bao-gia" data-ev="click_quote">{ic("news")}<span>Báo giá</span></a></nav>
 <div class="search-ov" role="dialog" aria-label="Tìm kiếm"><div class="search-box"><input type="search" placeholder="Tìm sản phẩm, giải pháp, bài viết…" aria-label="Từ khóa"><div class="search-res"></div></div></div>
 <script src="{r}assets/js/magiwan.js?v={ASSET_V}" defer></script>'''
 
 # Thẻ Google (GA4 tài sản "Magiwan – magiwan.com", luồng web magiwan.com)
-GA_TAG = '''<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KQF29H9G"></script>
-<script>
+GA_TAG = '''<script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  var _mgc = 'denied'; try { if (localStorage.getItem('mgw-consent') === 'granted') _mgc = 'granted'; } catch (e) {}
+  gtag('consent', 'default', {analytics_storage: _mgc, ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
   gtag('js', new Date());
-</script>'''
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KQF29H9G"></script>'''
 
 _pf = os.path.join(ROOT, 'content', 'page_faq.json')
 PAGE_FAQ = {k: v for k, v in (json.load(open(_pf, encoding='utf-8')) if os.path.isfile(_pf) else {}).items() if not k.startswith('_')}
@@ -561,9 +564,11 @@ def lead_form(tag='section', cls='sec bg-soft'):
 <div class="lf2"><label>Loại phương tiện<select name="vehicle">{veh_o}</select></label>
 <label>Số lượng<select name="qty">{qty_o}</select></label></div>
 <label>Nhu cầu<select name="need">{need_o}</select></label>
+<label>Email<input name="email" type="email" autocomplete="email" placeholder="ten@congty.vn (không bắt buộc)"></label>
 <label>Ghi chú<textarea name="note" rows="3" placeholder="Thiết bị đang dùng, thời điểm cần lắp, yêu cầu khác…"></textarea></label>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-<label class="lf-ok"><input type="checkbox" name="consent" required> <span>Tôi đồng ý để Magiwan (Công ty TNHH A.D.A) dùng thông tin trên để liên hệ tư vấn, báo giá.</span></label>
+<label class="lf-ok"><input type="checkbox" name="consent" required> <span>Tôi đồng ý để Magiwan (Công ty TNHH A.D.A) dùng thông tin trên để liên hệ tư vấn, báo giá. Xem <a href="{{{{R}}}}chinh-sach-bao-ve-du-lieu-ca-nhan/" target="_blank">Chính sách bảo vệ dữ liệu cá nhân</a>.</span></label>
+<label class="lf-ok"><input type="checkbox" name="newsletter"> <span>Tôi muốn nhận bản tin, bài viết mới qua email (không bắt buộc, huỷ bất cứ lúc nào).</span></label>
 <button class="btn btn-p arrow" type="submit">Gửi yêu cầu báo giá</button>
 <p class="lf-msg" role="status" aria-live="polite"></p>
 </form></div></div></{tag}>'''
@@ -577,13 +582,23 @@ def checklist_box():
 <form class="lead-form ck-form" novalidate data-endpoint="{LEAD_ENDPOINT}" data-fid="checklist-319" data-dl="/{CHECKLIST_PDF}">
 <div class="lf2"><label>Họ và tên<input name="name" autocomplete="name" placeholder="Nguyễn Văn A"></label>
 <label><span>Số điện thoại / Zalo <b>*</b></span><input name="phone" type="tel" autocomplete="tel" required placeholder="09xx xxx xxx"></label></div>
+<label>Email<input name="email" type="email" autocomplete="email" placeholder="ten@congty.vn (không bắt buộc)"></label>
 <label>Loại phương tiện<select name="vehicle">{opt}</select></label>
 <input type="hidden" name="need" value="Tải Checklist NĐ 319"><input type="hidden" name="qty" value="">
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-<label class="lf-ok"><input type="checkbox" name="consent" required> <span>Tôi đồng ý để Magiwan (Công ty TNHH A.D.A) dùng thông tin trên để gửi tài liệu và liên hệ tư vấn.</span></label>
+<label class="lf-ok"><input type="checkbox" name="consent" required> <span>Tôi đồng ý để Magiwan (Công ty TNHH A.D.A) dùng thông tin trên để gửi tài liệu và liên hệ tư vấn. Xem <a href="{{{{R}}}}chinh-sach-bao-ve-du-lieu-ca-nhan/" target="_blank">Chính sách bảo vệ dữ liệu cá nhân</a>.</span></label>
+<label class="lf-ok"><input type="checkbox" name="newsletter"> <span>Tôi muốn nhận bản tin, bài viết mới qua email (không bắt buộc, huỷ bất cứ lúc nào).</span></label>
 <button class="btn btn-p arrow" type="submit">Nhận checklist (PDF)</button>
 <p class="lf-msg" role="status" aria-live="polite"></p></form></div></aside>'''
 CHECKLIST_BOX = checklist_box()
+NL_BOX = f'''<aside class="ck-box nl-box" id="nhan-tin"><div class="ck-in"><div class="ck-txt"><span class="eyebrow">Bản tin Magiwan</span><h3>Nhận tin quy định và công nghệ giám sát xe</h3>
+<p>Văn bản mới về giám sát hành trình, camera AI và mẹo vận hành đội xe. Tối đa 2 email mỗi tháng.</p></div>
+<form class="nl-form lead-form" novalidate data-endpoint="{LEAD_ENDPOINT}" data-fid="newsletter">
+<label><span>Email <b>*</b></span><input name="email" type="email" autocomplete="email" required placeholder="ten@congty.vn"></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="lf-ok"><input type="checkbox" name="newsletter" required> <span>Tôi đồng ý để Công ty TNHH A.D.A (Magiwan) dùng email này để gửi bản tin và bài viết mới. Tôi có thể huỷ đăng ký bất cứ lúc nào. Xem <a href="{{{{R}}}}chinh-sach-bao-ve-du-lieu-ca-nhan/" target="_blank">Chính sách bảo vệ dữ liệu cá nhân</a>.</span></label>
+<button class="btn btn-p arrow" type="submit">Đăng ký nhận tin</button>
+<p class="lf-msg" role="status" aria-live="polite"></p></form></div></aside>'''
 
 _PUB = [q for q in posts if not q.get('draft')]; _PUB_I = {id(q): k for k, q in enumerate(_PUB)}
 DRAFT_BANNER = '<div class="mgw-draft" data-mgw-draft="1" style="background:#FDEBDD;border:2px dashed #EB7F2F;color:#383B3E;border-radius:10px;padding:12px 16px;margin:0 0 20px;font-weight:600">BẢN NHÁP – chưa xuất bản. Trang này không có trong danh sách bài, menu, tìm kiếm, sitemap và không cho Google lập chỉ mục; link chỉ dùng để duyệt bài.</div>'
@@ -606,7 +621,7 @@ for i, p in enumerate(posts):
 <h1>{esc(p["title_t"])}</h1><div class="meta"><span>{vdate(p["date"])}</span><span>{catlinks}</span></div></div></section>
 <div class="wrap layout full"><article class="prose">{DRAFT_BANNER if p.get('draft') else ''}{lead}{body_html if body_html else '<p><em>Nội dung bài viết đang được cập nhật.</em></p>'}
 <div class="share"><span>Chia sẻ:</span><a href="https://www.facebook.com/sharer/sharer.php?u={SITE}{p["slug"]}/" target="_blank" rel="noopener">Facebook</a><a href="https://zalo.me/share?u={SITE}{p["slug"]}/" target="_blank" rel="noopener">Zalo</a><a href="mailto:?subject={urllib.parse.quote(p["title_t"])}&body={SITE}{p["slug"]}/">Email</a></div>
-{CHECKLIST_BOX if ('319' in p['slug'] or 99 in p['categories']) else ''}{related_box(p)}{pn}</article></div>'''
+{CHECKLIST_BOX if ('319' in p['slug'] or 99 in p['categories']) else NL_BOX}{related_box(p)}{pn}</article></div>'''
     page(p['url'], f'{p["title_t"]} – Magiwan', body, top_section(p['pcat']), p['exc'], og=p.get('og_local') or fm_url(p, 'large'))
 
 DRAFT_URLS = {q['url'] for q in posts if q.get('draft')}
@@ -964,6 +979,19 @@ EN_EXTRA_SEO = {
  'Dashcam giám sát hành trình, camera AI theo NĐ 319': 'AI dashcam tracker for Decree 319',
  'Website dùng Google Analytics để thống kê lượt truy cập.': 'This website uses Google Analytics to measure visits.',
  'Chính sách bảo vệ dữ liệu cá nhân': 'Personal Data Protection Policy',
+ 'Email': 'Email',
+ 'Xem': 'See our',
+ 'Tôi đồng ý để Magiwan (Công ty TNHH A.D.A) dùng thông tin trên để liên hệ tư vấn, báo giá. Xem': 'I agree that Magiwan (A.D.A Co., Ltd.) may use this information to contact me with advice and a quote. See our',
+ 'Tôi đồng ý để Magiwan (Công ty TNHH A.D.A) dùng thông tin trên để gửi tài liệu và liên hệ tư vấn. Xem': 'I agree that Magiwan (A.D.A Co., Ltd.) may use this information to send the document and contact me. See our',
+ 'Tôi muốn nhận bản tin, bài viết mới qua email (không bắt buộc, huỷ bất cứ lúc nào).': 'I would like to receive newsletters and new articles by email (optional, unsubscribe at any time).',
+ 'Bản tin Magiwan': 'Magiwan newsletter',
+ 'Nhận tin quy định và công nghệ giám sát xe': 'Get regulation and vehicle-tracking tech updates',
+ 'Văn bản mới về giám sát hành trình, camera AI và mẹo vận hành đội xe. Tối đa 2 email mỗi tháng.': 'New regulations on vehicle tracking, AI cameras and fleet tips. At most 2 emails a month.',
+ 'Tôi đồng ý để Công ty TNHH A.D.A (Magiwan) dùng email này để gửi bản tin và bài viết mới. Tôi có thể huỷ đăng ký bất cứ lúc nào. Xem': 'I agree that A.D.A Co., Ltd. (Magiwan) may use this email to send newsletters and new articles. I can unsubscribe at any time. See our',
+ 'Đăng ký nhận tin': 'Subscribe',
+ 'Magiwan dùng cookie thống kê (Google Analytics) để cải thiện website. Bạn đồng ý cho phép không?': 'Magiwan uses analytics cookies (Google Analytics) to improve this website. Do you allow them?',
+ 'Từ chối': 'Decline',
+ 'Đồng ý': 'Accept',
  'Thiết bị giám sát hành trình, camera AI | Magiwan': 'Vehicle trackers and AI cameras | Magiwan',
  'Magiwan (A.D.A, từ 2003): thiết bị giám sát hành trình, camera AI theo Nghị định 319/2026, giám sát nhiệt độ, nhiên liệu, phần mềm DragonFly.': 'Magiwan (A.D.A, since 2003): vehicle trackers and AI cameras for Decree 319/2026, temperature and fuel monitoring, and DragonFly fleet management software.',
  'Giám sát hành trình và': 'Vehicle tracking and', 'camera AI': 'AI cameras', 'cho đội xe': 'for your fleet',

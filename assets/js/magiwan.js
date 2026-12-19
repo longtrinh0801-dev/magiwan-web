@@ -96,9 +96,9 @@
     else if(h.indexOf('tel:')===0)ev('click_call',{link_url:h});
     else if(h.indexOf('zalo.me/0')>-1)ev('click_zalo',{link_url:h});
     else if(h.indexOf('mailto:')===0)ev('click_email',{link_url:h});},true);
-  var T=en?{req:'Please enter a valid phone number.',ok:'Please tick the consent box.',sending:'Sending…',done:'Thank you! Magiwan will contact you soon. Urgent? Call 1900 6061.',mail:'Your email app will open with the request filled in – just press Send. No email app? Call 1900 6061 or message Zalo 0906 997 565.',err:'Could not send. Please call 1900 6061 or message Zalo 0906 997 565.'}
-    :{req:'Vui lòng nhập số điện thoại hợp lệ.',ok:'Vui lòng đánh dấu đồng ý để Magiwan liên hệ.',sending:'Đang gửi…',done:'Cảm ơn quý khách! Magiwan sẽ liên hệ lại sớm. Cần gấp, vui lòng gọi 1900 6061.',mail:'Ứng dụng email sẽ mở sẵn nội dung yêu cầu, quý khách chỉ cần bấm Gửi. Nếu không mở được, vui lòng gọi 1900 6061 hoặc nhắn Zalo 0906 997 565.',err:'Chưa gửi được. Vui lòng gọi 1900 6061 hoặc nhắn Zalo 0906 997 565.'};
-  document.querySelectorAll('form.lead-form').forEach(function(f){
+  var T=en?{req:'Please enter a valid phone number.',ok:'Please tick the consent box.',sending:'Sending…',done:'Thank you! Magiwan will contact you soon. Urgent? Call 1900 6061.',mail:'Your email app will open with the request filled in – just press Send. No email app? Call 1900 6061 or message Zalo 0906 997 565.',err:'Could not send. Please call 1900 6061 or message Zalo 0906 997 565.',em:'Please enter a valid email address.',nl:'Please tick the box to agree to receive the newsletter.',nlok:'Thank you for subscribing to the Magiwan newsletter!'}
+    :{req:'Vui lòng nhập số điện thoại hợp lệ.',ok:'Vui lòng đánh dấu đồng ý để Magiwan liên hệ.',sending:'Đang gửi…',done:'Cảm ơn quý khách! Magiwan sẽ liên hệ lại sớm. Cần gấp, vui lòng gọi 1900 6061.',mail:'Ứng dụng email sẽ mở sẵn nội dung yêu cầu, quý khách chỉ cần bấm Gửi. Nếu không mở được, vui lòng gọi 1900 6061 hoặc nhắn Zalo 0906 997 565.',err:'Chưa gửi được. Vui lòng gọi 1900 6061 hoặc nhắn Zalo 0906 997 565.',em:'Vui lòng nhập email hợp lệ.',nl:'Vui lòng đánh dấu đồng ý nhận bản tin.',nlok:'Cảm ơn bạn đã đăng ký nhận bản tin Magiwan!'};
+  document.querySelectorAll('form.lead-form:not(.nl-form)').forEach(function(f){
     var msg=f.querySelector('.lf-msg'),started=false;
     var fid=f.dataset.fid||'bao-gia',dl=f.dataset.dl;
     f.addEventListener('focusin',function(){if(!started){started=true;ev('form_start',{form_id:fid})}});
@@ -108,7 +108,8 @@
       var ph=g('phone').replace(/[^\d+]/g,'');msg.className='lf-msg';
       if(ph.replace('+84','0').length<9){msg.textContent=T.req;msg.classList.add('bad');f.elements.phone.focus();return}
       if(!g('consent')){msg.textContent=T.ok;msg.classList.add('bad');return}
-      var d={name:g('name'),phone:g('phone'),company:g('company'),province:g('province'),vehicle:g('vehicle'),qty:g('qty'),need:g('need'),note:g('note'),page:location.href,lang:en?'en':'vi',time:new Date().toISOString()};
+      var em=g('email');if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){msg.textContent=T.em;msg.classList.add('bad');f.elements.email.focus();return}
+      var d={name:g('name'),phone:g('phone'),company:g('company'),province:g('province'),vehicle:g('vehicle'),qty:g('qty'),need:g('need'),note:g('note'),email:em,newsletter:(em&&g('newsletter'))?'on':'',fid:fid,page:location.href,lang:en?'en':'vi',time:new Date().toISOString()};
       ev('generate_lead',{form_id:fid,vehicle_type:d.vehicle,fleet_size:d.qty,need:d.need});
       var showDl=function(){if(!dl)return;msg.innerHTML=(en?'Thank you! Your checklist is ready: ':'Cảm ơn quý khách! Checklist đã sẵn sàng: ')+'<a href="'+dl+'" target="_blank" rel="noopener"><b>'+(en?'Download PDF (Vietnamese)':'Tải Checklist NĐ 319 (PDF)')+'</b></a>';msg.classList.add('good');ev('file_download',{form_id:fid,file_name:'checklist-nghi-dinh-319-2026.pdf'});try{window.open(dl,'_blank')}catch(e){}};
       var btn=f.querySelector('button[type=submit]'),ep=f.dataset.endpoint;
@@ -119,4 +120,24 @@
       location.href='mailto:contact@magiwan.com?subject='+encodeURIComponent('Yêu cầu báo giá – '+d.vehicle+' – '+d.qty)+'&body='+encodeURIComponent(body);
       msg.textContent=T.mail;msg.classList.add('good');showDl()});
   });
+  // Form nhận bản tin (chỉ email + đồng ý)
+  document.querySelectorAll('form.nl-form').forEach(function(f){
+    var msg=f.querySelector('.lf-msg');
+    f.addEventListener('submit',function(e){e.preventDefault();
+      if(f.elements.website&&f.elements.website.value)return;
+      var em=(f.elements.email.value||'').trim();msg.className='lf-msg';
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){msg.textContent=T.em;msg.classList.add('bad');f.elements.email.focus();return}
+      if(!f.elements.newsletter.checked){msg.textContent=T.nl;msg.classList.add('bad');return}
+      var nt=(f.querySelector('.lf-ok span')||{}).textContent||'';
+      var btn=f.querySelector('button[type=submit]');btn.disabled=true;msg.textContent=T.sending;
+      fetch(f.dataset.endpoint,{method:'POST',mode:'no-cors',body:new URLSearchParams({form:'newsletter',email:em,newsletter:'on',nl_text:nt,fid:'newsletter',page:location.href,lang:en?'en':'vi'})})
+        .then(function(){msg.textContent=T.nlok;msg.classList.add('good');f.reset();ev('sign_up',{method:'newsletter'})})
+        .catch(function(){msg.textContent=T.err;msg.classList.add('bad')}).then(function(){btn.disabled=false});});
+  });
+  // Banner cookie: chỉ bật cookie thống kê khi khách đồng ý (Consent Mode)
+  var cb=document.querySelector('.ck-bar'),cv=null;try{cv=localStorage.getItem('mgw-consent')}catch(e){}
+  if(cb&&!cv){cb.hidden=false;cb.querySelectorAll('[data-ck]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-ck');
+    try{localStorage.setItem('mgw-consent',v)}catch(e){}
+    try{if(typeof window.gtag==='function')window.gtag('consent','update',{analytics_storage:v})}catch(e){}
+    cb.hidden=true;})})}
 })();
