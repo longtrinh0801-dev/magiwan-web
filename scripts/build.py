@@ -656,8 +656,9 @@ for i, p in enumerate(posts):
 <h1>{esc(p["title_t"])}</h1><div class="meta"><span>{vdate(p["date"])}</span><span>{catlinks}</span></div></div></section>
 <div class="wrap layout full"><article class="prose">{DRAFT_BANNER if p.get('draft') else ''}{lead}{body_html if body_html else '<p><em>Nội dung bài viết đang được cập nhật.</em></p>'}
 <div class="share"><span>Chia sẻ:</span><a href="https://www.facebook.com/sharer/sharer.php?u={SITE}{p["slug"]}/" target="_blank" rel="noopener">Facebook</a><a href="https://zalo.me/share?u={SITE}{p["slug"]}/" target="_blank" rel="noopener">Zalo</a><a href="mailto:?subject={urllib.parse.quote(p["title_t"])}&body={SITE}{p["slug"]}/">Email</a></div>
-{CHECKLIST_BOX if ('319' in p['slug'] or 99 in p['categories']) else NL_BOX}{related_box(p)}{pn}</article></div>'''
-    page(p['url'], f'{p["title_t"]} – Magiwan', body, top_section(p['pcat']), p['exc'], og=p.get('og_local') or fm_url(p, 'large'))
+{'' if 91 in p['categories'] else (CHECKLIST_BOX if ('319' in p['slug'] or 99 in p['categories']) else NL_BOX) + related_box(p) + pn}</article></div>'''
+    # 19/12/2026: tin tuyển dụng (91) không có bản tin, bài liên quan, bài trước/sau, khối Tư vấn giải pháp
+    page(p['url'], f'{p["title_t"]} – Magiwan', body, top_section(p['pcat']), p['exc'], og=p.get('og_local') or fm_url(p, 'large'), cta=91 not in p['categories'])
 
 DRAFT_URLS = {q['url'] for q in posts if q.get('draft')}
 if DRAFT_URLS: print('draft pages:', ', '.join(sorted(DRAFT_URLS)))

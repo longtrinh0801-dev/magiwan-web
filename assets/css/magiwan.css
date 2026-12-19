@@ -899,12 +899,12 @@ html .cta-band .btn-p,html[data-mode] .cta-band .btn-p{background:var(--grad);co
 .prose .mgw-jd .mgw-jd-off h3{font-size:17px;margin:0 0 6px;color:var(--od)}
 .prose .mgw-jd .mgw-jd-off p{margin:0;font-size:15px;color:var(--ch)}
 .prose .mgw-jd .mgw-jd-off .mgw-jd-q{display:inline-block;margin-top:10px;padding:3px 12px;border-radius:20px;background:#383B3E;color:#fff;font:700 13px Montserrat,Arial,sans-serif}
-.prose .mgw-jd .mgw-jd-cta{margin:1.8em 6px;padding:26px 26px 22px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#F69132,#E2661F);box-shadow:0 0 0 5px #fff,0 0 0 6px #E3E6EA,0 14px 30px -10px rgba(226,102,31,.6)}
-.prose .mgw-jd .mgw-jd-cta h2{color:#fff;margin:0 0 8px}
-.prose .mgw-jd .mgw-jd-cta p{color:#fff;margin:.4em 0}
-.prose .mgw-jd .mgw-jd-cta .mgw-jd-subj{display:inline-block;background:rgba(255,255,255,.18);border:1px dashed rgba(255,255,255,.7);border-radius:10px;padding:6px 12px;font-weight:700}
+.prose .mgw-jd .mgw-jd-cta{margin:1.8em 6px;padding:22px 24px;border-radius:14px;color:#383B3E;background:linear-gradient(135deg,#FFF4EA,#FDEBDD);border:2.5px solid #F1A56D;box-shadow:0 0 0 5px #fff,0 0 0 6px #E3E6EA,0 8px 18px -4px rgba(56,59,62,.22)}
+.prose .mgw-jd .mgw-jd-cta h2{color:#383B3E;margin:0 0 8px;font-size:22px;line-height:1.25}
+.prose .mgw-jd .mgw-jd-cta p{color:#4a4f55;margin:.4em 0}.prose .mgw-jd .mgw-jd-cta strong{color:#B8480A}
+.prose .mgw-jd .mgw-jd-cta .mgw-jd-subj{display:inline-block;background:#fff;border:1px dashed #F1A56D;color:#B8480A;border-radius:10px;padding:6px 12px;font-weight:700}
 .prose .mgw-jd .mgw-jd-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
-.prose .mgw-jd .mgw-jd-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:30px;background:#fff;color:#C4561A!important;font:700 15px Montserrat,Arial,sans-serif;text-decoration:none!important;box-shadow:0 6px 14px -6px rgba(0,0,0,.35)}
+.prose .mgw-jd .mgw-jd-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:30px;background:linear-gradient(135deg,#F69132,#E5712D);color:#fff!important;font:700 15px Montserrat,Arial,sans-serif;text-decoration:none!important;box-shadow:0 6px 14px -6px rgba(0,0,0,.35)}
 .prose .mgw-jd .mgw-jd-btn.mgw-jd-alt{background:#383B3E;color:#fff!important}
 .prose .mgw-jd .mgw-jd-btn img{width:18px;height:18px;margin:0;box-shadow:none;border:0;border-radius:0}
 .prose .mgw-jd .mgw-jd-ben{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
