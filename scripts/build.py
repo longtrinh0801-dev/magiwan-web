@@ -759,6 +759,10 @@ for _c, _to in MERGED_CATS.items():  # URL chuyên mục đã gộp → chuyên 
     if _c in cats and _to in cats: alias(cat_url(_c), cat_url(_to), cn(_to))
 for _c in HIDDEN_CATS & {107}:  # URL chuyên mục cũ chuyển về trang Giới thiệu
     if _c in cats: alias(cat_url(_c), 'gioi-thieu/', 'Giới thiệu')
+# URL cấu trúc cũ (Joomla/WordPress) còn bị truy cập theo GA4 12/2026 → trang tương ứng hiện tại
+LEGACY_404 = {'news': 'tin-tuc/', 'news/tin-tuc-cong-nghe': 'danh-muc/tin-tuc/tin-tuc-cong-nghe/', 'news/tin-tuc-chuyen-nganh': 'danh-muc/tin-tuc/tin-tuc-chuyen-nganh/',
+              'cac-loai-phuong-tien': 'giai-phap-theo-loai-phuong-tien/', 'component': '', 'doi-tac': 'gioi-thieu/', 'v4-adagps': 'dragonfly/', 'index.php': ''}
+for _s, _d in LEGACY_404.items(): alias(_s + '/', _d, 'Magiwan')
 
 
 # ---------------- Liên hệ ----------------
@@ -1568,7 +1572,7 @@ var p=decodeURIComponent(location.pathname).split(/\\s|%20/)[0].replace(/^\\/+|\
 p=p.replace(/(^|\\/)index\\.php(?=\\/|$)/g,'').replace(/^\\/+/,'');
 var c=[p],seg=p.split('/');if(seg[0]==='en')c.push(seg.slice(1).join('/'));
 c.slice().forEach(function(x){var g=x.split('/');for(var k=g.length-1;k>=1;k--)c.push(g.slice(0,k).join('/'))});
-for(var i=0;i<c.length;i++){if(c[i]&&U[c[i]]){try{(window.dataLayer=window.dataLayer||[]).push({event:'redirect_404',from:p,to:c[i]})}catch(e){}location.replace('/'+c[i]+'/'+location.hash);return}}
+if(!p&&location.pathname!=='/'){location.replace('/');return}\nfor(var i=0;i<c.length;i++){if(c[i]&&U[c[i]]){try{(window.dataLayer=window.dataLayer||[]).push({event:'redirect_404',from:p,to:c[i]})}catch(e){}location.replace('/'+c[i]+'/'+location.hash);return}}
 };document.head.appendChild(s)})();</script>"""
 _f4 = os.path.join(OUT, '404.html'); _h4 = open(_f4).read()
 if 'MGW_URLS' not in _h4: open(_f4, 'w').write(_h4.replace('</head>', _SMART404 + '</head>', 1))
