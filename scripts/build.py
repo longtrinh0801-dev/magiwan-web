@@ -65,6 +65,14 @@ OLD_POSTS = json.load(open(_op)) if os.path.isfile(_op) else {}
 for _p in posts:
     _o = OLD_POSTS.get(_p['slug'])
     if _o: _p['content']['rendered'] = _o.get('top', '') + _p['content']['rendered'] + _o.get('bottom', '')
+# Bản tiếng Anh cho bài WordPress cũ (12/2026): content/posts_en/<slug URL>/content_en.html + meta.json {title_en, excerpt_en}
+PEN = os.path.join(ROOT, 'content', 'posts_en')
+for _p in posts:
+    _d = os.path.join(PEN, _p['slug'])
+    if os.path.isfile(os.path.join(_d, 'content_en.html')):
+        _p['content_en'] = open(os.path.join(_d, 'content_en.html'), encoding='utf-8').read()
+        _m = json.load(open(os.path.join(_d, 'meta.json'), encoding='utf-8')) if os.path.isfile(os.path.join(_d, 'meta.json')) else {}
+        _p['title_en'], _p['excerpt_en'] = _m.get('title_en'), _m.get('excerpt_en')
 
 # ---------------- Bài viết bổ sung (content/posts/<slug>/) ----------------
 # Bài mới viết trực tiếp trong repo, không qua WordPress: post.json + content.html + img/ (+ bản tương tác tuỳ chọn)
@@ -545,6 +553,7 @@ def related_box(p, n=4):
     if len(rs) < 2: return ''
     return '<section class="relposts"><h2>Bài viết liên quan</h2><ul>' + ''.join(f'<li><a href="{{{{R}}}}{q["url"]}">{esc(q["title_t"])}</a></li>' for q in rs) + '</ul></section>'
 EN_EXTRA['Bài viết liên quan'] = 'Related articles'
+EN_EXTRA.update({'Trang trước': 'Previous page', 'Trang sau': 'Next page', 'Phân trang': 'Pagination'})
 EN_EXTRA.update({'Giờ làm việc:': 'Office hours:', 'Thứ Hai – Thứ Sáu 8:00–12:00, 13:00–17:00 · Thứ Bảy 8:00–12:00 · Chủ Nhật nghỉ': 'Monday – Friday 8:00–12:00, 13:00–17:00 · Saturday 8:00–12:00 · Closed on Sunday'})
 # ---------------- Form báo giá (12/2026) ----------------
 # LEAD_ENDPOINT: URL web app Apps Script ghi vào Google Sheet "Magiwan – Yêu cầu báo giá". Để trống: form mở email gửi contact@magiwan.com.
@@ -693,16 +702,57 @@ def pager(base, cur, total, r_prefix='{{R}}'):
     if cur < total: items.append(f'<a href="{u(cur+1)}" aria-label="Trang sau">›</a>')
     return '<nav class="pager" aria-label="Phân trang">' + ''.join(items) + '</nav>'
 
+# Bản tiếng Anh cho trang chuyên mục / tổng (12/2026): trang 1 có thêm khối lang-en chỉ gồm bài đã có bản EN
+EN_LISTING = {'tin-tuc/', 'danh-muc/chuyen-muc-khac/', 'danh-muc/dich-vu/', 'danh-muc/dich-vu/giai-phap/',
+              'danh-muc/dich-vu/giai-phap/gaii-phap-theo-loai-phuong-tien/', 'danh-muc/dich-vu/giai-phap/giai-phap-theo-chuc-nang/',
+              'danh-muc/dich-vu/giai-phap/giai-phap-theo-chuc-nang/giam-sat-nhien-lieu/', 'danh-muc/dich-vu/phan-mem/',
+              'danh-muc/dich-vu/san-pham/', 'danh-muc/dich-vu/san-pham/camera-hanh-trinh-4ggps/', 'danh-muc/gioi-thieu/',
+              'danh-muc/gioi-thieu/su-kien/', 'danh-muc/gioi-thieu/van-hoa-2/', 'danh-muc/tin-tuc/', 'danh-muc/tin-tuc/ban-tin-noi-bo/',
+              'danh-muc/tin-tuc/tin-tuc-chuyen-nganh/', 'danh-muc/tin-tuc/tin-tuc-cong-nghe/', 'danh-muc/tuyen-dung/'}
+_LI_F = os.path.join(ROOT, 'content', 'i18n_listing.json')  # chuỗi VI->EN cho các trang này (tiêu đề, giới thiệu, chip…)
+I18N_LISTING = {k: v for k, v in (json.load(open(_LI_F, encoding='utf-8')).items() if os.path.isfile(_LI_F) else []) if not k.startswith('_')}
+_EN_BASE = {}
+try:
+    _t0 = open(os.path.join(ROOT, 'assets', 'js', 'i18n-en.js'), encoding='utf-8').read(); _EN_BASE = json.loads(_t0[_t0.index('{'):_t0.rindex('}') + 1])
+except Exception: pass
+def en_s(s):  # dịch chuỗi giao diện ngắn (tên chuyên mục…) theo từ điển; không có thì giữ nguyên
+    k = ' '.join(html.unescape(s).split())
+    return I18N_LISTING.get(k) or EN_EXTRA.get(k) or _EN_BASE.get(k) or s
+_EN_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+def edate(iso): y, m, d = iso[:10].split('-'); return f'{_EN_MON[int(m) - 1]} {int(d)}, {y}'
+def has_en(p): return bool(p.get('content_en')) and not p.get('draft')
+def card_en(p):
+    th = fm_url(p)
+    if th: thh = f'<div class="th"><img src="{{{{R}}}}{esc(th)}" alt="" loading="lazy"></div>'
+    else: thh = '<div class="th ph"><img src="{{R}}assets/img/symbol.png" alt="" loading="lazy"></div>'
+    ex = p.get('excerpt_en') or ''
+    if len(ex) > 220: ex = ex[:217].rsplit(' ', 1)[0] + '…'
+    return f'''<a class="card rv" href="{{{{R}}}}{p["url"]}">{thh}<div class="bd"><span class="cat">{esc(en_s(cn(p["pcat"])))}</span><h3>{esc(p.get("title_en") or p["title_t"])}</h3><p>{esc(ex)}</p><time datetime="{p["date"][:10]}">{edate(p["date"])}</time></div></a>'''
+def bi(vi, en):  # cặp VI/EN (khối lang-en không qua từ điển khi dựng /en/)
+    return f'<span class="lang-vi">{vi}</span><span class="lang-en" hidden>{en}</span>'
+
 def listing(base, title, plist, active, crumb, intro='', chips='', subcats='', eyebrow='Chuyên mục'):
+    en_on = base in EN_LISTING
+    pl_en = [p for p in plist if has_en(p)] if en_on else []
+    if en_on and not intro and en_s(title) != title: EN_EXTRA.setdefault(f'{title} – Magiwan', en_s(title) + ' – Magiwan')  # mô tả trang EN khi chuyên mục không có đoạn giới thiệu
     total = max(1, math.ceil(len(plist) / PER))
+    total_en = max(1, math.ceil(len(pl_en) / PER))  # bản EN phân trang riêng (12/2026): chỉ bài đã có EN, 12 bài/trang
     for n in range(1, total + 1):
         chunk = plist[(n - 1) * PER: n * PER]
         grid = ''.join(card(p) for p in chunk) or '<p>Chưa có bài viết trong chuyên mục này.</p>'
         path = base + (f'page/{n}/' if n > 1 else '')
+        en1 = en_on and n <= total_en
+        if en1 and n > 1: EN_EXTRA.setdefault(f'{title} – Trang {n} – Magiwan', f'{en_s(title)} – Page {n} – Magiwan')
+        cnt_h = bi(f'{len(plist)} bài viết', f'{len(pl_en)} article{"" if len(pl_en) == 1 else "s"} in English') if en1 else f'{len(plist)} bài viết'
+        list_h = f'<div class="cards">{grid}</div>{pager(base, n, total)}'
+        if en1:
+            grid_en = (f'<div class="cards">{"".join(card_en(p) for p in pl_en[(n - 1) * PER: n * PER])}</div>{pager(base, n, total_en)}' if pl_en else
+                       f'<p class="muted">Articles in this category are available in Vietnamese. <a href="{SITE}{base}" onclick="try{{localStorage.setItem(\'mgw-lang\',\'vi\')}}catch(e){{}}">View the Vietnamese page →</a></p>')
+            list_h = f'<div class="lang-vi">{list_h}</div><div class="lang-en" hidden>{grid_en}</div>'
         body = f'''<section class="dark lines phero cat"><div class="wrap">{crumbs(crumb)}<span class="eyebrow" style="margin-top:18px">{esc(eyebrow)}</span>
-<h1>{esc(title)}{f" <span style='color:var(--txt-d2);font-weight:500;font-size:.5em'>– trang {n}</span>" if n > 1 else ''}</h1>
-{f'<p class="muted" style="max-width:680px;margin:0">{esc(intro)}</p>' if intro else ''}<div class="meta" style="margin-top:12px"><span>{len(plist)} bài viết</span></div>{chips}</div></section>
-<div class="wrap list-wrap">{subcats if n == 1 else ''}<div class="cards">{grid}</div>{pager(base, n, total)}</div>'''
+<h1>{esc(title)}{f" <span style='color:var(--txt-d2);font-weight:500;font-size:.5em'>{bi(f'– trang {n}', f'– page {n}') if en1 else f'– trang {n}'}</span>" if n > 1 else ''}</h1>
+{f'<p class="muted" style="max-width:680px;margin:0">{esc(intro)}</p>' if intro else ''}<div class="meta" style="margin-top:12px"><span>{cnt_h}</span></div>{chips}</div></section>
+<div class="wrap list-wrap">{subcats if n == 1 else ''}{list_h}</div>'''
         page(path, f'{title}' + (f' – Trang {n}' if n > 1 else '') + ' – Magiwan', body, active, intro or f'{title} – Magiwan')
 
 def chips_for(cid):
@@ -721,7 +771,9 @@ for cid, c in cats.items():
     kids = [k for k in cats.values() if k['parent'] == cid and any(set(q['categories']) & descendants(k['id']) for q in posts)]
     sub = ''
     if kids:
-        sub = '<div class="subcats">' + ''.join(f'<a class="lk" href="{{{{R}}}}{cat_url(k["id"])}">{esc(cn(k["id"]))}<small>{sum(1 for q in posts if set(q["categories"]) & descendants(k["id"]))} bài viết</small></a>' for k in kids) + '</div>'
+        _sc = lambda k, f=(lambda q: True): sum(1 for q in posts if set(q["categories"]) & descendants(k["id"]) and f(q))
+        _sn = (lambda k: bi(f'{_sc(k)} bài viết', f'{_sc(k, has_en)} in English')) if cat_url(cid) in EN_LISTING else (lambda k: f'{_sc(k)} bài viết')
+        sub = '<div class="subcats">' + ''.join(f'<a class="lk" href="{{{{R}}}}{cat_url(k["id"])}">{esc(cn(k["id"]))}<small>{_sn(k)}</small></a>' for k in kids) + '</div>'
     ch = cat_chain(cid)
     cr = [(cn(x['id']), cat_url(x['id'])) for x in ch[:-1]] + [(cn(cid), None)]
     if cid in HIDDEN_CATS or cat_url(cid) in PAGE_SLUGS: continue
@@ -1037,6 +1089,10 @@ EN_EXTRA_SEO = {
  'Giám sát nhiên liệu xe công trình bằng lưu lượng kế – Magiwan': 'Construction machinery fuel monitoring with flow meters – Magiwan',
 }
 EN_EXTRA.update(EN_EXTRA_SEO)
+for _k, _v in {'Giới thiệu Công ty TNHH A.D.A – Magiwan': 'About A.D.A Company Limited – Magiwan', 'Sự kiện Công ty TNHH A.D.A – Magiwan': 'Events at A.D.A Company Limited – Magiwan',
+               'Văn hoá doanh nghiệp Công ty TNHH A.D.A – Magiwan': 'Corporate culture at A.D.A Company Limited – Magiwan', 'Tuyển dụng kỹ thuật, kinh doanh – Magiwan': 'Careers in engineering and sales – Magiwan'}.items():
+    EN_EXTRA.setdefault(_k, _v)  # tiêu đề SEO (TITLE_FIX) các trang chuyên mục có bản EN; i18n_listing.json ghi đè nếu có
+EN_EXTRA.update(I18N_LISTING)  # content/i18n_listing.json: chuỗi giao diện các trang chuyên mục/tổng (12/2026)
 if EN_EXTRA and os.path.isfile(_ip):
     _t = open(_ip).read(); _d = json.loads(_t[_t.index('{'):_t.rindex('}') + 1])
     _d.update({' '.join(k.split()): v for k, v in EN_EXTRA.items()})
@@ -1271,7 +1327,7 @@ for _dp, _dn, _fn in os.walk(OUT):
         if _f.endswith('.html') and not (_dp == OUT and _f.startswith('google')): _pages.append(os.path.relpath(os.path.join(_dp, _f), OUT).replace(os.sep, '/'))
 _EN_URLS = {}   # url VI -> url EN (chỉ trang có bản tiếng Anh thật)
 _HAS_EN = lambda h: 'class="lang-en"' in h
-_LANG_PAGES = {'', 'lien-he/', 'dang-nhap-dragonfly/'}  # trang không có khối lang-en nhưng giao diện đã dịch đủ bằng từ điển
+_LANG_PAGES = {'', 'lien-he/', 'dang-nhap-dragonfly/', 'dich-vu/'}  # trang không có khối lang-en nhưng giao diện đã dịch đủ bằng từ điển
 for _rp in _pages:
     if '/img/' in _rp or _rp == '404.html' or '/tuong-tac' in _rp: continue
     _h = open(os.path.join(OUT, _rp), encoding='utf-8').read()
@@ -1523,6 +1579,12 @@ for _rp in sorted(_pages):
         if TITLE_FIX.get(_u) and 'Magiwan' not in _t_en and len(_t_en) + 10 <= 60: _t_en += ' – Magiwan'
         _t_en = _seo_title(_t_en)
         _d_en = _post.get('excerpt_en') if _post and _post.get('excerpt_en') else _tr(_desc_vi)
+        if _u.split('page/')[0] in EN_LISTING and not _post:  # trang chuyên mục EN: mô tả = đoạn giới thiệu EN (hoặc H1) + tiêu đề bài EN
+            _ie = en.select_one('section.phero p.muted'); _h1e2 = en.find('h1')
+            _d_en = ' '.join((_ie or _h1e2).get_text(' ', strip=True).split()) if (_ie or _h1e2) else ''
+            _ce = [' '.join(h.get_text(' ').split()) for h in en.select('a.card h3')[:3]]
+            if len(_d_en) < 70 and _ce: _d_en = _d_en.rstrip('. ') + ': ' + '; '.join(_ce)
+            elif len(_d_en) < 70: _d_en = _d_en.rstrip('. ') + ' – Magiwan (A.D.A Company Limited): vehicle tracking, 4G/GPS AI cameras and fleet management since 2003.'
         if not _d_en:
             _le = en.select_one('.lang-en')
             if _le is not None:
@@ -1545,7 +1607,7 @@ for _rp in sorted(_pages):
             _lds_en.append(cb)
         _fq = _faq_ld(en.select_one('.lang-en') or en.body, 'en')
         if _fq: _lds_en.append(_fq)
-        _head_seo(en, _EN_URLS[_u], 'en', _t_en, _d_en, _ogp, _kind, _alts, _lds_en, 'noindex,nofollow' if _u in DRAFT_URLS else None)
+        _head_seo(en, _EN_URLS[_u], 'en', _t_en, _d_en, _ogp, _kind, _alts, _lds_en, 'noindex,nofollow' if _u in DRAFT_URLS else _robots)  # bài noindex: bản EN cũng noindex
         efp = os.path.join(OUT, 'en', _rp); os.makedirs(os.path.dirname(efp), exist_ok=True)
         open(efp, 'w').write(str(en))
         # bản tiếng Việt: bỏ khối tiếng Anh ẩn (đã có URL riêng)
