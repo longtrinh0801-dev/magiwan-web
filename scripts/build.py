@@ -632,12 +632,14 @@ posts = [q for q in posts if not q.get('draft')]; by_slug = {q['slug']: q for q 
 
 # ---------------- Trang riêng trong repo (content/pages/<slug>/) ----------------
 PDIR = os.path.join(ROOT, 'content', 'pages')
+PAGE_NOINDEX = set()  # trang repo có "noindex": true trong page.json (vd. trang cảm ơn đăng ký bản tin)
 PAGE_SLUGS = set()  # trang soạn trong repo thay cho trang chuyên mục cùng đường dẫn (vd. hub Phụ kiện camera)
 for _slug in sorted(os.listdir(PDIR)) if os.path.isdir(PDIR) else []:
     _d = os.path.join(PDIR, _slug); _meta = os.path.join(_d, 'page.json')
     if not os.path.isfile(_meta): continue
     _m = json.load(open(_meta))
     PAGE_SLUGS.add(_m['slug'].strip('/') + '/')
+    if _m.get('noindex'): PAGE_NOINDEX.add(_m['slug'].strip('/') + '/')
     if os.path.isdir(os.path.join(_d, 'img')):
         shutil.copytree(os.path.join(_d, 'img'), os.path.join(OUT, _m['slug'], 'img'), dirs_exist_ok=True)
     _b = open(os.path.join(_d, 'body.html')).read()
@@ -1070,6 +1072,7 @@ NOINDEX_CATS = {1, 60}  # Chuyên mục khác, Bản tin nội bộ: giữ trên
 _NOINDEX_URLS = {p['url'].strip('/') + '/' for p in posts if p['categories'] and set(p['categories']) <= NOINDEX_CATS and p['slug'] not in EX_MERGED}
 _NOINDEX_URLS |= {k.strip('/') + '/' for k, v in OLD_POSTS.items() if v.get('noindex')}
 _NOINDEX_URLS |= DRAFT_URLS
+_NOINDEX_URLS |= PAGE_NOINDEX
 _NOINDEX_PREFIX = tuple(cat_url(c) for c in NOINDEX_CATS if c in cats)  # trang chuyên mục tương ứng (kể cả phân trang)
 _DESC_SEEN = set()
 _DUP = {}  # bài trùng tiêu đề (bản '-2' từ web cũ) -> bài gốc
