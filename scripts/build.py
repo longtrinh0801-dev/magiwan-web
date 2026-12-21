@@ -67,6 +67,8 @@ for _p in posts:
     if _o: _p['content']['rendered'] = _o.get('top', '') + _p['content']['rendered'] + _o.get('bottom', '')
 # Bản tiếng Anh cho bài WordPress cũ (12/2026): content/posts_en/<slug URL>/content_en.html + meta.json {title_en, excerpt_en}
 PEN = os.path.join(ROOT, 'content', 'posts_en')
+_eni = os.path.join(ROOT, 'content', 'en_noindex.json')
+EN_NOINDEX = set(json.load(open(_eni)).get('slugs', [])) if os.path.isfile(_eni) else set()
 for _p in posts:
     _d = os.path.join(PEN, _p['slug'])
     if os.path.isfile(os.path.join(_d, 'content_en.html')):
@@ -1555,7 +1557,8 @@ for _rp in sorted(_pages):
     _post = POSTS_BY_URL.get(_u)
     _kind = 'article' if _post else 'website'
     _has_en = _u in _EN_URLS
-    _alts = [('vi', _u), ('en', _EN_URLS[_u]), ('x-default', _u)] if _has_en else []
+    _en_off = bool(_post and _post.get('slug') in EN_NOINDEX)  # bản EN của bài ngoài chủ đề: noindex, không hreflang/sitemap
+    _alts = [('vi', _u), ('en', _EN_URLS[_u]), ('x-default', _u)] if (_has_en and not _en_off) else []
     _fix_imgs(soup, _dir)
     def _lds(lang, url, title, desc):
         L = []
@@ -1605,6 +1608,8 @@ for _rp in sorted(_pages):
                 el[attr] = '../' + v
         _t_en = _tr(TITLE_FIX.get(_u) or soup.title.get_text()) or _title
         if TITLE_FIX.get(_u) and 'Magiwan' not in _t_en and len(_t_en) + 10 <= 60: _t_en += ' – Magiwan'
+        if _post and _post.get('title_en'):  # bài có tiêu đề tiếng Anh riêng: luôn dùng, không lấy bản rút gọn tiếng Việt (TITLE_FIX)
+            _t_en = _post['title_en'] + (' – Magiwan' if len(_post['title_en']) + 10 <= 60 else '')
         _t_en = _seo_title(_t_en)
         _d_en = _post.get('excerpt_en') if _post and _post.get('excerpt_en') else _tr(_desc_vi)
         if _u.split('page/')[0] in EN_LISTING and not _post:  # trang chuyên mục EN: mô tả = đoạn giới thiệu EN (hoặc H1) + tiêu đề bài EN
@@ -1635,7 +1640,7 @@ for _rp in sorted(_pages):
             _lds_en.append(cb)
         _fq = _faq_ld(en.select_one('.lang-en') or en.body, 'en')
         if _fq: _lds_en.append(_fq)
-        _head_seo(en, _EN_URLS[_u], 'en', _t_en, _d_en, _ogp, _kind, _alts, _lds_en, 'noindex,nofollow' if _u in DRAFT_URLS else _robots)  # bài noindex: bản EN cũng noindex
+        _head_seo(en, _EN_URLS[_u], 'en', _t_en, _d_en, _ogp, _kind, _alts, _lds_en, 'noindex,nofollow' if _u in DRAFT_URLS else (_robots or ('noindex,follow' if _en_off else None)))  # bài noindex: bản EN cũng noindex
         efp = os.path.join(OUT, 'en', _rp); os.makedirs(os.path.dirname(efp), exist_ok=True)
         open(efp, 'w').write(str(en))
         # bản tiếng Việt: bỏ khối tiếng Anh ẩn (đã có URL riêng)
@@ -1652,7 +1657,7 @@ for _rp in sorted(_pages):
     open(_fp, 'w').write(str(soup))
     if _robots or re.search(r'/page/\d+/$', _u): continue  # trang phân trang: không đưa vào sitemap
     _SM.append((_u, _post['date'][:10] if _post else None, _alts))
-    if _has_en: _SM.append((_EN_URLS[_u], _post['date'][:10] if _post else None, _alts))
+    if _has_en and not _en_off: _SM.append((_EN_URLS[_u], _post['date'][:10] if _post else None, _alts))
 
 # Trang tương tác (tuong-tac, không lập chỉ mục) cũng dùng ảnh WebP nhẹ
 for _rp in _pages:
