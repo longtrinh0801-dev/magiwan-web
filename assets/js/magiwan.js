@@ -101,7 +101,7 @@
     else if(h.indexOf('mailto:')===0)ev('click_email',{link_url:h});},true);
   var T=en?{req:'Please enter a valid phone number.',ok:'Please tick the consent box.',sending:'Sending…',done:'Thank you! Magiwan will contact you soon. Urgent? Call 1900 6061.',mail:'Your email app will open with the request filled in – just press Send. No email app? Call 1900 6061 or message Magiwan on Zalo.',err:'Could not send. Please call 1900 6061 or message Magiwan on Zalo.',em:'Please enter a valid email address.',nl:'Please tick the box to agree to receive the newsletter.',nlok:'Almost done! Please open the email from Magiwan and click the confirmation link.'}
     :{req:'Vui lòng nhập số điện thoại hợp lệ.',ok:'Vui lòng đánh dấu đồng ý để Magiwan liên hệ.',sending:'Đang gửi…',done:'Cảm ơn quý khách! Magiwan sẽ liên hệ lại sớm. Cần gấp, vui lòng gọi 1900 6061.',mail:'Ứng dụng email sẽ mở sẵn nội dung yêu cầu, quý khách chỉ cần bấm Gửi. Nếu không mở được, vui lòng gọi 1900 6061 hoặc nhắn Zalo OA Magiwan.',err:'Chưa gửi được. Vui lòng gọi 1900 6061 hoặc nhắn Zalo OA Magiwan.',em:'Vui lòng nhập email hợp lệ.',nl:'Vui lòng đánh dấu đồng ý nhận bản tin.',nlok:'Sắp xong! Bạn vui lòng mở email từ Magiwan và bấm link xác nhận để hoàn tất đăng ký.'};
-  document.querySelectorAll('form.lead-form:not(.nl-form)').forEach(function(f){
+  document.querySelectorAll('form.lead-form:not(.nl-form):not(.rq-form)').forEach(function(f){
     var msg=f.querySelector('.lf-msg'),started=false;
     var fid=f.dataset.fid||'bao-gia',dl=f.dataset.dl;
     f.addEventListener('focusin',function(){if(!started){started=true;ev('form_start',{form_id:fid})}});
@@ -123,6 +123,42 @@
       var body=['Họ tên: '+d.name,'Điện thoại: '+d.phone,'Công ty: '+d.company,'Tỉnh/TP: '+d.province,'Loại xe: '+d.vehicle,'Số lượng: '+d.qty,'Nhu cầu: '+d.need,'Ghi chú: '+d.note,'Trang: '+d.page].join('\n');
       location.href='mailto:contact@magiwan.com?subject='+encodeURIComponent('Yêu cầu báo giá – '+d.vehicle+' – '+d.qty)+'&body='+encodeURIComponent(body);
       msg.textContent=T.mail;msg.classList.add('good');showDl()});
+  });
+  // Form tư vấn / báo giá 5 trường (23/12/2026), cùng Google Sheet với form cũ: needs -> need, mã yêu cầu ghi đầu cột note
+  document.querySelectorAll('form.rq-form').forEach(function(f){
+    var box=f.parentNode,done=box.querySelector('.rq-done'),msg=f.querySelector('.lf-msg'),sel=f.querySelector('.rq-sel'),pop=f.querySelector('.rq-pop'),
+      st=sel.querySelector('span'),hint=st.textContent,E=f.elements,started=false,
+      nb=[].slice.call(f.querySelectorAll('[name=needs]')),nw=f.querySelector('.rq-needs'),ow=f.querySelector('.rq-ok');
+    function open(v){pop.hidden=!v;sel.setAttribute('aria-expanded',v?'true':'false')}
+    function picked(){return nb.filter(function(x){return x.checked})}
+    function draw(){var p=picked();st.textContent=p.length?p.map(function(x){return x.parentNode.textContent.trim()}).join(', '):hint;sel.classList.toggle('none',!p.length);if(p.length)bad(nw,false)}
+    function bad(w,v){w.classList.toggle('bad',v);var x=w.querySelector('input,.rq-sel');if(x&&w!==nw)x.setAttribute('aria-invalid',v?'true':'false');return v}
+    function digits(){return E.phone.value.replace(/[^\d+]/g,'').replace(/^(\+84|0084)0?/,'0')}
+    function phoneOk(){return /^0\d{8,10}$/.test(digits())||(/^\+\d{8,15}$/.test(digits()))}
+    sel.addEventListener('click',function(){open(pop.hidden)});
+    f.querySelector('.rq-x').addEventListener('click',function(){open(false);sel.focus()});
+    document.addEventListener('click',function(e){if(!pop.hidden&&!sel.parentNode.contains(e.target))open(false)});
+    sel.parentNode.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden){open(false);sel.focus()}});
+    sel.parentNode.addEventListener('focusout',function(e){if(e.relatedTarget&&!sel.parentNode.contains(e.relatedTarget))open(false)});
+    nb.forEach(function(x){x.addEventListener('change',draw)});
+    E.name.addEventListener('input',function(){if(E.name.value.trim())bad(E.name.parentNode,false)});
+    E.phone.addEventListener('input',function(){if(phoneOk())bad(E.phone.parentNode,false)});
+    E.consent.addEventListener('change',function(){if(E.consent.checked)bad(ow,false)});
+    f.addEventListener('focusin',function(){if(!started){started=true;ev('form_start',{form_id:'bao-gia'})}});
+    f.addEventListener('submit',function(e){e.preventDefault();if(E.website.value)return;open(false);msg.className='lf-msg';msg.textContent='';
+      var p=picked(),er=[[E.name.parentNode,!E.name.value.trim(),E.name],[E.phone.parentNode,!phoneOk(),E.phone],[nw,!p.length,sel],[ow,!E.consent.checked,E.consent]].filter(function(x){return bad(x[0],x[1])});
+      if(er.length){er[0][2].focus();return}
+      var n=new Date(),z=function(v){return('0'+v).slice(-2)},code='MGW-'+String(n.getFullYear()).slice(-2)+z(n.getMonth()+1)+z(n.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase().padEnd(4,'0'),
+        need=p.map(function(x){return x.value}).join('; '),name=E.name.value.trim(),tel=E.phone.value.trim(),btn=f.querySelector('.rq-cta');
+      var d={name:name,phone:tel,company:'',province:'',vehicle:'',qty:E.qty.value,need:need,note:'['+code+'] '+E.note.value.trim(),email:'',newsletter:'',fid:'bao-gia',page:location.href,lang:en?'en':'vi',time:n.toISOString()};
+      btn.disabled=true;msg.textContent=T.sending;
+      fetch(f.dataset.endpoint,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)}).then(function(){
+        ev('generate_lead',{form_id:'bao-gia',fleet_size:d.qty,need:need});
+        msg.textContent='';f.reset();draw();done.querySelector('.rq-who').textContent=name;done.querySelector('.rq-tel').textContent=tel;done.querySelector('code').textContent=code;
+        f.hidden=true;done.hidden=false;done.focus({preventScroll:true});done.scrollIntoView({block:'center'})})
+      .catch(function(){msg.textContent=T.err;msg.classList.add('bad')}).then(function(){btn.disabled=false})});
+    done.querySelector('.rq-again').addEventListener('click',function(){done.hidden=true;f.hidden=false;E.name.focus()});
+    done.querySelector('.rq-copy').addEventListener('click',function(){var b=this,t=b.textContent;try{navigator.clipboard.writeText(done.querySelector('code').textContent).then(function(){b.textContent='✓';setTimeout(function(){b.textContent=t},1500)})}catch(e){}});
   });
   // Form nhận bản tin (chỉ email + đồng ý)
   document.querySelectorAll('form.nl-form').forEach(function(f){
@@ -154,8 +190,11 @@
   })();
   // Banner cookie: chỉ bật cookie thống kê khi khách đồng ý (Consent Mode)
   var cb=document.querySelector('.ck-bar'),cv=null;try{cv=localStorage.getItem('mgw-consent')}catch(e){}
-  if(cb&&!cv){cb.hidden=false;cb.querySelectorAll('[data-ck]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-ck');
+  if(cb&&!cv){cb.hidden=false;
+    // Chiều cao banner: chừa chỗ cuối trang và đẩy nút nổi lên trên, không che nút nào
+    var ckh=function(){document.documentElement.style.setProperty('--ckh',cb.hidden?'0px':cb.offsetHeight+'px')};ckh();window.addEventListener('resize',ckh);
+    cb.querySelectorAll('[data-ck]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-ck');
     try{localStorage.setItem('mgw-consent',v)}catch(e){}
     try{if(typeof window.gtag==='function')window.gtag('consent','update',{analytics_storage:v})}catch(e){}
-    cb.hidden=true;})})}
+    cb.hidden=true;ckh();})})}
 })();

@@ -413,7 +413,7 @@ def footer(r, cta=True):
 </div>
 <div class="ftr-bot"><span>© 2003–{YEAR} Công ty TNHH A.D.A – Magiwan. Bảo lưu mọi quyền.</span><span><a href="{r}chinh-sach-bao-ve-du-lieu-ca-nhan/">Chính sách bảo vệ dữ liệu cá nhân</a></span></div>
 </div></footer>
-<div class="ck-bar" role="dialog" aria-label="Cookie" hidden><p>Magiwan dùng cookie thống kê (Google Analytics) để cải thiện website. Bạn đồng ý cho phép không? <a href="{r}chinh-sach-bao-ve-du-lieu-ca-nhan/">Chính sách bảo vệ dữ liệu cá nhân</a></p><div class="ck-act"><button type="button" class="btn btn-ghost" data-ck="denied">Từ chối</button><button type="button" class="btn btn-p" data-ck="granted">Đồng ý</button></div></div>
+<div class="ck-bar" role="dialog" aria-label="Cookie" hidden><p>Magiwan dùng cookie Google Analytics để thống kê truy cập. <a href="{r}chinh-sach-bao-ve-du-lieu-ca-nhan/">Chính sách dữ liệu</a></p><div class="ck-act"><button type="button" class="btn btn-ghost" data-ck="denied">Từ chối</button><button type="button" class="btn btn-p" data-ck="granted">Đồng ý</button></div></div>
 <button class="totop" aria-label="Lên đầu trang">↑</button>
 <nav class="mbar" aria-label="Liên hệ nhanh"><a href="tel:{HOT_RAW}" data-ev="click_call">{ic("phone")}<span>Gọi {HOT}</span></a><a href="{ZALO_URL}" target="_blank" rel="noopener" data-ev="click_zalo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{SOC["zl"]}</svg><span>Zalo</span></a><a class="q" href="{r}lien-he/#bao-gia" data-ev="click_quote">{ic("news")}<span>Báo giá</span></a></nav>
 <div class="search-ov" role="dialog" aria-label="Tìm kiếm"><div class="search-box"><input type="search" placeholder="Tìm sản phẩm, giải pháp, bài viết…" aria-label="Từ khóa"><div class="search-res"></div></div></div>
@@ -585,31 +585,57 @@ bs.forEach(function(b,k){{b.addEventListener('click',function(){{go(k)}})}});
 r.addEventListener('mouseenter',function(){{hold=true;clearTimeout(tm);left-=Date.now()-st;st=Date.now();var w=getComputedStyle(bar).width;bar.style.transition='none';bar.style.width=w}});
 r.addEventListener('mouseleave',function(){{hold=false;run(Math.max(left,800))}});
 ld(1);run(+ss[0].dataset.t*1000)}})();</script>'''
+RQ_NEEDS = ['Thiết bị giám sát hành trình GPS', 'Camera AI / Dashcam', 'Đầu ghi MDVR', 'Phần mềm quản lý đội xe DragonFly', 'Giám sát nhiên liệu', 'Giám sát nhiệt độ, độ ẩm', 'Tư vấn giải pháp tổng thể']
+RQ_FLEET = ['Dưới 10 xe', '10–30 xe', '31–100 xe', 'Trên 100 xe', 'Chưa xác định']
+EN_EXTRA.update({
+ 'Thiết bị, phần mềm DragonFly và lắp đặt tại TP.HCM, Hà Nội, Đà Nẵng.': 'Devices, DragonFly software and installation in HCMC, Hanoi and Da Nang.',
+ 'Nhận báo giá': 'Get a quote', 'Xem giải pháp': 'View solutions',
+ 'Magiwan dùng cookie Google Analytics để thống kê truy cập.': 'Magiwan uses Google Analytics cookies to measure visits.', 'Chính sách dữ liệu': 'Data policy',
+ 'Nhận tư vấn giải pháp đội xe': 'Get advice for your fleet',
+ 'Kỹ sư Magiwan hỗ trợ lựa chọn giải pháp và báo giá theo nhu cầu của bạn.': 'Magiwan engineers help you choose a solution and quote to your needs.',
+ 'Nhập họ và tên': 'Enter your full name', 'Vui lòng nhập họ tên.': 'Please enter your name.',
+ 'Nhập số điện thoại': 'Enter your phone number', 'Số điện thoại chưa hợp lệ.': 'Please enter a valid phone number.',
+ 'Nhu cầu tư vấn': 'What do you need?', 'Chọn một hoặc nhiều nhu cầu': 'Select one or more', 'Xong': 'Done',
+ 'Vui lòng chọn ít nhất một nhu cầu.': 'Please select at least one option.',
+ 'Thiết bị giám sát hành trình GPS': 'GPS vehicle trackers', 'Camera AI / Dashcam': 'AI camera / Dashcam', 'Đầu ghi MDVR': 'MDVR recorders',
+ 'Phần mềm quản lý đội xe DragonFly': 'DragonFly fleet software', 'Tư vấn giải pháp tổng thể': 'Complete solution advice',
+ 'Quy mô đội xe': 'Fleet size', '(Tùy chọn)': '(Optional)', '(Không bắt buộc)': '(Optional)', 'Chọn số lượng xe': 'Select number of vehicles',
+ 'Dưới 10 xe': 'Under 10 vehicles', '10–30 xe': '10–30 vehicles', '31–100 xe': '31–100 vehicles', 'Trên 100 xe': 'Over 100 vehicles', 'Chưa xác định': 'Not sure yet',
+ 'Nội dung yêu cầu': 'Your request', 'Loại xe, thiết bị đang dùng, thời điểm cần lắp…': 'Vehicle type, current devices, installation date…',
+ 'Đồng ý để Magiwan (Công ty TNHH A.D.A) liên hệ tư vấn, báo giá': 'I agree that Magiwan (A.D.A Co., Ltd.) may contact me with advice and a quote',
+ 'Vui lòng đánh dấu đồng ý để Magiwan được liên hệ với bạn.': 'Please tick the box so Magiwan can contact you.',
+ 'Nhận tư vấn miễn phí': 'Get free advice', 'Gọi ngay': 'Call now', 'Nhắn Zalo': 'Message on Zalo',
+ 'Cảm ơn': 'Thank you', 'Kỹ sư Magiwan sẽ liên hệ trong giờ làm việc qua số': 'A Magiwan engineer will contact you during office hours on',
+ 'Mã yêu cầu:': 'Request code:', 'Sao chép': 'Copy', 'Gửi yêu cầu khác': 'Send another request'})
 def lead_form(tag='section', cls='sec bg-soft', show=''):
-    opt = lambda xs: ''.join(f'<option>{esc(x)}</option>' for x in xs)
-    veh_o = opt(['Xe khách trên 29 chỗ, xe giường nằm', 'Xe khách 8–29 chỗ, limousine', 'Xe tải hàng hoá', 'Xe đầu kéo, container', 'Taxi, xe công nghệ dưới 8 chỗ', 'Xe nội bộ, cứu thương, cứu hộ', 'Xe công trình, xe bồn', 'Kho lạnh, chuỗi lạnh', 'Khác'])
-    qty_o = opt(['1–5 xe', '6–20 xe', '21–50 xe', '51–200 xe', 'Trên 200 xe'])
-    need_o = opt(['Lắp mới theo Nghị định 319/2026', 'Nâng cấp thiết bị đang dùng', 'Giám sát nhiệt độ, độ ẩm', 'Giám sát nhiên liệu', 'Phần mềm DragonFly', 'Khác'])
+    # 23/12/2026: biểu mẫu theo mẫu adstechnology.vn/yeu-cau-tu-van (5 trường). value luôn là tiếng Việt để Google Sheet đồng nhất.
+    needs = ''.join(f'<label><input type="checkbox" name="needs" value="{esc(x)}"><span>{esc(x)}</span></label>' for x in RQ_NEEDS)
+    fleet = ''.join(f'<option value="{esc(x)}">{esc(x)}</option>' for x in RQ_FLEET)
     return f'''<{tag} class="{cls} lead-sec" id="bao-gia"><div class="wrap"><div class="lead-grid">
 <div class="lead-intro"><span class="eyebrow">Báo giá theo loại xe</span><h2>Nhận cấu hình và báo giá cho đội xe của bạn</h2>
 <p>Cho Magiwan biết loại xe, số lượng và nhu cầu. Kỹ sư của chúng tôi sẽ liên hệ lại để tư vấn cấu hình đúng quy định và phù hợp ngân sách.</p>
 <ul class="lead-ul"><li>Cấu hình theo từng mốc của Nghị định 319/2026</li><li>Thiết bị, phần mềm DragonFly và lắp đặt tại TP.HCM, Hà Nội, Đà Nẵng</li><li>Cần gấp? Gọi <a href="tel:{HOT_RAW}">{HOT}</a> hoặc Zalo <a href="{ZALO_URL}" target="_blank" rel="noopener">{ZALO}</a></li></ul>{show}</div>
-<form class="lead-form" novalidate data-endpoint="{LEAD_ENDPOINT}">
-<div class="lf2"><label>Họ và tên<input name="name" autocomplete="name" placeholder="Nguyễn Văn A"></label>
-<label><span>Số điện thoại <b>*</b></span><input name="phone" type="tel" autocomplete="tel" required placeholder="09xx xxx xxx"></label></div>
-<div class="lf2"><label>Công ty, nhà xe<input name="company" autocomplete="organization" placeholder="Tên doanh nghiệp (nếu có)"></label>
-<label>Tỉnh, thành phố<input name="province" placeholder="TP.HCM"></label></div>
-<div class="lf2"><label>Loại phương tiện<select name="vehicle">{veh_o}</select></label>
-<label>Số lượng<select name="qty">{qty_o}</select></label></div>
-<label>Nhu cầu<select name="need">{need_o}</select></label>
-<label>Email<input name="email" type="email" autocomplete="email" placeholder="ten@congty.vn (không bắt buộc)"></label>
-<label>Ghi chú<textarea name="note" rows="3" placeholder="Thiết bị đang dùng, thời điểm cần lắp, yêu cầu khác…"></textarea></label>
+<div class="rq"><form class="lead-form rq-form" novalidate data-endpoint="{LEAD_ENDPOINT}">
+<div class="rq-h"><img src="{{{{R}}}}assets/img/logo-light.png" width="207" height="40" alt="Magiwan" loading="lazy"><h3>Nhận tư vấn giải pháp đội xe</h3><p>Kỹ sư Magiwan hỗ trợ lựa chọn giải pháp và báo giá theo nhu cầu của bạn.</p></div>
+<div class="rq-f"><label for="rq-name"><span>Họ và tên</span> <b>*</b></label><input id="rq-name" name="name" autocomplete="name" required placeholder="Nhập họ và tên" aria-describedby="rq-e1"><span class="rq-e" id="rq-e1">Vui lòng nhập họ tên.</span></div>
+<div class="rq-f"><label for="rq-phone"><span>Số điện thoại / Zalo</span> <b>*</b></label><input id="rq-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="Nhập số điện thoại" aria-describedby="rq-e2"><span class="rq-e" id="rq-e2">Số điện thoại chưa hợp lệ.</span></div>
+<div class="rq-f rq-needs"><span class="rq-l" id="rq-ln"><span>Nhu cầu tư vấn</span> <b>*</b></span>
+<div class="rq-dd"><button type="button" class="rq-sel none" aria-haspopup="true" aria-expanded="false" aria-controls="rq-needs" aria-labelledby="rq-ln rq-dt" aria-describedby="rq-e3"><span id="rq-dt">Chọn một hoặc nhiều nhu cầu</span></button>
+<div class="rq-pop" id="rq-needs" role="group" aria-labelledby="rq-ln" hidden>{needs}<button type="button" class="rq-x">Xong</button></div></div>
+<span class="rq-e" id="rq-e3">Vui lòng chọn ít nhất một nhu cầu.</span></div>
+<div class="rq-f"><label for="rq-qty"><span>Quy mô đội xe</span> <i>(Tùy chọn)</i></label><select id="rq-qty" name="qty"><option value="">Chọn số lượng xe</option>{fleet}</select></div>
+<div class="rq-f"><label for="rq-note"><span>Nội dung yêu cầu</span> <i>(Không bắt buộc)</i></label><textarea id="rq-note" name="note" rows="3" placeholder="Loại xe, thiết bị đang dùng, thời điểm cần lắp…"></textarea></div>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-<label class="lf-ok"><input type="checkbox" name="consent" required> <span>Tôi đồng ý để Magiwan (Công ty TNHH A.D.A) dùng thông tin trên để liên hệ tư vấn, báo giá. Xem <a href="{{{{R}}}}chinh-sach-bao-ve-du-lieu-ca-nhan/" target="_blank">Chính sách bảo vệ dữ liệu cá nhân</a>.</span></label>
-<label class="lf-ok"><input type="checkbox" name="newsletter"> <span>Tôi muốn nhận bản tin, bài viết mới qua email (không bắt buộc, huỷ bất cứ lúc nào).</span></label>
-<button class="btn btn-p arrow" type="submit">Gửi yêu cầu báo giá</button>
+<div class="rq-ok"><div class="rq-ck"><label><input type="checkbox" name="consent" required aria-describedby="rq-e4"><span>Đồng ý để Magiwan (Công ty TNHH A.D.A) liên hệ tư vấn, báo giá</span></label><a href="{{{{R}}}}chinh-sach-bao-ve-du-lieu-ca-nhan/" target="_blank">Chính sách dữ liệu</a></div><span class="rq-e" id="rq-e4">Vui lòng đánh dấu đồng ý để Magiwan được liên hệ với bạn.</span></div>
+<button class="btn btn-p rq-cta" type="submit">Nhận tư vấn miễn phí</button>
 <p class="lf-msg" role="status" aria-live="polite"></p>
-</form></div></div></{tag}>'''
+<div class="rq-alt"><a href="tel:{HOT_RAW}">{ic("phone")}<span>Gọi ngay</span></a><a href="{ZALO_URL}" target="_blank" rel="noopener" data-ev="click_zalo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{SOC["zl"]}</svg><span>Nhắn Zalo</span></a></div>
+</form>
+<div class="lead-form rq-done" tabindex="-1" hidden><span class="rq-tick" aria-hidden="true">✓</span><h3><span>Cảm ơn</span> <span class="rq-who"></span></h3>
+<p>Kỹ sư Magiwan sẽ liên hệ trong giờ làm việc qua số <b class="rq-tel"></b>.</p>
+<p class="rq-code"><span>Mã yêu cầu:</span> <code></code><button type="button" class="rq-copy">Sao chép</button></p>
+<div class="rq-alt"><a href="tel:{HOT_RAW}">{ic("phone")}<span>Gọi ngay</span></a><a href="{ZALO_URL}" target="_blank" rel="noopener" data-ev="click_zalo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{SOC["zl"]}</svg><span>Nhắn Zalo</span></a><button type="button" class="rq-again">Gửi yêu cầu khác</button></div></div></div>
+</div></div></{tag}>'''
 LEAD_FORM = lead_form()
 LEAD_FORM_C = lead_form('div', 'lead-c', df_show())
 LEAD_FORM_HOME = lead_form(show=df_show())  # 19/12/2026: trang chủ có slideshow DragonFly như trang Liên hệ
@@ -933,11 +959,11 @@ sol_cards = ''.join(f'<a class="gcard rv" href="{{{{R}}}}{p["url"]}">{veh_top(p,
 latest = [p for p in posts if set(p['categories']) & descendants(8)][:6]
 sp = [p for p in posts if set(p['categories']) & descendants(94) and p['date'][:4] >= '2023'][:4]
 n_posts = len(posts); n_prod = len([p for p in posts if set(p['categories']) & descendants(94)])
-body = f'''<section class="dark lines hero"><div class="wrap hg">
+body = f'''<section class="dark lines hero hero-s"><div class="wrap hg">
 <div><span class="pill"><b></b> Sẵn sàng đáp ứng Nghị định 319/2026/NĐ-CP</span>
 <h1>Giám sát hành trình và <em>camera AI</em> cho đội xe</h1>
-<p class="lead">Camera hành trình 4G/GPS, thiết bị giám sát hành trình, giám sát nhiệt độ – độ ẩm và dịch vụ giám sát phương tiện DragonFly. Một đối tác cho toàn bộ đội xe và tài sản di động của bạn.</p>
-<div class="ctas"><a class="btn btn-p arrow" href="#bao-gia">Nhận báo giá theo loại xe</a><a class="btn btn-g" href="{{{{R}}}}{cat_url(99)}">Xem giải pháp theo loại xe</a></div></div>
+<p class="lead">Thiết bị, phần mềm DragonFly và lắp đặt tại TP.HCM, Hà Nội, Đà Nẵng.</p>
+<div class="ctas"><a class="btn btn-p arrow" href="#bao-gia" data-ev="click_quote">Nhận báo giá</a><a class="btn btn-g" href="{{{{R}}}}{cat_url(99)}">Xem giải pháp</a></div></div>
 <div class="hero-visual"><img src="{{{{R}}}}assets/img/hero-bus.webp" width="960" height="607" fetchpriority="high" alt="Xe khách lắp thiết bị giám sát hành trình, camera AI người lái và camera khoang khách Magiwan"></div>
 </div>
 <div class="wrap"><div class="trust">

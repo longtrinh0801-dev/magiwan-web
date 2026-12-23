@@ -825,14 +825,18 @@ html[data-mode=warm] .lead-form{background:#fffdfb}
 /* 12/2026: hộp nhận bản tin + banner cookie */
 .nl-box .nl-form{display:grid;gap:12px}
 .lf-ok a{color:var(--orange-text);text-decoration:underline}
-.ck-bar{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:760px;margin:0 auto;display:flex;gap:16px;align-items:center;justify-content:space-between;background:#fff;color:#383B3E;border:1px solid #f0dccb;border-radius:14px;padding:14px 18px;box-shadow:0 18px 40px -16px rgba(0,0,0,.35);font-size:14px;line-height:1.5}
+/* 23/12/2026: dải mỏng sát đáy màn hình (điện thoại: ngay trên thanh Gọi/Zalo/Báo giá), không che nút báo giá */
+.ck-bar{position:fixed;left:0;right:0;bottom:0;z-index:44;display:flex;gap:10px 20px;align-items:center;justify-content:center;background:#fff;color:#383B3E;border-top:1px solid #f0dccb;padding:9px 20px;box-shadow:0 -8px 24px -18px rgba(0,0,0,.35);font-size:14px;line-height:1.4}
 .ck-bar[hidden]{display:none}
 .ck-bar p{margin:0}
 .ck-bar a{color:var(--orange-text);text-decoration:underline}
 .ck-bar .ck-act{display:flex;gap:8px;flex:none}
-.ck-bar .btn{padding:9px 16px;font-size:14px}
-.ck-bar .btn-ghost{background:#fff;color:#383B3E;border:1px solid #d9dcdf}
-@media (max-width:768px){.ck-bar{flex-direction:column;align-items:stretch;bottom:84px}.ck-bar .ck-act{justify-content:flex-end}}
+.ck-bar .btn{padding:10px 16px;font-size:13.5px;box-shadow:none}
+.ck-bar .btn-ghost,.ck-bar .btn-p{background:#fff;color:#383B3E;border:1px solid #cfd3d7}
+html .ck-bar .btn-p{color:#383B3E}
+body{padding-bottom:var(--ckh,0px)}
+@media (min-width:769px){.ck-bar:not([hidden])~.totop{bottom:calc(92px + var(--ckh,0px))}.ck-bar:not([hidden])~.zalo-chat-widget{bottom:calc(20px + var(--ckh,0px))!important}}
+@media (max-width:768px){body{padding-bottom:calc(72px + var(--ckh,0px))}.ck-bar{bottom:calc(65px + env(safe-area-inset-bottom));padding:7px 12px;gap:10px;justify-content:space-between;font-size:12.5px;line-height:1.35}.ck-bar .btn{padding:10px 11px;font-size:12.5px}.ck-bar .ck-act{gap:6px}.ck-bar:not([hidden])~.totop{bottom:calc(84px + var(--ckh,0px))}}
 
 /* Khung animation DragonFly cạnh form báo giá (trang Liên hệ) */
 .df-show{margin-top:22px;background:#fff;border:1px solid #f0dccb;border-radius:18px;padding:14px 14px 12px;box-shadow:8px 10px 0 -2px rgba(235,127,47,.18),0 18px 40px -24px rgba(120,60,20,.25)}
@@ -941,5 +945,66 @@ html .cta-band .btn-p,html[data-mode] .cta-band .btn-p{background:var(--grad);co
 .zalo-chat-widget{right:20px!important;bottom:20px!important}
 @media (min-width:769px){.totop{right:27px;bottom:92px}}
 @media (max-width:768px){.zalo-chat-widget{display:none!important}}
-@media (max-width:1000px){.ck-bar:not([hidden])~.zalo-chat-widget{display:none!important}}
 @media print{.zalo-chat-widget{display:none!important}}
+
+/* 23/12/2026 – trang chủ: phần giới thiệu gọn, hai nút Nhận báo giá / Xem giải pháp nổi bật */
+.hero.hero-s{padding-top:52px;min-height:0}
+.hero-s h1{font-size:clamp(34px,4.3vw,54px);margin:16px 0 14px}
+.hero-s h1,.hero-s p.lead{text-wrap:balance}
+.hero-s p.lead{margin:0 0 26px}
+.hero-s .trust{margin-top:36px}
+.hero-s .ctas{gap:14px}
+.hero-s .ctas .btn{justify-content:center;min-height:58px;padding:0 32px;font-size:17px}
+.hero-s .ctas .btn-p{box-shadow:0 16px 34px -12px rgba(226,102,31,.75)}
+html .hero-s .ctas .btn-g{border:2px solid var(--orange);color:var(--orange-text)}
+html .hero-s .ctas .btn-g:hover{background:var(--orange-tint)}
+@media (max-width:640px){.hero.hero-s{padding-top:26px}.hero-s .ctas{gap:10px}.hero-s .ctas .btn{flex:1 1 0;min-height:54px;padding:0 10px;font-size:15px}.hero-s p.lead{font-size:16px;margin-bottom:20px}}
+
+/* 23/12/2026 – biểu mẫu tư vấn 5 trường (theo mẫu adstechnology.vn/yeu-cau-tu-van, màu Magiwan) */
+.rq{min-width:0;width:100%;max-width:600px;margin:0 auto}
+.lead-form.rq-form,.lead-form.rq-done{display:block;padding:30px 36px 24px}
+.lead-form.rq-form[hidden],.lead-form.rq-done[hidden]{display:none}
+.rq-h{text-align:center;margin:0 0 22px}
+.rq-h img{display:block;width:170px;height:auto;margin:0 auto 14px}
+.rq-h h3{margin:0;font:800 clamp(19px,2vw,24px)/1.3 var(--f-head);text-transform:uppercase;color:#383B3E;text-wrap:balance}
+.rq-h p{margin:8px auto 0;max-width:380px;font-size:15px;line-height:1.5;color:#4a4f55;text-wrap:balance}
+.rq-f{margin:0 0 16px}
+.rq-form .rq-f>label,.rq-form .rq-l{display:block;margin:0 0 7px;font:600 15px/1.4 var(--f-head);color:#383B3E}
+.rq-form .rq-l b{color:var(--orange-d)}
+.rq-form i{font-style:normal;font-weight:400;color:#5E6267}
+.rq-form .rq-f>input,.rq-form select,.rq-sel{height:50px;font-size:16px;border-color:#e6cdb9}
+.rq-form textarea{font-size:16px;min-height:92px;border-color:#e6cdb9}
+.rq-form ::placeholder{color:#6b7075;opacity:1}
+.rq-form select,.rq-form .rq-sel{-webkit-appearance:none;appearance:none;padding:0 44px 0 14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23C4561A' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center;cursor:pointer}
+.rq-form select:has(option[value=""]:checked){color:#6b7075}
+.rq-form select option{color:#121315}
+.rq-dd{position:relative}
+.rq-form .rq-sel{display:block;width:100%;height:auto;min-height:50px;padding:12px 44px 12px 14px;border:1px solid #e6cdb9;border-radius:10px;font:400 16px/1.45 var(--f-body,inherit);text-align:left;color:#121315}
+.rq-form .rq-sel.none{color:#6b7075}
+.rq-form .rq-sel:focus-visible,.rq-form .rq-sel[aria-expanded=true]{outline:2px solid rgba(235,127,47,.5);border-color:var(--orange)}
+.rq-pop{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);padding:8px;border:1px solid #f0dccb;border-radius:12px;background:#fff;box-shadow:0 14px 32px rgba(120,60,20,.24)}
+.rq-pop[hidden]{display:none}
+.rq-form .rq-pop label{display:flex;align-items:center;gap:12px;min-height:42px;padding:7px 10px;border-radius:8px;font:400 16px/1.35 var(--f-body,inherit);cursor:pointer}
+.rq-form .rq-pop label:hover,.rq-form .rq-pop label:has(input:focus-visible){background:var(--orange-tint)}
+.rq-form .rq-pop label:has(input:checked){font-weight:600}
+.rq-form input[type=checkbox]{flex:none;width:20px;height:20px;margin:0;padding:0;accent-color:var(--orange)}
+.rq-x{display:block;width:100%;min-height:44px;margin:6px 0 0;border:0;border-radius:8px;background:var(--orange-tint);color:#B8480A;font:600 15px/1.3 var(--f-head);cursor:pointer}
+.rq-e{display:none;margin-top:6px;font-size:14px;color:#b42318}
+.bad>.rq-e{display:block}
+.rq-form .bad>input,.rq-form .bad .rq-sel{border-color:#b42318}
+.rq-ck{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}
+.rq-form .rq-ck label{display:flex;align-items:center;gap:10px;min-height:32px;font:400 15px/1.45 var(--f-body,inherit);color:#4a4f55;cursor:pointer}
+.rq-ck a{font-size:14px;color:var(--orange-text);text-decoration:underline}
+.rq-form .rq-cta{display:flex;justify-content:center;width:100%;min-height:56px;margin:18px 0 0;border-radius:12px;font-size:17px;text-transform:uppercase;letter-spacing:.3px;white-space:normal}
+.rq-cta[disabled]{opacity:.6;cursor:wait}
+.rq .lf-msg{text-align:center}.rq .lf-msg:not(:empty){margin-top:12px}
+.rq-alt{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 32px;margin:12px 0 0}
+.rq-alt a,.rq-alt button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;font:600 15px/1.3 var(--f-head);color:#383B3E;cursor:pointer}
+.rq-alt a:hover,.rq-alt button:hover{color:var(--orange-text)}
+.rq-alt svg{width:20px;height:20px;flex:none;color:var(--orange-d)}
+.rq-done{text-align:center;outline:none}
+.rq-done p{margin:10px 0 0}.rq-done h3{margin:14px 0 0;font-size:24px;overflow-wrap:anywhere}
+.rq-tick{display:grid;place-items:center;width:60px;height:60px;margin:0 auto;border-radius:50%;background:#E6F4EA;color:#1e7d43;font:700 30px/1 var(--f-head)}
+.rq-code code{font-weight:700;font-size:16px;color:#383B3E}
+.rq-copy{margin-left:10px;padding:7px 12px;border:1px solid #e6cdb9;border-radius:8px;background:#fff;font:600 13px/1.2 var(--f-head);color:#B8480A;cursor:pointer}
+@media (max-width:640px){.lead-form.rq-form,.lead-form.rq-done{padding:24px 16px 18px}}
