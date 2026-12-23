@@ -936,3 +936,10 @@ html .cta-band .btn-p,html[data-mode] .cta-band .btn-p{background:var(--grad);co
 .gcard .svc-img.zoom img{transform:scale(1.5);transform-origin:97% 45%}
 .gcard:hover .svc-img.zoom img{transform:scale(1.54)}
 .gcard:has(.svc-img) .num{display:none}
+
+/* Khung chat Zalo OA (12/2026): góc phải dưới, nút lên đầu trang nằm phía trên */
+.zalo-chat-widget{right:20px!important;bottom:20px!important}
+@media (min-width:769px){.totop{right:27px;bottom:92px}}
+@media (max-width:768px){.zalo-chat-widget{display:none!important}}
+@media (max-width:1000px){.ck-bar:not([hidden])~.zalo-chat-widget{display:none!important}}
+@media print{.zalo-chat-widget{display:none!important}}

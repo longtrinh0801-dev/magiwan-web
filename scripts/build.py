@@ -114,7 +114,8 @@ REMOVED = set(x for x in (json.load(open(_rm)) if os.path.isfile(_rm) else []) i
 posts = [q for q in posts if q['slug'] not in REMOVED]
 YEAR = datetime.date.today().year
 HOT = '1900 6061'; HOT_RAW = '19006061'
-ZALO_URL = 'https://zalo.me/0906997565'; ZALO = '0906 997 565'
+# Zalo Official Account "Công ty TNHH ADA-Magiwan" (khung chat: assets/js/magiwan.js)
+ZALO_URL = 'https://zalo.me/302560515695659712'; ZALO = 'OA Magiwan'
 
 def esc(s): return html.escape(s or '', quote=True)
 def txt(h): return html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h or ''))).strip()
@@ -401,7 +402,7 @@ def footer(r, cta=True):
   <div class="ftr-id"><img class="lg" src="{r}assets/img/logo-white.png" alt="Magiwan – Wireless World" width="228" height="44" loading="lazy">
    <div class="ftr-co"><b>Công ty TNHH A.D.A</b><span>Asian Dragon Co., Ltd</span></div></div>
   <p class="tagline">Phát triển cộng đồng bằng giải pháp không dây.</p>
-  <div class="ftr-row"><div class="soc"><a href="https://www.facebook.com/magiwan.ada" target="_blank" rel="noopener" aria-label="Facebook">{s("fb")}</a><a href="{ZALO_URL}" target="_blank" rel="noopener" aria-label="Zalo 0906 997 565">{s("zl")}</a></div>
+  <div class="ftr-row"><div class="soc"><a href="https://www.facebook.com/magiwan.ada" target="_blank" rel="noopener" aria-label="Facebook">{s("fb")}</a><a href="{ZALO_URL}" target="_blank" rel="noopener" aria-label="Zalo Official Account Magiwan" data-ev="click_zalo">{s("zl")}</a></div>
    <div class="ftr-eco"><a href="https://v4.adagps.com/" target="_blank" rel="noopener">v4.adagps.com</a><a href="https://www.adstechnology.vn/" target="_blank" rel="noopener">adstechnology.vn</a><a href="https://omiz.vn/" target="_blank" rel="noopener">omiz.vn</a></div></div>
  </div>
  <ul class="ftr-ct">

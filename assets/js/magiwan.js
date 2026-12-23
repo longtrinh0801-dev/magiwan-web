@@ -97,10 +97,10 @@
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';
     if(a.dataset.ev)ev(a.dataset.ev,{link_url:h});
     else if(h.indexOf('tel:')===0)ev('click_call',{link_url:h});
-    else if(h.indexOf('zalo.me/0')>-1)ev('click_zalo',{link_url:h});
+    else if(/zalo\.me\/\d/.test(h))ev('click_zalo',{link_url:h});
     else if(h.indexOf('mailto:')===0)ev('click_email',{link_url:h});},true);
-  var T=en?{req:'Please enter a valid phone number.',ok:'Please tick the consent box.',sending:'Sending…',done:'Thank you! Magiwan will contact you soon. Urgent? Call 1900 6061.',mail:'Your email app will open with the request filled in – just press Send. No email app? Call 1900 6061 or message Zalo 0906 997 565.',err:'Could not send. Please call 1900 6061 or message Zalo 0906 997 565.',em:'Please enter a valid email address.',nl:'Please tick the box to agree to receive the newsletter.',nlok:'Almost done! Please open the email from Magiwan and click the confirmation link.'}
-    :{req:'Vui lòng nhập số điện thoại hợp lệ.',ok:'Vui lòng đánh dấu đồng ý để Magiwan liên hệ.',sending:'Đang gửi…',done:'Cảm ơn quý khách! Magiwan sẽ liên hệ lại sớm. Cần gấp, vui lòng gọi 1900 6061.',mail:'Ứng dụng email sẽ mở sẵn nội dung yêu cầu, quý khách chỉ cần bấm Gửi. Nếu không mở được, vui lòng gọi 1900 6061 hoặc nhắn Zalo 0906 997 565.',err:'Chưa gửi được. Vui lòng gọi 1900 6061 hoặc nhắn Zalo 0906 997 565.',em:'Vui lòng nhập email hợp lệ.',nl:'Vui lòng đánh dấu đồng ý nhận bản tin.',nlok:'Sắp xong! Bạn vui lòng mở email từ Magiwan và bấm link xác nhận để hoàn tất đăng ký.'};
+  var T=en?{req:'Please enter a valid phone number.',ok:'Please tick the consent box.',sending:'Sending…',done:'Thank you! Magiwan will contact you soon. Urgent? Call 1900 6061.',mail:'Your email app will open with the request filled in – just press Send. No email app? Call 1900 6061 or message Magiwan on Zalo.',err:'Could not send. Please call 1900 6061 or message Magiwan on Zalo.',em:'Please enter a valid email address.',nl:'Please tick the box to agree to receive the newsletter.',nlok:'Almost done! Please open the email from Magiwan and click the confirmation link.'}
+    :{req:'Vui lòng nhập số điện thoại hợp lệ.',ok:'Vui lòng đánh dấu đồng ý để Magiwan liên hệ.',sending:'Đang gửi…',done:'Cảm ơn quý khách! Magiwan sẽ liên hệ lại sớm. Cần gấp, vui lòng gọi 1900 6061.',mail:'Ứng dụng email sẽ mở sẵn nội dung yêu cầu, quý khách chỉ cần bấm Gửi. Nếu không mở được, vui lòng gọi 1900 6061 hoặc nhắn Zalo OA Magiwan.',err:'Chưa gửi được. Vui lòng gọi 1900 6061 hoặc nhắn Zalo OA Magiwan.',em:'Vui lòng nhập email hợp lệ.',nl:'Vui lòng đánh dấu đồng ý nhận bản tin.',nlok:'Sắp xong! Bạn vui lòng mở email từ Magiwan và bấm link xác nhận để hoàn tất đăng ký.'};
   document.querySelectorAll('form.lead-form:not(.nl-form)').forEach(function(f){
     var msg=f.querySelector('.lf-msg'),started=false;
     var fid=f.dataset.fid||'bao-gia',dl=f.dataset.dl;
@@ -138,6 +138,20 @@
         .then(function(){bv(em);msg.textContent=T.nlok;msg.classList.add('good');f.reset();ev('sign_up',{method:'newsletter'})})
         .catch(function(){msg.textContent=T.err;msg.classList.add('bad')}).then(function(){btn.disabled=false});});
   });
+  // Khung chat Zalo OA (12/2026): chỉ máy tính, nạp khi khách bắt đầu thao tác để không làm chậm trang.
+  // Điện thoại dùng nút Zalo ở thanh dưới (mở thẳng ứng dụng Zalo).
+  (function(){
+    var OA='302560515695659712',on=false,sent=false,E=['scroll','pointermove','pointerdown','keydown'];
+    if(window.top!==window||!window.matchMedia||!matchMedia('(min-width:769px)').matches)return;
+    function load(){if(on)return;on=true;E.forEach(function(n){window.removeEventListener(n,load)});
+      var w=document.createElement('div'),a={oaid:OA,'welcome-message':en?'Hello! How can Magiwan help you?':'Magiwan xin chào! Quý khách cần tư vấn gì ạ?',autopopup:'0',width:'350',height:'420'};
+      w.className='zalo-chat-widget';for(var k in a)w.setAttribute('data-'+k,a[k]);document.body.appendChild(w);
+      var s=document.createElement('script');s.src='https://sp.zalo.me/plugins/sdk.js';s.async=true;s.onerror=function(){w.remove()};document.body.appendChild(s);}
+    E.forEach(function(n){window.addEventListener(n,load,{passive:true})});
+    // Đo khi khách bấm thật vào khung (tín hiệu của Zalo phát cả lúc nạp nên không dùng để đếm)
+    window.addEventListener('blur',function(){setTimeout(function(){var f=document.activeElement;
+      if(!sent&&f&&f.closest&&f.closest('.zalo-chat-widget')){sent=true;ev('click_zalo',{link_url:'https://zalo.me/'+OA,method:'chat_widget'})}},0)});
+  })();
   // Banner cookie: chỉ bật cookie thống kê khi khách đồng ý (Consent Mode)
   var cb=document.querySelector('.ck-bar'),cv=null;try{cv=localStorage.getItem('mgw-consent')}catch(e){}
   if(cb&&!cv){cb.hidden=false;cb.querySelectorAll('[data-ck]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-ck');

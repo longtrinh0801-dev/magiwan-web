@@ -57,7 +57,7 @@ V = dict(
       ('J710 có làm hao ắc quy xe không?', 'Khi xe đứng yên quá 5 phút, thiết bị tắt GPS và chuyển sang chế độ nghỉ, dòng tiêu thụ chỉ khoảng 3 mA. Có rung, thiết bị tự hoạt động lại.'),
       ('Kẻ gian cắt dây nguồn thì sao?', 'Khi điện áp xuống dưới 5 V hoặc dây nguồn bị rút, J710 gửi ngay cảnh báo ngắt nguồn về điện thoại.'),
       ('Dùng được cho xe đạp điện không?', 'Được, thiết bị hoạt động với nguồn 9–90 V DC. Kỹ thuật viên sẽ kiểm tra điện áp pin xe trước khi lắp.')],
- cta='<strong>Cần tư vấn, lắp đặt J710 cho xe của bạn?</strong> Gọi hotline <a href="tel:19006061">1900 6061</a>, Zalo 0906 997 565 hoặc <a href="{{R}}lien-he/">gửi yêu cầu tư vấn</a>.',
+ cta='<strong>Cần tư vấn, lắp đặt J710 cho xe của bạn?</strong> Gọi hotline <a href="tel:19006061">1900 6061</a>, <a href="https://zalo.me/302560515695659712" target="_blank" rel="noopener">Zalo OA Magiwan</a> hoặc <a href="{{R}}lien-he/">gửi yêu cầu tư vấn</a>.',
 )
 E = dict(
  lead='A motorbike or e-bike parked on the street is always at risk of theft, and when your child rides to school it is hard to know where they are. J710 is a compact 4G tracker hidden inside the bike: see its location on your phone, get an alert if it is moved or its wire is cut, and cut the engine remotely.',
@@ -101,7 +101,7 @@ E = dict(
       ('Does J710 drain the bike battery?', 'After 5 minutes standing still it turns GPS off and sleeps, drawing only about 3 mA. Any vibration wakes it up.'),
       ('What if a thief cuts the power wire?', 'When the voltage drops below 5 V or the cable is pulled, J710 sends a power-cut alert to your phone at once.'),
       ('Does it work on e-bikes?', 'Yes, it runs on 9–90 V DC. The technician checks the battery voltage before installing.')],
- cta='<strong>Want J710 fitted to your bike?</strong> Call <a href="tel:19006061">1900 6061</a>, Zalo 0906 997 565 or <a href="{{R}}lien-he/">send a request</a>.',
+ cta='<strong>Want J710 fitted to your bike?</strong> Call <a href="tel:19006061">1900 6061</a>, <a href="https://zalo.me/302560515695659712" target="_blank" rel="noopener">Magiwan Zalo OA</a> or <a href="{{R}}lien-he/">send a request</a>.',
 )
 
 
