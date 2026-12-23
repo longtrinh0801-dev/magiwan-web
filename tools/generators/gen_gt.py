@@ -1,3 +1,4 @@
+# LƯU Ý 23/12/2026: content/gioi-thieu/*.html đã sửa trực tiếp (timeline theo Hồ sơ năng lực v4, nút tải PDF). KHÔNG chạy lại file này.
 """Trang Giới thiệu Magiwan soạn lại theo Hồ sơ năng lực 12/2026. Xuất body.html, body_en.html và bản xem trước index.html."""
 import re, os
 

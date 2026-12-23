@@ -830,9 +830,19 @@ body = f'''<section class="dark lines phero"><div class="wrap">{crumbs([('Giới
 _gd = os.path.join(ROOT, 'content', 'gioi-thieu')
 if os.path.isfile(os.path.join(_gd, 'body.html')):  # trang Giới thiệu soạn trong repo (theo Hồ sơ năng lực 12/2026)
     body = f'<div class="lang-vi">{open(os.path.join(_gd, "body.html")).read()}</div><div class="lang-en" hidden>{open(os.path.join(_gd, "body_en.html")).read()}</div>'
+    # Nút tải hồ sơ năng lực theo ngôn ngữ: thêm content/root/tai-lieu/company-profile-ada-magiwan.pdf là trang EN tự dùng bản tiếng Anh
+    def _profile_dl(en):
+        d, vi_f, en_f = 'tai-lieu/', 'ho-so-nang-luc-ada-magiwan.pdf', 'company-profile-ada-magiwan.pdf'
+        has = os.path.isfile(os.path.join(ROOT, 'content', 'root', d, en_f))
+        f = en_f if en and has else vi_f
+        mb = f'{os.path.getsize(os.path.join(ROOT, "content", "root", d, f)) / 1e6:.1f}'
+        t, n = (('Download company profile', f'PDF, {mb} MB' + ('' if has else ', in Vietnamese')) if en else ('Tải hồ sơ năng lực', f'PDF, {mb.replace(".", ",")} MB'))
+        return f'<a class="gt-dl" href="{{{{R}}}}{d}{f}" target="_blank" rel="noopener" data-ev="file_download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span>{t} <small>({n})</small></span></a>'
+    _bv, _be = body.split('<div class="lang-en" hidden>', 1)
+    body = _bv.replace('{{PROFILE_DL}}', _profile_dl(False)) + '<div class="lang-en" hidden>' + _be.replace('{{PROFILE_DL}}', _profile_dl(True))
     EN_EXTRA.update({'Giới thiệu – Magiwan | Công ty TNHH A.D.A': 'About – Magiwan | A.D.A Company Limited'})
     page('gioi-thieu/', 'Giới thiệu – Magiwan | Công ty TNHH A.D.A', body, 'Giới thiệu',
-         'Công ty TNHH A.D.A (A.D.A Company Limited), thương hiệu Magiwan, thành lập 28/10/2003: giải pháp giám sát phương tiện, định vị và IoT không dây.')
+         'Công ty TNHH A.D.A (A.D.A Company Limited), thương hiệu Magiwan, thành lập 30/10/2003: giải pháp giám sát phương tiện, định vị và IoT không dây.')
 else:
     page('gioi-thieu/', 'Giới thiệu – Magiwan | Công ty TNHH A.D.A', body, 'Giới thiệu', txt(gt_html)[:180] if gt_html else '')
 
@@ -1230,7 +1240,7 @@ OPEN_HRS = [{'@type': 'OpeningHoursSpecification', 'dayOfWeek': _WD, 'opens': '0
             {'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Saturday'], 'opens': '08:00', 'closes': '12:00'}]
 ORG = {'@type': 'Organization', '@id': SITE + '#org', 'name': 'Magiwan – Công ty TNHH A.D.A',
        'alternateName': ['Magiwan', 'A.D.A Company Limited', 'Asian Dragon Company Limited'], 'url': SITE,
-       'logo': SITE + 'assets/img/logo-light.png', 'email': 'contact@magiwan.com', 'foundingDate': '2003-10-28',
+       'logo': SITE + 'assets/img/logo-light.png', 'email': 'contact@magiwan.com', 'foundingDate': '2003-10-30',
        'contactPoint': [{'@type': 'ContactPoint', 'telephone': '+84-1900-6061', 'contactType': 'customer service',
                          'areaServed': 'VN', 'availableLanguage': ['Vietnamese', 'English']}],
        'department': [{'@type': 'LocalBusiness', 'name': 'Magiwan – ' + n, 'telephone': '+84-1900-6061', 'url': SITE + 'lien-he/',
