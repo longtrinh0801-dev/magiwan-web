@@ -21,7 +21,7 @@ Mỗi bài có bản tương tác tại `<URL>tuong-tac/`.
 - `content/posts/<slug>/`: post.json, content.html, img/, tuong-tac.html (bài viết trong repo; mặc định không có cột phải).
 - `content/pages/giai-phap-theo-loai-phuong-tien/`: page.json, body.html, img/.
 - `content/redirects.json`: bài cũ đã gỡ → bài mới (xe-taxi, giam-sat-hanh-trinh-xe-khach, giam-sat-xe-dau-keo).
-- Menu Giải pháp khai báo trong `scripts/build.py` (ND319_GROUPS).
+- Menu Giải pháp khai báo trong `scripts/steps/03_khung_trang.py` (ND319_GROUPS).
 
 ## Quy ước hình ảnh
 - Xe quay đầu sang phải, logo Magiwan trên sườn hoặc cửa.

@@ -90,17 +90,25 @@
   var dl=window.dataLayer=window.dataLayer||[],en=(document.documentElement.getAttribute('data-lang')||document.documentElement.lang)==='en';
   // Brevo: form đăng ký danh sách "Magiwan - Ban tin website" (chỉ gửi khi khách tick đồng ý nhận tin)
   var BV='https://c1480e66.sibforms.com/serve/MUIFAC428h99t0-FWQcO7X1j08n-jGCIKWfE_zbrgArnDLV0F0ny29HPBYJm9hE3m8RhKZPMF0cQKsdLatgHZjDH1SBOuu22EB_G11lEjcQKOfrPu1xAvZkfTn3y8Hop7d_JLdAQyjo2-1gKpgbzNiKLtAgFMWJxDIlqhuDkp-8o3nWUxh8ITNS9pnEEdzfx_o3HS1QGgm74N7BhGA==';
-  function bv(em){try{fetch(BV,{method:'POST',mode:'no-cors',body:new URLSearchParams({EMAIL:em,email_address_check:'',locale:'en',html_type:'simple'})})}catch(e){}}
+  function bv(em){try{fetch(BV,{method:'POST',mode:'no-cors',body:new URLSearchParams({EMAIL:em,email_address_check:'',locale:'en',html_type:'simple'})}).catch(function(){})}catch(e){}}
   function ev(name,extra){var o={event:name,page_path:location.pathname};for(var k in extra||{})o[k]=extra[k];dl.push(o);
     // gửi thẳng sang GA4 (G-KBYTMQ364K) qua Google tag đã nạp trong GTM
     try{if(typeof window.gtag==='function'){var q={};for(var j in extra||{})q[j]=extra[j];window.gtag('event',name,q)}}catch(e){}}
+  // Gửi form tới Apps Script và ĐỌC phản hồi: chỉ coi là thành công khi máy chủ trả đúng chữ "ok" (đã ghi vào Google Sheet).
+  // Lỗi: 'invalid' (máy chủ từ chối dữ liệu), 'timeout' (quá 30 giây), 'server' (Apps Script lỗi/hết quota), 'network'. (12/2026)
+  function send(ep,d){var c=window.AbortController?new AbortController():null,late=false,t=setTimeout(function(){late=true;if(c)c.abort()},30000);
+    return fetch(ep,{method:'POST',body:new URLSearchParams(d),signal:c?c.signal:undefined})
+      .then(function(r){return r.text().then(function(x){x=x.trim();if(r.ok&&x==='ok')return;throw new Error(x==='invalid'?'invalid':'server')})})
+      .then(function(){clearTimeout(t)},function(e){clearTimeout(t);var k=e&&e.message;throw new Error(late?'timeout':(k==='invalid'||k==='server')?k:'network')})}
+  // Báo lỗi thật kèm link gọi và Zalo; giữ nguyên dữ liệu khách đã nhập để gửi lại
+  function fail(msg,fid,e){var k=e&&e.message||'network';msg.innerHTML=k==='invalid'?T.inv:(k==='timeout'?T.slow:T.err);msg.classList.add('bad');ev('form_error',{form_id:fid,error_type:k})}
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';
     if(a.dataset.ev)ev(a.dataset.ev,{link_url:h});
     else if(h.indexOf('tel:')===0)ev('click_call',{link_url:h});
     else if(/zalo\.me\/\d/.test(h))ev('click_zalo',{link_url:h});
     else if(h.indexOf('mailto:')===0)ev('click_email',{link_url:h});},true);
-  var T=en?{req:'Please enter a valid phone number.',ok:'Please tick the consent box.',sending:'Sending…',done:'Thank you! Magiwan will contact you soon. Urgent? Call 1900 6061.',mail:'Your email app will open with the request filled in – just press Send. No email app? Call 1900 6061 or message Magiwan on Zalo.',err:'Could not send. Please call 1900 6061 or message Magiwan on Zalo.',em:'Please enter a valid email address.',nl:'Please tick the box to agree to receive the newsletter.',nlok:'Almost done! Please open the email from Magiwan and click the confirmation link.'}
-    :{req:'Vui lòng nhập số điện thoại hợp lệ.',ok:'Vui lòng đánh dấu đồng ý để Magiwan liên hệ.',sending:'Đang gửi…',done:'Cảm ơn quý khách! Magiwan sẽ liên hệ lại sớm. Cần gấp, vui lòng gọi 1900 6061.',mail:'Ứng dụng email sẽ mở sẵn nội dung yêu cầu, quý khách chỉ cần bấm Gửi. Nếu không mở được, vui lòng gọi 1900 6061 hoặc nhắn Zalo OA Magiwan.',err:'Chưa gửi được. Vui lòng gọi 1900 6061 hoặc nhắn Zalo OA Magiwan.',em:'Vui lòng nhập email hợp lệ.',nl:'Vui lòng đánh dấu đồng ý nhận bản tin.',nlok:'Sắp xong! Bạn vui lòng mở email từ Magiwan và bấm link xác nhận để hoàn tất đăng ký.'};
+  var T=en?{req:'Please enter a valid phone number.',ok:'Please tick the consent box.',sending:'Sending…',done:'Thank you! Magiwan will contact you soon. Urgent? Call 1900 6061.',mail:'Your email app will open with the request filled in – just press Send. No email app? Call 1900 6061 or message Magiwan on Zalo.',err:'Your request has not been sent. Please try again, call <a href="tel:19006061"><b>1900 6061</b></a> or <a href="https://zalo.me/302560515695659712" target="_blank" rel="noopener"><b>message us on Zalo</b></a>.',slow:'We could not confirm that your request arrived. Please try again, call <a href="tel:19006061"><b>1900 6061</b></a> or <a href="https://zalo.me/302560515695659712" target="_blank" rel="noopener"><b>message us on Zalo</b></a>.',inv:'The system did not accept this information. Please check your details and send again.',em:'Please enter a valid email address.',nl:'Please tick the box to agree to receive the newsletter.',nlok:'Almost done! Please open the email from Magiwan and click the confirmation link.'}
+    :{req:'Vui lòng nhập số điện thoại hợp lệ.',ok:'Vui lòng đánh dấu đồng ý để Magiwan liên hệ.',sending:'Đang gửi…',done:'Cảm ơn quý khách! Magiwan sẽ liên hệ lại sớm. Cần gấp, vui lòng gọi 1900 6061.',mail:'Ứng dụng email sẽ mở sẵn nội dung yêu cầu, quý khách chỉ cần bấm Gửi. Nếu không mở được, vui lòng gọi 1900 6061 hoặc nhắn Zalo OA Magiwan.',err:'Yêu cầu chưa được gửi. Vui lòng bấm gửi lại, gọi <a href="tel:19006061"><b>1900 6061</b></a> hoặc <a href="https://zalo.me/302560515695659712" target="_blank" rel="noopener"><b>nhắn Zalo OA Magiwan</b></a>.',slow:'Chưa xác nhận được yêu cầu đã tới Magiwan. Vui lòng bấm gửi lại, gọi <a href="tel:19006061"><b>1900 6061</b></a> hoặc <a href="https://zalo.me/302560515695659712" target="_blank" rel="noopener"><b>nhắn Zalo OA Magiwan</b></a>.',inv:'Hệ thống chưa nhận thông tin này. Vui lòng kiểm tra lại thông tin đã nhập rồi gửi lại.',em:'Vui lòng nhập email hợp lệ.',nl:'Vui lòng đánh dấu đồng ý nhận bản tin.',nlok:'Sắp xong! Bạn vui lòng mở email từ Magiwan và bấm link xác nhận để hoàn tất đăng ký.'};
   document.querySelectorAll('form.lead-form:not(.nl-form):not(.rq-form)').forEach(function(f){
     var msg=f.querySelector('.lf-msg'),started=false;
     var fid=f.dataset.fid||'bao-gia',dl=f.dataset.dl;
@@ -113,13 +121,13 @@
       if(!g('consent')){msg.textContent=T.ok;msg.classList.add('bad');return}
       var em=g('email');if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){msg.textContent=T.em;msg.classList.add('bad');f.elements.email.focus();return}
       var d={name:g('name'),phone:g('phone'),company:g('company'),province:g('province'),vehicle:g('vehicle'),qty:g('qty'),need:g('need'),note:g('note'),email:em,newsletter:(em&&g('newsletter'))?'on':'',fid:fid,page:location.href,lang:en?'en':'vi',time:new Date().toISOString()};
-      ev('generate_lead',{form_id:fid,vehicle_type:d.vehicle,fleet_size:d.qty,need:d.need});
+      var lead=function(){ev('generate_lead',{form_id:fid,vehicle_type:d.vehicle,fleet_size:d.qty,need:d.need})};
       var showDl=function(){if(!dl)return;msg.innerHTML=(en?'Thank you! Your checklist is ready: ':'Cảm ơn quý khách! Checklist đã sẵn sàng: ')+'<a href="'+dl+'" target="_blank" rel="noopener"><b>'+(en?'Download PDF (Vietnamese)':'Tải Checklist NĐ 319 (PDF)')+'</b></a>';msg.classList.add('good');ev('file_download',{form_id:fid,file_name:'checklist-nghi-dinh-319-2026.pdf'});try{window.open(dl,'_blank')}catch(e){}};
       var btn=f.querySelector('button[type=submit]'),ep=f.dataset.endpoint;
       if(ep){btn.disabled=true;msg.textContent=T.sending;
-        if(d.newsletter==='on')bv(d.email);
-        fetch(ep,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)}).then(function(){msg.textContent=T.done;msg.classList.add('good');f.reset();showDl()})
-        .catch(function(){msg.textContent=T.err;msg.classList.add('bad')}).then(function(){btn.disabled=false});return}
+        send(ep,d).then(function(){if(d.newsletter==='on')bv(d.email);lead();msg.textContent=T.done;msg.classList.add('good');f.reset();showDl()},
+          function(e){fail(msg,fid,e)}).then(function(){btn.disabled=false});return}
+      lead();
       var body=['Họ tên: '+d.name,'Điện thoại: '+d.phone,'Công ty: '+d.company,'Tỉnh/TP: '+d.province,'Loại xe: '+d.vehicle,'Số lượng: '+d.qty,'Nhu cầu: '+d.need,'Ghi chú: '+d.note,'Trang: '+d.page].join('\n');
       location.href='mailto:contact@magiwan.com?subject='+encodeURIComponent('Yêu cầu báo giá – '+d.vehicle+' – '+d.qty)+'&body='+encodeURIComponent(body);
       msg.textContent=T.mail;msg.classList.add('good');showDl()});
@@ -127,7 +135,7 @@
   // Form tư vấn / báo giá 5 trường (23/12/2026), cùng Google Sheet với form cũ: needs -> need, mã yêu cầu ghi đầu cột note
   document.querySelectorAll('form.rq-form').forEach(function(f){
     var box=f.parentNode,done=box.querySelector('.rq-done'),msg=f.querySelector('.lf-msg'),sel=f.querySelector('.rq-sel'),pop=f.querySelector('.rq-pop'),
-      st=sel.querySelector('span'),hint=st.textContent,E=f.elements,started=false,
+      st=sel.querySelector('span'),hint=st.textContent,E=f.elements,started=false,code='',
       nb=[].slice.call(f.querySelectorAll('[name=needs]')),nw=f.querySelector('.rq-needs'),ow=f.querySelector('.rq-ok');
     function open(v){pop.hidden=!v;sel.setAttribute('aria-expanded',v?'true':'false')}
     function picked(){return nb.filter(function(x){return x.checked})}
@@ -148,15 +156,17 @@
     f.addEventListener('submit',function(e){e.preventDefault();if(E.website.value)return;open(false);msg.className='lf-msg';msg.textContent='';
       var p=picked(),er=[[E.name.parentNode,!E.name.value.trim(),E.name],[E.phone.parentNode,!phoneOk(),E.phone],[nw,!p.length,sel],[ow,!E.consent.checked,E.consent]].filter(function(x){return bad(x[0],x[1])});
       if(er.length){er[0][2].focus();return}
-      var n=new Date(),z=function(v){return('0'+v).slice(-2)},code='MGW-'+String(n.getFullYear()).slice(-2)+z(n.getMonth()+1)+z(n.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase().padEnd(4,'0'),
-        need=p.map(function(x){return x.value}).join('; '),name=E.name.value.trim(),tel=E.phone.value.trim(),btn=f.querySelector('.rq-cta');
+      var n=new Date(),z=function(v){return('0'+v).slice(-2)};
+      // gửi lại sau lỗi thì giữ nguyên mã yêu cầu để nhận ra dòng trùng trong Sheet
+      code=code||'MGW-'+String(n.getFullYear()).slice(-2)+z(n.getMonth()+1)+z(n.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase().padEnd(4,'0');
+      var need=p.map(function(x){return x.value}).join('; '),name=E.name.value.trim(),tel=E.phone.value.trim(),btn=f.querySelector('.rq-cta');
       var d={name:name,phone:tel,company:'',province:'',vehicle:'',qty:E.qty.value,need:need,note:'['+code+'] '+E.note.value.trim(),email:'',newsletter:'',fid:'bao-gia',page:location.href,lang:en?'en':'vi',time:n.toISOString()};
       btn.disabled=true;msg.textContent=T.sending;
-      fetch(f.dataset.endpoint,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)}).then(function(){
+      send(f.dataset.endpoint,d).then(function(){
         ev('generate_lead',{form_id:'bao-gia',fleet_size:d.qty,need:need});
-        msg.textContent='';f.reset();draw();done.querySelector('.rq-who').textContent=name;done.querySelector('.rq-tel').textContent=tel;done.querySelector('code').textContent=code;
-        f.hidden=true;done.hidden=false;done.focus({preventScroll:true});done.scrollIntoView({block:'center'})})
-      .catch(function(){msg.textContent=T.err;msg.classList.add('bad')}).then(function(){btn.disabled=false})});
+        msg.textContent='';f.reset();draw();done.querySelector('.rq-who').textContent=name;done.querySelector('.rq-tel').textContent=tel;done.querySelector('code').textContent=code;code='';
+        f.hidden=true;done.hidden=false;done.focus({preventScroll:true});done.scrollIntoView({block:'center'})},
+      function(e){fail(msg,'bao-gia',e)}).then(function(){btn.disabled=false})});
     done.querySelector('.rq-again').addEventListener('click',function(){done.hidden=true;f.hidden=false;E.name.focus()});
     done.querySelector('.rq-copy').addEventListener('click',function(){var b=this,t=b.textContent;try{navigator.clipboard.writeText(done.querySelector('code').textContent).then(function(){b.textContent='✓';setTimeout(function(){b.textContent=t},1500)})}catch(e){}});
   });
@@ -170,9 +180,9 @@
       if(!f.elements.newsletter.checked){msg.textContent=T.nl;msg.classList.add('bad');return}
       var nt=(f.querySelector('.lf-ok span')||{}).textContent||'';
       var btn=f.querySelector('button[type=submit]');btn.disabled=true;msg.textContent=T.sending;
-      fetch(f.dataset.endpoint,{method:'POST',mode:'no-cors',body:new URLSearchParams({form:'newsletter',email:em,newsletter:'on',nl_text:nt,fid:'newsletter',page:location.href,lang:en?'en':'vi'})})
-        .then(function(){bv(em);msg.textContent=T.nlok;msg.classList.add('good');f.reset();ev('sign_up',{method:'newsletter'})})
-        .catch(function(){msg.textContent=T.err;msg.classList.add('bad')}).then(function(){btn.disabled=false});});
+      send(f.dataset.endpoint,{form:'newsletter',email:em,newsletter:'on',nl_text:nt,fid:'newsletter',page:location.href,lang:en?'en':'vi'})
+        .then(function(){bv(em);msg.textContent=T.nlok;msg.classList.add('good');f.reset();ev('sign_up',{method:'newsletter'})},
+          function(e){fail(msg,'newsletter',e)}).then(function(){btn.disabled=false});});
   });
   // Khung chat Zalo OA (12/2026): chỉ máy tính, nạp khi khách bắt đầu thao tác để không làm chậm trang.
   // Điện thoại dùng nút Zalo ở thanh dưới (mở thẳng ứng dụng Zalo).
@@ -188,13 +198,19 @@
     window.addEventListener('blur',function(){setTimeout(function(){var f=document.activeElement;
       if(!sent&&f&&f.closest&&f.closest('.zalo-chat-widget')){sent=true;ev('click_zalo',{link_url:'https://zalo.me/'+OA,method:'chat_widget'})}},0)});
   })();
+  // OneSignal (thông báo trình duyệt): chỉ nạp sau khi khách bấm "Đồng ý" ở banner cookie (12/2026)
+  function push1(){if(window.OneSignalDeferred||window.top!==window)return;
+    window.OneSignalDeferred=[function(O){return O.init({appId:'e830287f-5fca-4809-9ddd-03ad839c29c8'})}];
+    var s=document.createElement('script');s.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';s.defer=true;document.head.appendChild(s)}
   // Banner cookie: chỉ bật cookie thống kê khi khách đồng ý (Consent Mode)
   var cb=document.querySelector('.ck-bar'),cv=null;try{cv=localStorage.getItem('mgw-consent')}catch(e){}
+  if(cv==='granted')push1();
   if(cb&&!cv){cb.hidden=false;
     // Chiều cao banner: chừa chỗ cuối trang và đẩy nút nổi lên trên, không che nút nào
     var ckh=function(){document.documentElement.style.setProperty('--ckh',cb.hidden?'0px':cb.offsetHeight+'px')};ckh();window.addEventListener('resize',ckh);
     cb.querySelectorAll('[data-ck]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-ck');
     try{localStorage.setItem('mgw-consent',v)}catch(e){}
     try{if(typeof window.gtag==='function')window.gtag('consent','update',{analytics_storage:v})}catch(e){}
+    if(v==='granted')push1();
     cb.hidden=true;ckh();})})}
 })();
