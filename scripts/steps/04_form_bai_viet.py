@@ -73,7 +73,7 @@ EN_EXTRA.update({'Giờ làm việc:': 'Office hours:', 'Thứ Hai – Thứ Sá
 LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzrTC4T4eAU4N-OFMhVky_UTp7VONS0ChPc7AtherAwBhAIw2I0Kx8h4c_uRc0GW0IeOw/exec'
 # Khung trình chiếu animation DragonFly (cột trái form báo giá trang Liên hệ, 12/2026)
 DF_SLIDES = [('df_hero', 'Tổng quan', 'Overview', 8), ('gs_map', 'Trực tuyến', 'Live map', 8),
-             ('df_video', 'Video AI', 'AI video', 8), ('df_sensors', 'Cảm biến', 'Sensors', 25),
+             ('df_video', 'Video AI', 'AI video', 28), ('df_sensors', 'Cảm biến', 'Sensors', 25),
              ('df_fms', 'Đội xe', 'Fleet', 8), ('gs_report', 'Báo cáo', 'Reports', 8),
              ('df_app', 'App', 'App', 8), ('df_luong', 'NĐ 319', 'Decree 319', 8)]
 EN_EXTRA.update({vi: en for _, vi, en, _ in DF_SLIDES})
