@@ -3,7 +3,7 @@
 Chay: python3 make_df_video.py content/posts/dragonfly/img. Giu nguyen khung laptop, menu; chi thay 3 man hinh.
 Anh trong photos/ (CC BY 2.0, da cat, lam mo bien so/logo): duong=barrera_marquez2003, xe_truoc=David McKelvey,
 di_bo=presidentialoffice (Flickr), cabin=Shixart1985, thung_hang=brownpau, phia_sau=Graham Richardson.
-ngu, dt = tai xe hu cau, anh tao bang AI (Gemini, 29/12/2026), da lat ngang cho dung VN: tai xe ngoi ben TRAI xe
+ngu, dt = tai xe hu cau, anh tao bang AI (Gemini, 29/12/2026): tai xe ngoi ben TRAI xe
 (cua xe va day an toan phai o phia vai trai tai xe)."""
 import base64, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = sys.argv[1]
@@ -35,23 +35,15 @@ def br(x0, y0, x1, y1, c, w=5):
     p = f'<path d="{d}" fill="none" stroke-linecap="round" stroke-linejoin="round" '
     return p + f'stroke="#0B1722" stroke-opacity=".45" stroke-width="{w+3}"/>' + p + f'stroke="{c}" stroke-width="{w}"/>'
 N = [0]
+sys.path.insert(0, os.path.join(HERE, '..', 'dms_adas'))
+import dms_adas as DA
 def dms(kind):
-    """Lop quet DMS kieu camera AI: tia tu camera, luoi mat, khung do, o hanh vi. Toa do anh 862x501."""
-    q = lambda x, y: (round(862 - (x - 290) * 1.091, 1), round((y - 60) * 1.091, 1))
-    CY = '#6BE4FF'
-    if kind == 'ngu': pt = dict(f1=(738, 168), f2=(782, 156), f3=(840, 176), e1=(741, 214), e2=(797, 212), t=(856, 222), n=(756, 246), m1=(750, 284), m2=(792, 284), j1=(741, 262), j2=(858, 272), j3=(828, 318), c=(778, 338))
-    else: pt = dict(f1=(738, 168), f2=(782, 156), f3=(840, 176), e1=(741, 214), e2=(793, 212), t=(848, 208), n=(758, 248), m1=(750, 286), m2=(790, 280), j1=(738, 258), j2=(806, 262), j3=(806, 316), c=(776, 326))
-    p = {k: q(*v) for k, v in pt.items()}
-    E = 'f1 f2,f2 f3,f1 e1,f2 e1,f2 e2,f3 e2,f3 t,e2 t,e1 n,e2 n,e1 j1,j1 m1,n m1,n m2,m1 c,m2 c,m2 j3,j3 c,t j2,j2 j3,e2 j2,j2 m2,m1 m2'
-    d = ''.join('M{} {}L{} {}'.format(*p[a], *p[b]) for a, b in (e.split() for e in E.split(',')))
-    o = '<g class="beam">' + ''.join(f'<path d="M600 48L{x} {y}" stroke="{CY}" stroke-width="1.6" opacity=".42"/>' for x, y in (p[k] for k in ('f2', 'f1', 'e1', 'j1', 'm1', 'c'))) + f'<path d="M600 48L{p["f2"][0]} {p["f2"][1]}L{p["f1"][0]} {p["f1"][1]}L{p["j1"][0]} {p["j1"][1]}L{p["c"][0]} {p["c"][1]}z" fill="{CY}" opacity=".07"/></g>'
-    o += f'<path d="{d}" stroke="{CY}" stroke-width="1.6" fill="none" opacity=".55"/>' + ''.join(f'<circle cx="{x}" cy="{y}" r="3" fill="{CY}"/>' for x, y in p.values())
-    if kind == 'ngu': o += br(186, 34, 406, 322, '#FF3B30', 7)
-    else: o += br(186, 34, 406, 312, GN, 5) + br(194, 154, 316, 366, '#FF3B30', 7)
+    """Lop quet DMS lay tu bo dung chung tools/generators/dms_adas. Anh cat 862x501 tu goc (180,100) cua anh goc."""
+    o = f'<g transform="translate(-180 -100)">{DA.scan(kind, 442, 148)}</g>'
     tiles = [('eye', kind == 'ngu'), ('yawn', kind == 'ngu'), ('phone', kind == 'dt'), ('belt', 0), ('smoke', 0), ('cover', 0)]
     for i, (n, on) in enumerate(tiles):
-        x, y = 608 + i % 3 * 80, 196 + i // 3 * 80
-        o += f'<rect x="{x}" y="{y}" width="68" height="68" rx="14" fill="{"#E0361F" if on else "#0B2A3A"}" fill-opacity="{1 if on else .78}" stroke="{"#fff" if on else CY}" stroke-width="2.5"/>' + ic(n, x + 10, y + 10, '#fff', 2)
+        x, y = 22 + i % 3 * 80, 326 + i // 3 * 80
+        o += f'<rect x="{x}" y="{y}" width="68" height="68" rx="14" fill="{"#E0361F" if on else "#0B2A3A"}" fill-opacity="{1 if on else .78}" stroke="{"#fff" if on else DA.CY}" stroke-width="2.5"/>' + ic(n, x + 10, y + 10, '#fff', 2)
     return o
 def photo(name, x, y, w, h, over='', cls='', fx=.5, r=8):
     """dat anh phu kin khung (cover); over ve theo toa do pixel cua anh"""
@@ -86,7 +78,7 @@ def screens(V):
     al = [('a1', 'xe_truoc', o1, 'near', L('Cảnh báo va chạm phía trước', 'Forward collision warning'), .5), ('a2', 'duong', o2, 'lech', L('Cảnh báo lệch làn', 'Lane departure warning'), .55), ('a3', 'di_bo', o3, '', L('Cảnh báo người đi bộ', 'Pedestrian warning'), .5),
           ('a4', 'ngu', dms('ngu'), '', L('Cảnh báo buồn ngủ', 'Drowsiness warning'), .5), ('a5', 'dt', dms('dt'), '', L('Cảnh báo nghe điện thoại', 'Phone use warning'), .5)]
     for c, p, ov, mv, lb, fx in al:
-        s2 += (f'<g class="{c}">' + photo(p, X, 218, PW, PH, ov, mv, fx, 10) + (tag(X + PW - 132, 230, 'Camera DMS', 12, 122) if p in ('ngu', 'dt') else tag(X + 10, 230, 'Camera ADAS', 12, 122))
+        s2 += (f'<g class="{c}">' + photo(p, X, 218, PW, PH, ov, mv, fx, 10) + tag(X + 10, 230, 'Camera DMS' if p in ('ngu', 'dt') else 'Camera ADAS', 12, 122)
                + f'<rect x="{X}" y="492" width="{PW}" height="38" rx="9" fill="#C8321F"/>' + ic('spk', X + 14, 501, '#fff') + T(X + 42, 516, lb + L(' · đã nhắc tài xế', ' · driver alerted'), 13.5, '#fff', 800) + '</g>')
     s2 += btn(X, 542, 210, 'play', L('Xem lại clip', 'View clip'), True) + btn(X + 222, 542, 210, 'down', L('Tải video', 'Download'), False)
     rows = [('fcw', '10:42', L('Va chạm phía trước', 'Forward collision'), '51C-482.17', 'a1'), ('lane', '10:15', L('Lệch làn đường', 'Lane departure'), '61C-215.08', 'a2'), ('ped', '09:58', L('Người đi bộ', 'Pedestrian'), '51D-903.44', 'a3'),
